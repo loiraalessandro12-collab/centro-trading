@@ -25,6 +25,7 @@ from torneo import strategie_oro as SO  # noqa: E402
 from torneo import strategie_ricerca as SR  # noqa: E402
 from torneo import strategie_video as SV  # noqa: E402
 from torneo.motore import Costi, simula  # noqa: E402
+from centro import motivi as MOT  # noqa: E402
 
 MERCATI = {"BTC_EUR": "BTC/EUR", "ETH_EUR": "ETH/EUR", "SOL_EUR": "SOL/EUR", "ORO_EUR": "PAXG/EUR"}
 NOMI_MERCATI = {"BTC_EUR": "Bitcoin", "ETH_EUR": "Ether", "SOL_EUR": "Solana", "ORO_EUR": "Oro (PAXG)",
@@ -269,17 +270,29 @@ def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capita
     # si parte dall'ultima candela PRIMA della partenza (per le criptovalute è il giorno prima; per un ETF, che non
     # ha candele nel fine settimana, è l'ultimo giorno di borsa): la sua decisione si esegue all'apertura successiva
     prima = W.loc[:partenza - passo]
+    W_tutta = W
     W = pd.concat([prima.iloc[-1:], W.loc[partenza:]]) if len(prima) else W.loc[partenza:]
-    if len(W) < 2:
-        return {"valore": capitale, "rendimento": 0.0, "pesi": {m: 0.0 for m in s["mercati"]}, "ordini": [], "equity": []}
+    if len(W) < 2:                  # non ancora partita: si racconta solo cosa leggerebbe oggi
+        try:
+            racconto = {**MOT.racconto(s, dati, W_tutta.tail(2), []), "decisioni": 0, "con_ordine": 0, "senza_ordine": 0,
+                        "giornale": [], "partenza": s.get("partenza")}
+        except Exception as e:  # noqa: BLE001
+            racconto = {"errore": f"{type(e).__name__}: {e}"}
+        return {"valore": capitale, "rendimento": 0.0, "pesi": {m: 0.0 for m in s["mercati"]}, "ordini": [], "equity": [],
+                "racconto": racconto}
     reg = []
     res = simula(con_ora, W, s.get("costi") or costi(s["mercati"]), capitale=capitale, soglia=s.get("soglia", 0.05),
                  candele_anno=365 if tf == "1d" else 365 * 24, registro=reg)
     eq = res.equity
     in_vigore = W.iloc[-2]          # deciso alla chiusura dell'ultima candela chiusa, eseguito ora
+    ordini = [{**o, "tempo": _tempo(o["tempo"])} for o in reg]
+    try:                            # 6/12/2026: il perché di ogni ordine e di ogni giorno senza ordini
+        racconto = MOT.racconto(s, dati, W, ordini)
+    except Exception as e:  # noqa: BLE001
+        racconto = {"errore": f"{type(e).__name__}: {e}"}
     return {"valore": float(eq.iloc[-1]), "rendimento": float(eq.iloc[-1] / capitale - 1),
             "pesi": {m: float(in_vigore[m]) for m in s["mercati"]},
-            "ordini": [{**o, "tempo": _tempo(o["tempo"])} for o in reg],
+            "ordini": ordini, "racconto": racconto,
             "equity": [[_tempo(t), round(float(v), 4)] for t, v in eq.items()],
             "costi": float(res.costi), **_operazioni(reg)}
 

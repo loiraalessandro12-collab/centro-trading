@@ -92,6 +92,9 @@ def main():
     app = os.path.join(QUI, "app")
     if os.path.isdir(app):      # l'app «Sfida 90» per il telefono: legge gli stessi file di dati/
         shutil.copytree(app, os.path.join(out, "app"), dirs_exist_ok=True)
+    cruscotto = os.path.join(QUI, "cruscotto")
+    if os.path.isdir(cruscotto):    # il cruscotto della gara (6/12/2026): ogni strategia con il perché delle sue scelte
+        shutil.copytree(cruscotto, os.path.join(out, "cruscotto"), dirs_exist_ok=True)
     print(f"Sito esportato in {out}: {len(os.listdir(dati))} file di dati", flush=True)
 
 
