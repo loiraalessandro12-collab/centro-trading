@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cruscotto della gara</title>
+<meta name="description" content="Ogni strategia in gara, cosa tiene, cosa non compra e perché: soldi finti, dati veri, aggiornato ogni mezz'ora.">
+<meta name="theme-color" content="#070B0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<link rel="icon" href="../app/icona-192.png">
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+/* Cruscotto della gara (6/12/2026). Regole di stile di Alessandro (skill stile-interfacce):
+   angoli concentrici (interno = esterno − bordo − padding, mai sotto metà), bordi bianchi trasparenti,
+   tema scuro con piani più alti più chiari e niente ombre, cifre tabulari allineate a destra, pastello per
+   i colori dei dati, gradiente solo sui tasti d'azione, niente animazioni sui comandi ripetuti. */
+:root{
+  --bg:#070B0A; --piano1:#0D1412; --piano2:#131C19; --piano3:#1A2521;
+  --bordo:rgba(255,255,255,.07); --bordo2:rgba(255,255,255,.12); --bordo-campo:rgba(255,255,255,.34);
+  --testo:#EEF3F0; --muto:#9BAAA3; --fioco:#6E7D76;
+  --menta:#9FE3B8; --rosa:#F3A6BE; --oro:#EBCB8B; --lilla:#C2B5F5; --cielo:#9CCBF2; --grigio:#7D8A84;
+  --menta-velo:rgba(159,227,184,.12); --rosa-velo:rgba(243,166,190,.12); --oro-velo:rgba(235,203,139,.12);
+  --r:20px; --r2:12px; --r3:8px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--testo);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.pos{color:var(--menta)} .neg{color:var(--rosa)} .zero{color:var(--muto)}
+.pagina{max-width:1440px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* --- testata */
+.testata{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.testata h1{font-size:28px}
+.testata .sotto{color:var(--muto);font-size:14px;margin-top:4px}
+.comandi{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.interruttore{display:inline-flex;background:var(--piano2);border:1px solid var(--bordo);border-radius:999px;padding:3px}
+.interruttore button{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muto)}
+.interruttore button[aria-pressed="true"]{background:var(--piano3);color:var(--testo);box-shadow:inset 0 0 0 1px var(--bordo2)}
+.stato-dati{font-size:12.5px;color:var(--fioco);display:flex;align-items:center;gap:6px}
+.stato-dati .puntino{width:7px;height:7px;border-radius:99px;background:var(--menta)}
+.stato-dati.vecchi .puntino{background:var(--oro)}
+
+/* --- numeri in alto */
+.numeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.numero{background:var(--piano1);border:1px solid var(--bordo);border-radius:16px;padding:14px 16px;min-width:0}
+.numero small{display:block;font-size:12px;color:var(--muto);letter-spacing:.02em}
+.numero b{display:block;font-size:24px;font-weight:650;margin-top:4px;line-height:1.15}
+.numero span{display:block;font-size:12.5px;color:var(--fioco);margin-top:3px}
+@media (max-width:600px){.numero{padding:12px}.numero b{font-size:20px}.testata h1{font-size:24px}}
+
+/* --- cosa compriamo oggi (tutta la gara) */
+.mercati{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:18px}
+.mercato{background:var(--piano1);border:1px solid var(--bordo);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.mercato .segno{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.mercato b{font-size:14px} .mercato span{font-size:12.5px;color:var(--muto)}
+
+/* --- due colonne */
+.corpo{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.corpo{grid-template-columns:minmax(0,1fr)}}
+
+/* --- elenco a sinistra */
+.elenco{background:var(--piano1);border:1px solid var(--bordo);border-radius:var(--r);padding:8px;position:sticky;top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.elenco h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--fioco);padding:12px 10px 6px;font-weight:600}
+.voce{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:left;
+  padding:9px 10px;border-radius:11px}   /* 20 − 8 − 1 = 11: concentrico con il pannello */
+.voce:hover{background:var(--piano2)}
+.voce[aria-current="true"]{background:var(--piano3);box-shadow:inset 0 0 0 1px var(--bordo2)}
+.voce .pt{width:8px;height:8px;border-radius:99px;background:var(--grigio)}
+.voce .pt.dentro{background:var(--menta)} .voce .pt.corto{background:var(--rosa)} .voce .pt.attesa{background:transparent;box-shadow:inset 0 0 0 1.5px var(--lilla)}
+.voce .nome{min-width:0}
+.voce .nome b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voce .nome small{display:block;font-size:12px;color:var(--fioco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voce .val{text-align:right;font-size:14px;font-weight:600}
+.voce .val small{display:block;font-size:11.5px;color:var(--fioco);font-weight:500}
+@media (max-width:980px){
+  .elenco{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:6px;border-radius:16px;scroll-snap-type:x proximity}
+  .elenco h3{display:none}
+  .voce{flex:0 0 auto;width:auto;min-width:150px;scroll-snap-align:start;border-radius:9px} /* 16 − 6 − 1 = 9 */
+  .voce .nome small{display:none}
+}
+
+/* --- pannello a destra */
+.dettaglio{display:grid;gap:12px;min-width:0}
+.pannello{background:var(--piano1);border:1px solid var(--bordo);border-radius:var(--r);padding:18px;min-width:0}
+.pannello h2{font-size:21px}
+.titolo-strategia{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start}
+.titolo-strategia .descr{color:var(--muto);font-size:14px;margin-top:6px;max-width:70ch}
+.titolo-strategia .grande{text-align:right}
+.titolo-strategia .grande b{display:block;font-size:30px;font-weight:650;line-height:1.1}
+.titolo-strategia .grande span{font-size:13px;color:var(--muto)}
+.etichette{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.etichetta{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--piano3);color:var(--muto);border:1px solid var(--bordo)}
+
+.schede-grafico{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muto)}
+.legenda i{display:inline-block;width:14px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.grafico{position:relative;height:420px;border-radius:var(--r2);overflow:hidden;background:var(--piano1)}
+@media (max-width:600px){.grafico{height:300px}}
+.sopra-grafico{position:absolute;left:12px;top:10px;z-index:3;pointer-events:none;font-size:12.5px;background:rgba(13,20,18,.86);
+  border:1px solid var(--bordo);border-radius:10px;padding:8px 10px;max-width:min(360px,80%)}
+.sopra-grafico b{font-size:13.5px}
+.vuoto{display:grid;place-items:center;height:100%;color:var(--muto);text-align:center;padding:20px;font-size:14px}
+
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1180px){.tre{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:640px){.tre{grid-template-columns:minmax(0,1fr)}}
+.scheda{background:var(--piano2);border:1px solid var(--bordo);border-radius:14px;padding:14px;min-width:0}
+.scheda h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--fioco);font-weight:600;margin-bottom:10px}
+.riga-pos{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--bordo)}
+.riga-pos:first-of-type{border-top:0;padding-top:0}
+.riga-pos b{font-size:14.5px} .riga-pos small{grid-column:1/-1;font-size:12px;color:var(--fioco)}
+.riga-pos .eur{text-align:right;font-weight:600}
+.perche{font-size:14.5px}
+.serve{margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--piano3);font-size:13.5px;color:var(--testo)} /* 14 − 14 + … : distante dal bordo, raggio suo */
+.serve small{display:block;color:var(--fioco);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.conti{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conti div small{display:block;font-size:12px;color:var(--muto)}
+.conti div b{display:block;font-size:22px;font-weight:650}
+.conti .barra{grid-column:1/-1;height:8px;border-radius:99px;background:var(--piano3);overflow:hidden;display:flex}
+.conti .barra i{display:block;height:100%}
+.conti p{grid-column:1/-1;font-size:12.5px;color:var(--fioco)}
+
+/* --- operazioni e giorni fermi */
+.lista-op{display:grid}
+.op{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--bordo);align-items:start}
+.op:first-child{border-top:0}
+.op .quando{font-size:13px;color:var(--muto)}
+.op .quando small{display:block;font-size:11.5px;color:var(--fioco)}
+.op .cosa b{font-size:14.5px;display:flex;align-items:center;gap:8px}
+.op .cosa b i{width:8px;height:8px;border-radius:99px;flex:0 0 auto}
+.op .cosa p{font-size:13.5px;color:var(--muto);margin-top:4px}
+.op .soldi{text-align:right;font-size:13.5px}
+.op .soldi small{display:block;font-size:11.5px;color:var(--fioco)}
+@media (max-width:600px){.op{grid-template-columns:minmax(0,1fr) auto}.op .quando{grid-column:1/-1}}
+.fermi summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fermi summary::-webkit-details-marker{display:none}
+.fermi summary span{font-size:13px;color:var(--muto)}
+.fermi[open] summary span .freccia{transform:rotate(180deg)}
+.freccia{display:inline-block;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.giorno{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--bordo);font-size:13.5px}
+.giorno .quando{color:var(--muto);font-size:13px}
+.giorno p{color:var(--muto)}
+.giorno p b{color:var(--testo);font-weight:600}
+.testa-sezione{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.testa-sezione span{font-size:13px;color:var(--muto)}
+.nota{font-size:12.5px;color:var(--fioco);margin-top:18px;text-align:center}
+.nota a{color:var(--muto)}
+@media (prefers-reduced-motion:reduce){.freccia{transition:none}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="testata">
+    <div>
+      <h1>Cruscotto della gara</h1>
+      <p class="sotto" id="sotto">Carico i dati…</p>
+    </div>
+    <div class="comandi">
+      <div class="interruttore" role="group" aria-label="Capitale di ogni strategia">
+        <button type="button" data-budget="100" aria-pressed="false">100 €</button>
+        <button type="button" data-budget="10000" aria-pressed="true">10.000 €</button>
+      </div>
+      <div class="stato-dati" id="statoDati"><span class="puntino"></span><span>—</span></div>
+    </div>
+  </header>
+
+  <section class="numeri" id="numeri" aria-label="La gara in numeri"></section>
+  <section class="mercati" id="mercati" aria-label="Cosa compriamo oggi"></section>
+
+  <div class="corpo">
+    <nav class="elenco" id="elenco" aria-label="Strategie"></nav>
+    <main class="dettaglio" id="dettaglio"></main>
+  </div>
+  <p class="nota">Soldi finti, prezzi veri (Kraken e borsa). Le decisioni si prendono alla chiusura del giorno e si eseguono all'apertura del giorno dopo, con commissioni e slittamento. Nessuna di queste strategie è un consiglio di investimento. · <a href="../app/">App Sfida 90</a></p>
+</div>
+
+<script>
+"use strict";
+const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Libeccio", p3: "Ponente", p4: "Ostro",
+  p5: "Levante", p6: "Bora", sma200: "Sirio", vecchio: "Polare", oro_dosato: "Aurea", oro_nucleo: "Lingotto",
+  mix_oro: "Orione", mix_voto: "Antares", p3_30: "Zefiro", p3_neutra: "Scirocco", nasdaq2: "Altair",
+  btc: "Bitcoin tenuto", mista: "Metà bitcoin, metà oro", oro: "Oro tenuto",
+  v_turtle: "Tartaruga", v_donchian: "Falco", v_turtle_ls: "Tartaruga doppia", v_oro_rotture: "Ariete",
+  v_turtle_leva: "Lepre", v_nasdaq_oro: "Bilancia"};
+const CONFRONTI = new Set(["btc", "mista", "oro"]);
+const NOMI_M = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", LIQ: "Liquidità all'€STR"};
+const BREVI = {BTC_EUR: "bitcoin", ORO_EUR: "oro", LQQ_EUR: "il Nasdaq ×2", LIQ: "liquidità all'€STR"};
+const COLORI_M = {BTC_EUR: "var(--oro)", ORO_EUR: "var(--oro)", LQQ_EUR: "var(--cielo)", LIQ: "var(--lilla)"};
+const C = {menta: "#9FE3B8", rosa: "#F3A6BE", oro: "#EBCB8B", lilla: "#C2B5F5", cielo: "#9CCBF2", grigio: "#7D8A84", testo: "#EEF3F0", muto: "#9BAAA3"};
+
+const nf = (d) => new Intl.NumberFormat("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always"});
+const euro = (v, d = 0) => nf(d).format(v) + " €";
+const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(d).format(Math.abs(v * 100)) + "%";
+const segno = (v) => v > 0.00005 ? "pos" : v < -0.00005 ? "neg" : "zero";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const giorno = (t, anno) => new Date(t * 1000).toLocaleDateString("it-IT", {day: "numeric", month: "short", ...(anno ? {year: "numeric"} : {}), timeZone: "UTC"});
+const nomeM = (m) => NOMI_M[m] || m.replace("_EUR", "");
+
+let budget = 10000, stato = null, scelta = null, grafico = null, vista = "valore";
+const candele = {};
+try { budget = Number(localStorage.getItem("cruscotto-budget")) || 10000; } catch (e) {}
+
+function tipo(s) { return CONFRONTI.has(s.id) ? "confronto" : s.gruppo === "fuori concorso" ? "fuori" : "gara"; }
+function investito(s) {   // quota del conto nei mercati veri (non liquidità), long e short
+  return Object.entries(s.pesi || {}).filter(([m]) => m !== "LIQ" && m !== "QQQ_USD").reduce((a, [, w]) => a + Math.abs(w), 0);
+}
+function corto(s) { return Object.values(s.pesi || {}).some((w) => w < -1e-6); }
+function nonPartita(s) { return (s.racconto && s.racconto.partenza && !(s.curva || []).some(([, r]) => r !== 0)) && (s.operazioni || []).length === 0; }
+
+async function carica() {
+  const r = await fetch(`../dati/stato_${budget}.json?t=${Date.now()}`, {cache: "no-store"});
+  if (!r.ok) throw new Error("stato " + r.status);
+  const nuovo = await r.json();
+  if (stato && nuovo.adesso === stato.adesso && nuovo.budget === stato.budget) return;   // niente di nuovo: non ridisegno
+  stato = nuovo;
+  for (const m of ["BTC_EUR", "ORO_EUR"]) {
+    if (candele[m]) continue;
+    try { const c = await fetch(`../dati/candele_${m}_1d.json?t=${Date.now()}`); if (c.ok) candele[m] = await c.json(); } catch (e) {}
+  }
+  if (!scelta || !stato.arena.some((s) => s.id === scelta)) {
+    const h = location.hash.slice(1);
+    scelta = stato.arena.some((s) => s.id === h) ? h : "p1";
+  }
+  disegna();
+}
+
+function disegna() {
+  document.querySelectorAll("[data-budget]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.budget) === budget)));
+  const tutte = stato.arena.map((s) => ({...s, sopr: SOPRANNOMI[s.id] || s.nome, tipo: tipo(s)}));
+  const gara = tutte.filter((s) => s.tipo === "gara");
+  // testata e stato dei dati
+  const inizio = Date.parse(stato.partenza + "T00:00:00Z");
+  const n = Math.min(90, Math.max(1, Math.floor((Date.now() - inizio) / 864e5) + 1));
+  document.getElementById("sotto").textContent = `Giorno ${n} di 90 · ${gara.length} strategie in gara, ${tutte.filter((s) => s.tipo === "fuori").length} fuori concorso · ${euro(budget)} finti a testa`;
+  const agg = Date.parse(stato.adesso), vecchi = Date.now() - agg > 90 * 60e3;
+  const sd = document.getElementById("statoDati");
+  sd.classList.toggle("vecchi", vecchi);
+  sd.lastElementChild.textContent = (vecchi ? "Dati fermi dalle " : "Aggiornato alle ") +
+    new Date(agg).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}) + (vecchi ? "" : " · ogni 30 min");
+  numeri(gara, tutte);
+  mercati(gara);
+  elenco(tutte);
+  dettaglio(tutte.find((s) => s.id === scelta), tutte);
+}
+
+function numeri(gara, tutte) {
+  const media = gara.reduce((a, s) => a + s.rendimento, 0) / gara.length;
+  const btc = tutte.find((s) => s.id === "btc");
+  const ops = gara.reduce((a, s) => a + (s.n_ordini || 0), 0);
+  const fermi = gara.reduce((a, s) => a + ((s.racconto || {}).senza_ordine || 0), 0);
+  const dec = gara.reduce((a, s) => a + ((s.racconto || {}).decisioni || 0), 0);
+  const dentro = gara.filter((s) => investito(s) > 0.001).length;
+  const migliore = [...gara].sort((a, b) => b.rendimento - a.rendimento)[0];
+  const valoreTot = gara.reduce((a, s) => a + s.valore, 0);
+  const html = [
+    ["Media della gara", `<span class="${segno(media)}">${pct(media)}</span>`, btc ? `Bitcoin tenuto ${pct(btc.rendimento)}` : ""],
+    ["Conto di tutta la gara", euro(valoreTot), `partito da ${euro(budget * gara.length)}`],
+    ["Operazioni fatte", nf(0).format(ops), `in ${nf(0).format(dec)} decisioni giornaliere`],
+    ["Giorni senza operazioni", nf(0).format(fermi), "scelte di restare fermi, motivate"],
+    ["Investite adesso", `${dentro} su ${gara.length}`, "le altre sono in euro o liquidità"],
+    ["In testa", esc(migliore.sopr), `<span class="${segno(migliore.rendimento)}">${pct(migliore.rendimento)}</span>`],
+  ].map(([t, b, s]) => `<div class="numero"><small>${t}</small><b class="num">${b}</b><span class="num">${s}</span></div>`).join("");
+  document.getElementById("numeri").innerHTML = html;
+}
+
+function mercati(gara) {
+  const tot = {};
+  for (const s of gara) for (const [m, w] of Object.entries(s.pesi || {})) {
+    if (m === "QQQ_USD") continue;
+    const t = tot[m] || (tot[m] = {n: 0, eur: 0, short: 0, mercati: 0});
+    t.mercati++;
+    if (Math.abs(w) > 0.001) { t.n++; t.eur += s.valore * Math.abs(w); if (w < 0) t.short++; }
+  }
+  const coin = gara.filter((s) => s.id === "p5");
+  const ordine = ["BTC_EUR", "ORO_EUR", "LQQ_EUR", "LIQ"];
+  const righe = ordine.filter((m) => tot[m]).map((m) => {
+    const t = tot[m], si = t.n > 0;
+    const sig = {BTC_EUR: "₿", ORO_EUR: "Au", LQQ_EUR: "NQ", LIQ: "€"}[m];
+    return `<div class="mercato"><span class="segno" style="background:${si ? "var(--menta-velo)" : "var(--piano3)"};color:${si ? "var(--menta)" : "var(--fioco)"}">${sig}</span>
+      <b>${m === "LIQ" ? (si ? "Teniamo" : "Non teniamo") : si ? "Compriamo" : "Non compriamo"} ${esc(BREVI[m] || nomeM(m))}</b>
+      <span class="num">${si ? `${t.n} strategie su ${t.mercati} · ${euro(t.eur)}${t.short ? ` · ${t.short} short` : ""}` : (t.mercati === 1 ? "l'unica strategia che può è fuori" : `nessuna delle ${t.mercati} che possono`)}</span></div>`;
+  });
+  if (coin.length) {
+    const c = coin[0], dentro = investito(c) > 0.001;
+    righe.splice(1, 0, `<div class="mercato"><span class="segno" style="background:${dentro ? "var(--menta-velo)" : "var(--piano3)"};color:${dentro ? "var(--menta)" : "var(--fioco)"}">◎</span>
+      <b>${dentro ? "Compriamo" : "Non compriamo"} altre monete</b><span>${dentro ? "Levante tiene le più forti" : "Levante aspetta bitcoin in tendenza"}</span></div>`);
+  }
+  document.getElementById("mercati").innerHTML = righe.join("");
+}
+
+function statoPunto(s) {
+  if (nonPartita(s)) return "attesa";
+  if (corto(s)) return "corto";
+  return investito(s) > 0.001 ? "dentro" : "";
+}
+function riassuntoPesi(s) {
+  if (nonPartita(s)) return "parte il " + giorno(Date.parse(s.racconto.partenza) / 1000);
+  const p = Object.entries(s.pesi || {}).filter(([m, w]) => m !== "QQQ_USD" && Math.abs(w) > 0.001);
+  if (!p.length) return "tutto in euro";
+  return p.map(([m, w]) => `${w < 0 ? "short " : ""}${({LIQ: "liquidità", LQQ_EUR: "Nasdaq ×2"})[m] || nomeM(m).toLowerCase()} ${nf(0).format(Math.abs(w) * 100)}%`).join(" · ");
+}
+
+function elenco(tutte) {
+  const gruppi = [["In gara", "gara"], ["Fuori concorso", "fuori"], ["Confronti", "confronto"]];
+  let html = "";
+  for (const [titolo, t] of gruppi) {
+    const l = tutte.filter((s) => s.tipo === t).sort((a, b) => b.rendimento - a.rendimento);
+    if (!l.length) continue;
+    html += `<h3>${titolo}</h3>` + l.map((s) => `<button type="button" class="voce" data-id="${esc(s.id)}" aria-current="${s.id === scelta}">
+      <span class="pt ${statoPunto(s)}" aria-hidden="true"></span>
+      <span class="nome"><b>${esc(s.sopr)}</b><small>${esc(riassuntoPesi(s))}</small></span>
+      <span class="val num ${segno(s.rendimento)}">${pct(s.rendimento)}<small>${nf(0).format(s.n_ordini || 0)} op.</small></span></button>`).join("");
+  }
+  const el = document.getElementById("elenco");
+  el.innerHTML = html;
+  el.querySelectorAll(".voce").forEach((b) => b.addEventListener("click", () => {
+    scelta = b.dataset.id; history.replaceState(null, "", "#" + scelta);
+    el.querySelectorAll(".voce").forEach((x) => x.setAttribute("aria-current", String(x.dataset.id === scelta)));
+    dettaglio(tutte.find((s) => s.id === scelta), tutte);
+    if (matchMedia("(max-width:980px)").matches) document.getElementById("dettaglio").scrollIntoView({block: "start"});
+  }));
+}
+
+function posizioni(s) {
+  const prezzi = stato.prezzi || {};
+  const righe = [];
+  let usato = 0;
+  for (const [m, w] of Object.entries(s.pesi || {})) {
+    if (m === "QQQ_USD" || Math.abs(w) < 0.001) continue;
+    usato += Math.abs(w);
+    const p = prezzi[m] && (prezzi[m].prezzo || prezzi[m].ultimo || prezzi[m]);
+    righe.push(`<div class="riga-pos"><b>${w < 0 ? "Short su " : ""}${esc(nomeM(m))}</b><span class="eur num">${euro(s.valore * Math.abs(w))}</span>
+      <small class="num">${nf(0).format(Math.abs(w) * 100)}% del conto${typeof p === "number" ? ` · prezzo ora ${nf(p < 100 ? 2 : 0).format(p)} €` : ""}</small></div>`);
+  }
+  const resto = Math.max(0, 1 - usato);
+  if (resto > 0.001) righe.push(`<div class="riga-pos"><b>Euro fermi</b><span class="eur num">${euro(s.valore * resto)}</span><small class="num">${nf(0).format(resto * 100)}% del conto, nessun rischio</small></div>`);
+  const non = (s.mercati || stato.strategie.find((x) => x.id === s.id)?.mercati || []).filter((m) => m !== "QQQ_USD" && m !== "LIQ" && Math.abs((s.pesi || {})[m] || 0) < 0.001);
+  const nonTxt = non.length > 6 ? `${non.length} monete` : non.map((m) => BREVI[m] || nomeM(m).toLowerCase()).join(", ");
+  return righe.join("") + (non.length ? `<div class="riga-pos"><small>Non compriamo: ${esc(nonTxt)}</small></div>` : "");
+}
+
+function dettaglio(s, tutte) {
+  if (!s) return;
+  const rc = s.racconto || {};
+  const op = (s.operazioni || []).slice().reverse();
+  const giornale = (rc.giornale || []);
+  const fermi = giornale.filter((g) => !g.ordini.length);
+  const conOrd = rc.con_ordine || 0, senza = rc.senza_ordine || 0, dec = rc.decisioni || 0;
+  const info = stato.strategie.find((x) => x.id === s.id) || {};
+  const np = nonPartita(s);
+  const etich = [s.tipo === "gara" ? "In gara" : s.tipo === "fuori" ? "Fuori concorso" : "Confronto", (info.origine || s.origine || "")]
+    .filter(Boolean).map((t) => `<span class="etichetta">${esc(t)}</span>`).join("");
+  const conti = dec ? `<div class="conti">
+      <div><small>Operazioni fatte</small><b class="num">${nf(0).format(s.n_ordini || 0)}</b></div>
+      <div><small>Giorni fermi</small><b class="num">${nf(0).format(senza)}</b></div>
+      <div class="barra" aria-hidden="true"><i style="width:${conOrd / dec * 100}%;background:var(--menta)"></i><i style="width:${senza / dec * 100}%;background:var(--piano3)"></i></div>
+      <p class="num">${nf(0).format(dec)} decisioni dalla partenza: ${nf(0).format(conOrd)} giorni con operazioni, ${nf(0).format(senza)} senza. Commissioni pagate ${euro(s.costi || 0, 2)}.</p></div>`
+    : `<p class="perche">Parte il ${esc(giorno(Date.parse(rc.partenza || "2026-12-07") / 1000, true))}: da quel giorno conta le sue decisioni.</p>`;
+
+  document.getElementById("dettaglio").innerHTML = `
+  <section class="pannello">
+    <div class="titolo-strategia">
+      <div style="min-width:0">
+        <h2>${esc(s.sopr)} <span style="color:var(--fioco);font-weight:500;font-size:15px">· ${esc(s.nome)}</span></h2>
+        <p class="descr">${esc(s.descrizione || info.descrizione || "")}</p>
+        <div class="etichette">${etich}</div>
+      </div>
+      <div class="grande num"><b class="${segno(s.rendimento)}">${pct(s.rendimento, 2)}</b><span>${euro(s.valore, 2)} da ${euro(budget)}</span></div>
+    </div>
+    <div class="schede-grafico">
+      <div class="interruttore" role="group" aria-label="Cosa mostra il grafico">
+        <button type="button" data-vista="valore" aria-pressed="${vista === "valore"}">Valore del conto</button>
+        <button type="button" data-vista="prezzo" aria-pressed="${vista === "prezzo"}">Prezzo e operazioni</button>
+      </div>
+      <div class="legenda" id="legenda"></div>
+    </div>
+    <div class="grafico" id="grafico"></div>
+  </section>
+  <div class="tre">
+    <section class="scheda"><h3>Cosa teniamo adesso</h3>${np ? `<p class="perche">Ancora niente: parte il ${esc(giorno(Date.parse(rc.partenza) / 1000))}.</p>` : posizioni(s)}</section>
+    <section class="scheda"><h3>Perché${rc.deciso_il ? ` · chiusura del ${esc(giorno(rc.deciso_il))}` : ""}</h3>
+      <p class="perche">${np && rc.adesso ? "Se partisse oggi: " : ""}${esc(rc.adesso || (rc.errore ? "Spiegazione non disponibile: " + rc.errore : "Spiegazione in arrivo al prossimo aggiornamento."))}</p>
+      ${rc.serve ? `<div class="serve"><small>Cosa la farebbe cambiare</small>${esc(rc.serve)}</div>` : ""}</section>
+    <section class="scheda"><h3>Operazioni e attese</h3>${conti}</section>
+  </div>
+  <section class="pannello">
+    <div class="testa-sezione"><h2>Operazioni fatte</h2><span class="num">${op.length ? nf(0).format(op.length) + (op.length === 1 ? " operazione" : " operazioni") : ""}</span></div>
+    ${op.length ? `<div class="lista-op">${op.map((o) => `<div class="op">
+        <div class="quando num">${esc(giorno(o.t))}<small>all'apertura</small></div>
+        <div class="cosa"><b><i style="background:${o.lato === "compra" ? C.menta : C.rosa}"></i>${esc(o.cosa || (o.lato === "compra" ? "Compra " : "Vende ") + nomeM(o.m))}</b>
+          <p>${esc(o.motivo || "")}</p></div>
+        <div class="soldi num">${euro(o.eur)}<small>a ${nf(o.prezzo < 100 ? 2 : 0).format(o.prezzo)} · costo ${euro(o.costo || 0, 2)}</small></div></div>`).join("")}</div>`
+      : `<p class="perche" style="color:var(--muto)">${np ? "Nessuna operazione: la strategia non è ancora partita." : "Nessuna operazione dalla partenza: le regole non hanno mai dato il via. Il perché, giorno per giorno, è qui sotto."}</p>`}
+  </section>
+  ${giornale.length ? `<section class="pannello"><details class="fermi" ${op.length ? "" : "open"}>
+    <summary><h2>Giorni senza operazioni</h2><span class="num">${nf(0).format(fermi.length)} negli ultimi ${giornale.length} giorni <span class="freccia">▾</span></span></summary>
+    <div style="margin-top:8px">${giornale.map((g) => `<div class="giorno"><div class="quando num">${esc(giorno(g.t))}</div>
+      <p>${g.ordini.length ? `<b>${esc(g.ordini.join(" · "))}.</b> ` : "<b>Ferma.</b> "}${esc(g.motivo)}</p></div>`).join("")}</div>
+  </details></section>` : ""}`;
+
+  document.querySelectorAll("[data-vista]").forEach((b) => b.addEventListener("click", () => {
+    vista = b.dataset.vista;
+    document.querySelectorAll("[data-vista]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.vista === vista)));
+    disegnaGrafico(s, tutte);
+  }));
+  disegnaGrafico(s, tutte);
+}
+
+function mercatoPrincipale(s) {
+  const ms = (stato.strategie.find((x) => x.id === s.id) || {}).mercati || Object.keys(s.pesi || {});
+  if (ms.includes("BTC_EUR")) return "BTC_EUR";
+  if (ms.includes("ORO_EUR")) return "ORO_EUR";
+  return null;
+}
+
+function disegnaGrafico(s, tutte) {
+  const box = document.getElementById("grafico");
+  if (grafico) { grafico.remove(); grafico = null; }
+  box.innerHTML = "";
+  const leg = document.getElementById("legenda");
+  if (typeof LightweightCharts === "undefined") { box.innerHTML = `<div class="vuoto">Il grafico non si è caricato (serve internet per la libreria).</div>`; return; }
+  const opz = {autoSize: true, layout: {background: {color: "transparent"}, textColor: C.muto, fontSize: 12,
+      fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif"},
+    grid: {vertLines: {visible: false}, horzLines: {color: "rgba(255,255,255,.05)"}},
+    rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false, timeVisible: false, fixLeftEdge: true, fixRightEdge: true},
+    crosshair: {mode: 0, vertLine: {color: "rgba(255,255,255,.25)", labelBackgroundColor: "#1A2521"}, horzLine: {color: "rgba(255,255,255,.15)", labelBackgroundColor: "#1A2521"}},
+    localization: {locale: "it-IT", priceFormatter: (p) => nf(p < 100 ? 2 : 0).format(p)}, handleScroll: {mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false},
+    handleScale: {mouseWheel: false, pinch: true, axisPressedMouseMove: true, axisDoubleClickReset: true}};
+  const ops = (s.operazioni || []);
+  if (vista === "prezzo") {
+    const m = mercatoPrincipale(s);
+    const cc = m && candele[m];
+    if (!cc || !cc.length) { box.innerHTML = `<div class="vuoto">Per questa strategia non c'è un grafico dei prezzi: guarda «Valore del conto».</div>`; leg.innerHTML = ""; return; }
+    grafico = LightweightCharts.createChart(box, opz);
+    const serie = grafico.addCandlestickSeries({upColor: C.menta, downColor: C.rosa, borderVisible: false, wickUpColor: C.menta, wickDownColor: C.rosa});
+    const dati = cc.map(([t, o, h, l, c]) => ({time: t, open: o, high: h, low: l, close: c}));
+    serie.setData(dati);
+    const tempi = dati.map((d) => d.time);
+    const marc = ops.filter((o) => o.m === m).map((o) => ({time: aggancia(o.t, tempi), position: o.lato === "compra" ? "belowBar" : "aboveBar",
+      color: o.lato === "compra" ? C.menta : C.rosa, shape: o.lato === "compra" ? "arrowUp" : "arrowDown", text: o.lato === "compra" ? "compra" : "vende"}))
+      .filter((x) => x.time).sort((a, b) => a.time - b.time);
+    serie.setMarkers(marc);
+    const part = Date.parse(stato.partenza + "T00:00:00Z") / 1000;
+    grafico.timeScale().setVisibleRange({from: part - 40 * 86400, to: tempi[tempi.length - 1]});
+    leg.innerHTML = `<span>${esc(nomeM(m))} in euro, candele giornaliere</span><span><i style="background:${C.menta}"></i>compra</span><span><i style="background:${C.rosa}"></i>vende</span>`;
+    sopra(box, grafico, serie, (d) => `<b>${esc(nomeM(m))}</b> · ${nf(d.close < 100 ? 2 : 0).format(d.close)} €`, ops.filter((o) => o.m === m), tempi);
+    return;
+  }
+  const curva = (s.curva || []);
+  if (curva.length < 2) { box.innerHTML = `<div class="vuoto">${nonPartita(s) ? "La curva comincia il giorno della partenza." : "Dati non ancora pronti."}</div>`; leg.innerHTML = ""; return; }
+  grafico = LightweightCharts.createChart(box, opz);
+  const t0 = curva[0][0];
+  const conf = [["btc", C.oro, "Bitcoin tenuto"], ["oro", C.lilla, "Oro tenuto"]].filter(([id]) => id !== s.id);
+  const legenda = [`<span><i style="background:${C.menta}"></i>${esc(s.sopr)}</span>`];
+  for (const [id, col, nome] of conf) {
+    const x = tutte.find((y) => y.id === id);
+    if (!x || !(x.curva || []).length) continue;
+    const base = x.curva.filter(([t]) => t <= t0).pop() || x.curva[0];
+    const dati = x.curva.filter(([t]) => t >= t0).map(([t, r]) => ({time: t, value: budget * (1 + r) / (1 + base[1])}));
+    const ser = grafico.addLineSeries({color: col, lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false});
+    ser.setData(dati);
+    legenda.push(`<span><i style="background:${col}"></i>${nome}</span>`);
+  }
+  const serie = grafico.addAreaSeries({lineColor: C.menta, lineWidth: 2, topColor: "rgba(159,227,184,.22)", bottomColor: "rgba(159,227,184,0)", priceLineVisible: false});
+  const dati = curva.map(([t, r]) => ({time: t, value: budget * (1 + r)}));
+  serie.setData(dati);
+  serie.createPriceLine({price: budget, color: "rgba(255,255,255,.25)", lineWidth: 1, lineStyle: 1, axisLabelVisible: false, title: "partenza"});
+  const tempi = dati.map((d) => d.time);
+  const marc = ops.map((o) => ({time: aggancia(o.t, tempi), position: o.lato === "compra" ? "belowBar" : "aboveBar",
+    color: o.lato === "compra" ? C.menta : C.rosa, shape: "circle", size: 0.6})).filter((x) => x.time).sort((a, b) => a.time - b.time);
+  serie.setMarkers(marc);
+  adatta(grafico);
+  legenda.push(`<span><i style="background:${C.menta};width:6px;height:6px;border-radius:9px"></i>operazione</span>`);
+  leg.innerHTML = legenda.join("");
+  sopra(box, grafico, serie, (d) => `<b>${euro(d.value, 2)}</b> · <span class="${segno(d.value / budget - 1)}">${pct(d.value / budget - 1, 2)}</span>`, ops, tempi);
+}
+
+function adatta(ch) {   // con autoSize la misura arriva un attimo dopo: si adatta quando il riquadro ha la sua larghezza
+  ch.timeScale().fitContent();
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (grafico === ch) ch.timeScale().fitContent(); }));
+}
+
+function aggancia(t, tempi) {   // giorno dell'operazione sul calendario del grafico (l'ultimo giorno non dopo)
+  const g = Math.floor(t / 86400) * 86400;
+  let k = null;
+  for (const x of tempi) { if (x <= g) k = x; else break; }
+  return k;
+}
+
+function sopra(box, chart, serie, testo, ops, tempi) {
+  const tip = document.createElement("div");
+  tip.className = "sopra-grafico"; tip.hidden = true;
+  box.appendChild(tip);
+  chart.subscribeCrosshairMove((p) => {
+    const d = p.time && p.seriesData.get(serie);
+    if (!d) { tip.hidden = true; return; }
+    const ques = ops.filter((o) => aggancia(o.t, tempi) === p.time);
+    tip.innerHTML = `<div class="num">${esc(giorno(p.time, true))} · ${testo(d)}</div>` +
+      ques.map((o) => `<div style="margin-top:6px"><b style="color:${o.lato === "compra" ? C.menta : C.rosa}">${esc(o.cosa)}</b><div style="color:${C.muto};margin-top:2px">${esc((o.motivo || "").slice(0, 220))}${(o.motivo || "").length > 220 ? "…" : ""}</div></div>`).join("");
+    tip.hidden = false;
+  });
+}
+
+document.querySelectorAll("[data-budget]").forEach((b) => b.addEventListener("click", () => {
+  budget = Number(b.dataset.budget);
+  try { localStorage.setItem("cruscotto-budget", String(budget)); } catch (e) {}
+  carica().catch(errore);
+}));
+function errore(e) {
+  document.getElementById("sotto").textContent = "Non riesco a leggere i dati della gara (" + e.message + "). Riprovo fra un minuto.";
+  setTimeout(() => carica().catch(errore), 60e3);
+}
+carica().catch(errore);
+setInterval(() => carica().catch(() => {}), 5 * 60e3);   // i dati cambiano ogni mezz'ora: controllo ogni 5 minuti
+</script>
+</body>
+</html>
