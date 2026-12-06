@@ -23,6 +23,7 @@ from bot_definitivo import ricette as R  # noqa: E402
 from torneo import strategie as ST  # noqa: E402
 from torneo import strategie_oro as SO  # noqa: E402
 from torneo import strategie_ricerca as SR  # noqa: E402
+from torneo import strategie_video as SV  # noqa: E402
 from torneo.motore import Costi, simula  # noqa: E402
 
 MERCATI = {"BTC_EUR": "BTC/EUR", "ETH_EUR": "ETH/EUR", "SOL_EUR": "SOL/EUR", "ORO_EUR": "PAXG/EUR"}
@@ -163,6 +164,28 @@ STRATEGIE = [
           "commissione fissa del broker pesa."),
      "costi": {"LQQ_EUR": COSTI_ETF, "LIQ": Costi(commissione=0.0, slittamento=0.0), "QQQ_USD": Costi(commissione=0.0, slittamento=0.0)},
      "partenza": "2026-11-09"},
+    # --- FUORI CONCORSO (2026-12-06, richiesta di Alessandro: più strategie da guardare, anche long e short).
+    # Regole dei video provate in torneo/video_rotture.py, fissate prima della partenza (7/12/2026). Non contano per
+    # il verdetto della prova di 90 giorni partita il 4/11: girano da sole, dal 7/12 in avanti.
+    {**_s("v_turtle", "Tartarughe su bitcoin, solo long", "fuori concorso", "1d", ["BTC_EUR"],
+          lambda d: SV.rotture(d, "BTC_EUR", "turtle", "L"), "Video del 6/12/2026 (Turtle, H_w4c63UF2c)",
+          "Compra bitcoin quando chiude sopra il massimo degli ultimi 20 giorni; vende sotto il minimo degli ultimi "
+          "10 giorni o se perde 2 volte l'oscillazione media (ATR). Sul passato 2018-2026 con i costi della gara: +27% "
+          "l'anno, calo massimo 48%, 38% di operazioni vinte (bitcoin tenuto +22%, calo 80%)."), "partenza": "2026-12-07"},
+    {**_s("v_donchian", "Rotture a 20 giorni con media 200 su bitcoin", "fuori concorso", "1d", ["BTC_EUR"],
+          lambda d: SV.rotture(d, "BTC_EUR", "donchian", "L"), "Video del 6/12/2026 (TradeIQ, tSTd_kvNFGw)",
+          "Compra bitcoin quando rompe il massimo di 20 giorni ed è sopra la media a 200; esce sotto il minimo di "
+          "20 giorni o con lo stop a 1,5 ATR. Sul passato 2018-2026: +27% l'anno, calo massimo 46%, 38% di vinte."), "partenza": "2026-12-07"},
+    {**_s("v_turtle_ls", "Tartarughe su bitcoin, long e short", "fuori concorso", "1d", ["BTC_EUR"],
+          lambda d: SV.rotture(d, "BTC_EUR", "turtle", "LS"), "Video del 6/12/2026 (Turtle, versione long e short)",
+          "Come le Tartarughe, ma quando bitcoin rompe il minimo di 20 giorni va anche short (contratti senza leva). "
+          "Nelle prove la parte short ha sempre perso: è qui per vedere dal vivo se il long e short aiuta. Sul passato 2018-2026: +11% l'anno, calo massimo 70%."),
+     "costi": {"BTC_EUR": Costi(commissione=0.0005, slittamento=0.0005, fin_long_annuo=0.10, fin_short_annuo=0.0)},
+     "partenza": "2026-12-07"},
+    {**_s("v_oro_rotture", "Rotture a 20 giorni con media 200 sull'oro, long e short", "fuori concorso", "1d", ["ORO_EUR"],
+          lambda d: SV.rotture(d, "ORO_EUR", "donchian", "LS"), "Video del 6/12/2026 (TradeIQ), applicato all'oro",
+          "Long sull'oro quando rompe il massimo di 20 giorni sopra la media a 200, short quando rompe il minimo "
+          "sotto la media (CFD). Sul passato 2018-2026: 0% l'anno, calo massimo 41% (oro tenuto +14%)."), "costi": COSTI_CFD_ORO, "partenza": "2026-12-07"},
 ]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 

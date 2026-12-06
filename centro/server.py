@@ -385,7 +385,12 @@ def riassunto(budget: int) -> dict:
             righe.append({"id": s["id"], "nome": s["nome"], "gruppo": s["gruppo"], "tf": s["tf"], "origine": s["origine"],
                           "descrizione": s["descrizione"], "valore": r["valore"], "rendimento": r["rendimento"],
                           "pesi": r["pesi"], "n_ordini": len(r["ordini"]), "ultimo_ordine": ultimo,
-                          "costi": r.get("costi", 0.0), "curva": _curva_giornaliera(r.get("equity"), float(budget))})
+                          "costi": r.get("costi", 0.0), "curva": _curva_giornaliera(r.get("equity"), float(budget)),
+                          # ultimi ordini, per il diario «cosa è successo» dell'app (2026-12-06)
+                          "ordini_recenti": [{"t": o["tempo"], "m": o["mercato"], "lato": o["lato"],
+                                              "prezzo": round(float(o["prezzo"]), 2), "eur": round(float(o["importo_eur"]), 2),
+                                              "prima": round(float(o["peso_prima"]), 3), "dopo": round(float(o["peso_dopo"]), 3)}
+                                             for o in r["ordini"][-12:]]})
         avvisi = []
         adesso = _ora_utc()
         for tf, limite, nome in (("1d", pd.Timedelta(hours=26), "giornaliere"), ("1h", pd.Timedelta(hours=2), "orarie")):
