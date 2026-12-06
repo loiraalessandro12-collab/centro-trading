@@ -62,6 +62,16 @@ h3{font-size:15px;margin:0}
 .lista{display:flex;flex-direction:column}
 .riga{display:grid;grid-template-columns:26px minmax(0,1fr) 64px auto;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);width:100%}
 .riga:last-child{border-bottom:0}
+.tris{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:10px 0 12px}
+.tris small{display:block;font-size:12px;color:var(--muted)}
+.tris b{display:block;font-size:22px;margin-top:2px}
+.mossa{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:start;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.mossa:last-child{border-bottom:0}
+.mossa .punto{width:8px;height:8px;border-radius:99px;margin-top:6px}
+.mossa .punto.su{background:var(--pos)} .mossa .punto.giu{background:var(--neg)}
+.mossa .testo-mossa{min-width:0;font-size:14px}
+.mossa small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mossa .quando{font-size:12px;color:var(--dim);white-space:nowrap}
 .riga .n{font-size:13px;color:var(--dim);text-align:center}
 .riga .nome{min-width:0}
 .riga .nome b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -157,9 +167,11 @@ const CONTROLLI = [["3 dic", Date.UTC(2026, 11, 3)], ["2 gen", Date.UTC(2027, 0,
 const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Libeccio", p3: "Ponente", p4: "Ostro",
   p5: "Levante", p6: "Bora", sma200: "Sirio", vecchio: "Polare", oro_dosato: "Aurea", oro_nucleo: "Lingotto",
   mix_oro: "Orione", mix_voto: "Antares", p3_30: "Zefiro", p3_neutra: "Scirocco", nasdaq2: "Altair",
-  btc: "Bitcoin tenuto", mista: "Metà bitcoin, metà oro", oro: "Oro tenuto"};
+  btc: "Bitcoin tenuto", mista: "Metà bitcoin, metà oro", oro: "Oro tenuto",
+  v_turtle: "Tartaruga", v_donchian: "Falco", v_turtle_ls: "Tartaruga doppia", v_oro_rotture: "Ariete"};
+const FUORI_DAL = Date.UTC(2026, 11, 7);
 const CONFRONTI = new Set(["btc", "mista", "oro"]);
-const GRUPPI = {profilo: "Bitcoin", letteratura: "Classiche", confronto: "Confronto", oro: "Oro", mix: "Miste", mesi: "Miste", ricerca: "Ricerca"};
+const GRUPPI = {profilo: "Bitcoin", letteratura: "Classiche", confronto: "Confronto", oro: "Oro", mix: "Miste", mesi: "Miste", ricerca: "Ricerca", "fuori concorso": "Fuori concorso"};
 const MERCATI = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità"};
 const FAMIGLIE_TEMA = {"media mobile": "venti", "momentum nel tempo": "venti", "rottura di canale": "rapaci", "ritorno alla media": "maree", "stagionalità e calendario": "stelle", "allocazione": "costellazioni"};
 let budget = 10000;
@@ -221,7 +233,8 @@ function strategie() {
   if (!S.stato) return [];
   const meta = Object.fromEntries((S.stato.strategie || []).map((m) => [m.id, m]));
   return (S.stato.arena || []).map((a) => ({...meta[a.id], ...a, soprannome: soprannome(a.id, a.nome),
-    confronto: CONFRONTI.has(a.id), gruppoNome: GRUPPI[(meta[a.id] || a).gruppo] || "Altre"}))
+    confronto: CONFRONTI.has(a.id), fuori: (meta[a.id] || a).gruppo === "fuori concorso",
+    gruppoNome: GRUPPI[(meta[a.id] || a).gruppo] || "Altre"}))
     .sort((x, y) => y.rendimento - x.rendimento);
 }
 function posizione(pesi) {
@@ -342,7 +355,7 @@ function errore() { return S.errore ? `<div class="errore">${esc(S.errore)}</div
 function vistaOggi() {
   const tutte = strategie();
   if (!tutte.length) return errore() || "<div class='vuoto'>Carico la gara…</div>";
-  const gara = tutte.filter((s) => !s.confronto);
+  const gara = tutte.filter((s) => !s.confronto && !s.fuori);
   const g = giornoSfida(), primo = gara[0], ultimo = gara[gara.length - 1];
   const prossimo = CONTROLLI.find(([, t]) => t > Date.now());
   const giorniA = prossimo ? Math.ceil((prossimo[1] - Date.now()) / 864e5) : 0;
@@ -372,6 +385,9 @@ function vistaOggi() {
     <div class="testa"><h2>Le prime 5</h2><a href="#classifica" style="font-size:13px;font-weight:600;text-decoration:none">Tutta la classifica →</a></div>
     <div class="lista">${gara.slice(0, 5).map((s, i) => riga(s, i + 1)).join("")}</div>
   </section>
+  ${schedaContro(gara, tutte)}
+  ${schedaDiario(tutte)}
+  ${schedaFuori(tutte)}
   ${S.stato.prossimo_passo ? `<section class="card"><div class="etichetta">Cosa succede adesso</div><p class="testo" style="margin:8px 0 0">${esc(S.stato.prossimo_passo)}</p></section>` : ""}
   <section>
     <div class="testa" style="margin-bottom:8px"><h2>Mercati</h2><a href="#mercati" style="font-size:13px;font-weight:600;text-decoration:none">Grafici →</a></div>
@@ -380,6 +396,63 @@ function vistaOggi() {
   ${fab ? `<button class="card" data-vai="#lab"><div class="etichetta">In preparazione · gara da 10.000 € a testa</div>
     <h2 style="margin-top:6px">Il laboratorio ha provato ${fab.regole_provate} strategie su ${fab.catalogo}</h2>
     <p class="testo" style="margin:6px 0 0">${fab.regole_profittevoli} hanno reso più della liquidità su 30 anni, dopo i costi. Entreranno tutte nella gara nuova.</p></button>` : ""}`;
+}
+
+// ---------------------------------------------------------------- Oggi: confronto, diario, fuori concorso (6/12/2026)
+// media giornaliera delle curve della gara (rendimento in frazione) contro bitcoin tenuto
+function curvaMedia(lista) {
+  const giorni = new Map();
+  for (const s of lista) for (const [t, r] of s.curva || []) {
+    const g = giorni.get(t) || {somma: 0, n: 0}; g.somma += r; g.n++; giorni.set(t, g);
+  }
+  return [...giorni.entries()].filter(([, g]) => g.n === lista.length).sort((a, b) => a[0] - b[0])
+    .map(([t, g]) => ({t: t * 1000, v: budget * (1 + g.somma / g.n)}));
+}
+function schedaContro(gara, tutte) {
+  const btc = tutte.find((s) => s.id === "btc"), oro = tutte.find((s) => s.id === "oro");
+  if (!btc || !gara.length) return "";
+  const media = gara.reduce((a, s) => a + s.rendimento, 0) / gara.length;
+  const meglio = gara.filter((s) => s.rendimento > btc.rendimento).length;
+  const salvati = budget * (media - btc.rendimento);
+  const serie = curvaMedia(gara);
+  return `<section class="card">
+    <div class="etichetta">Le strategie contro chi ha solo comprato</div>
+    <div class="tris num">
+      <div><small>Media della gara</small><b class="${segno(media)}">${pct(media, 1)}</b></div>
+      <div><small>Bitcoin tenuto</small><b class="${segno(btc.rendimento)}">${pct(btc.rendimento, 1)}</b></div>
+      ${oro ? `<div><small>Oro tenuto</small><b class="${segno(oro.rendimento)}">${pct(oro.rendimento, 1)}</b></div>` : ""}
+    </div>
+    ${grafico(serie, {altezza: 170, titolo: "media della gara contro bitcoin tenuto", base: budget, confronto: curvaEuro(btc), nomeConfronto: "Bitcoin tenuto", formato: (v) => nf(0).format(v) + " €"})}
+    <p class="testo" style="margin:10px 0 0">${meglio} strategie su ${gara.length} fanno meglio di bitcoin tenuto.
+      ${salvati > 0 ? `Con ${euro(budget)} a testa, in media hanno evitato <b class="pos-t">${euro(salvati)}</b> di perdita.` : ""}
+      <span class="muted">Linea verde: media della gara. Tratteggio: bitcoin tenuto.</span></p>
+  </section>`;
+}
+function schedaDiario(tutte) {
+  const voci = [];
+  for (const s of tutte) if (!s.confronto) for (const o of s.ordini_recenti || []) voci.push({s, o});
+  if (!voci.length) return "";
+  voci.sort((a, b) => b.o.t - a.o.t);
+  const verbo = (o) => o.dopo === 0 ? "è uscita da" : o.prima === 0 ? (o.dopo < 0 ? "è entrata corta su" : "è entrata su")
+    : Math.abs(o.dopo) > Math.abs(o.prima) ? "ha aumentato" : "ha ridotto";
+  return `<section class="card">
+    <div class="testa"><h2>Diario della gara</h2><span class="etichetta">ultime ${Math.min(8, voci.length)} mosse</span></div>
+    <div class="lista">${voci.slice(0, 8).map(({s, o}) => `<button class="mossa" data-vai="#s/${esc(s.id)}">
+      <span class="punto ${o.lato === "compra" ? "su" : "giu"}" aria-hidden="true"></span>
+      <span class="testo-mossa"><b>${esc(s.soprannome)}</b> ${verbo(o)} ${esc(nomeMercato(o.m))}
+        <small class="num">${Math.round(Math.abs(o.prima) * 100)}% → ${Math.round(Math.abs(o.dopo) * 100)}% · a ${prezzo(o.prezzo)}</small></span>
+      <span class="quando num">${data(o.t * 1000)}</span></button>`).join("")}</div>
+  </section>`;
+}
+function schedaFuori(tutte) {
+  const f = tutte.filter((s) => s.fuori);
+  if (!f.length) return "";
+  const partite = Date.now() >= FUORI_DAL;
+  return `<section class="card">
+    <div class="testa"><h2>Fuori concorso</h2><a href="#classifica" data-gruppo="Fuori concorso" style="font-size:13px;font-weight:600;text-decoration:none">Tutte →</a></div>
+    <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short. ${partite ? "Girano dal 7 dicembre" : "Partono il 7 dicembre"}: non contano per il verdetto della sfida.</p>
+    <div class="lista">${f.map((s, i) => riga(s, i + 1)).join("")}</div>
+  </section>`;
 }
 
 // ---------------------------------------------------------------- vista: Classifica
