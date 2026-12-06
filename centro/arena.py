@@ -186,6 +186,24 @@ STRATEGIE = [
           lambda d: SV.rotture(d, "ORO_EUR", "donchian", "LS"), "Video del 6/12/2026 (TradeIQ), applicato all'oro",
           "Long sull'oro quando rompe il massimo di 20 giorni sopra la media a 200, short quando rompe il minimo "
           "sotto la media (CFD). Sul passato 2018-2026: 0% l'anno, calo massimo 41% (oro tenuto +14%)."), "costi": COSTI_CFD_ORO, "partenza": "2026-12-07"},
+    # --- 6/12/2026 sera: le 5 opzioni «più ritorni» provate tutte (scratch prova5.py e ttfm.py, risultati nella
+    # pagina «Prova delle 5 strategie»). Entrano solo le 2 che battono il loro riferimento; scartate: monete +
+    # Tartaruga (+19% l'anno, calo 71%, peggio del Profilo 5), oro solo long con rotture (+1% l'anno, oro tenuto
+    # +14%), TTFM sull'oro a 1 ora (−12% l'anno 2021-2026, in perdita ogni anno).
+    {**_s("v_turtle_leva", "Tartarughe su bitcoin con leva 1,5", "fuori concorso", "1d", ["BTC_EUR"],
+          lambda d: SV.rotture(d, "BTC_EUR", "turtle", "L") * 1.5, "Opzione 1 del 6/12/2026 (Tartaruga con leva)",
+          "Stesse entrate e uscite delle Tartarughe, ma con 1,5 volte i soldi (contratti a leva: commissione 0,05%, "
+          "finanziamento 11,6% l'anno). Sul passato 2018-2026: +33% l'anno, calo massimo 65% (Tartarughe senza leva "
+          "+27%, calo 48%)."),
+     "costi": {"BTC_EUR": Costi(commissione=0.0005, slittamento=0.0005, fin_long_annuo=0.116)}, "partenza": "2026-12-07"},
+    {**_s("v_nasdaq_oro", "Metà Nasdaq a leva 2 con filtro + metà oro tenuto", "fuori concorso", "1d",
+          ["ORO_EUR", "LQQ_EUR", "LIQ", "QQQ_USD"], SV.nasdaq_e_oro, "Opzione 3 del 6/12/2026 (Nasdaq ×2 + oro)",
+          "Metà del capitale fa come «Nasdaq 100 a leva 2 con filtro» (ETF LQQ sopra la media a 150 giorni, "
+          "altrimenti liquidità all'€STR), l'altra metà è oro (PAXG) tenuto. Sul passato 2018-2026: +23% l'anno, "
+          "calo massimo 27%, un solo anno in perdita (2022, −10%)."),
+     "costi": {**costi(["ORO_EUR"]), "LQQ_EUR": COSTI_ETF, "LIQ": Costi(commissione=0.0, slittamento=0.0),
+               "QQQ_USD": Costi(commissione=0.0, slittamento=0.0)},
+     "partenza": "2026-12-07"},
 ]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 
