@@ -26,3 +26,20 @@ def nasdaq_leva_filtro(d: dict, strumento: str = "LQQ_EUR", segnale: str = "QQQ_
     W.loc[dentro, strumento] = 1.0
     W.loc[~dentro, "LIQ"] = 1.0
     return W
+
+
+def bitcoin_senza_bolle(d: dict, strumento: str = "BTC_EUR", n: int = 150, M: float = 2.4) -> pd.DataFrame:
+    """Bitcoin (in euro) solo se chiude sopra la sua media a `n` giorni E il multiplo di Mayer (prezzo / media a 200
+    giorni) è sotto `M`; altrimenti liquidità all'€STR. Decisione ogni giorno alla chiusura.
+    Prova: torneo/ricerca/2026-12-07_bitcoin_bolle_mayer.py (promossa il 7/12/2026, n=150 e M=2,4 scelti
+    sull'allenamento 2015-2022; sul banco i prezzi erano già in euro, come qui)."""
+    c = d[strumento]["close"].astype(float)
+    media_n = c.rolling(n, min_periods=n).mean()
+    media_200 = c.rolling(200, min_periods=200).mean()
+    dentro = ((c > media_n) & media_n.notna() & media_200.notna() & (c / media_200 < M)).astype(float)
+    idx = d[strumento].index
+    dentro = _su_calendario(dentro, idx) > 0.5
+    W = pd.DataFrame(0.0, index=idx, columns=[strumento, "LIQ"])
+    W.loc[dentro, strumento] = 1.0
+    W.loc[~dentro, "LIQ"] = 1.0
+    return W

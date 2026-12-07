@@ -165,6 +165,14 @@ STRATEGIE = [
           "commissione fissa del broker pesa."),
      "costi": {"LQQ_EUR": COSTI_ETF, "LIQ": Costi(commissione=0.0, slittamento=0.0), "QQQ_USD": Costi(commissione=0.0, slittamento=0.0)},
      "partenza": "2026-11-09"},
+    {**_s("btc_mayer", "Bitcoin senza le bolle", "ricerca", "1d", ["BTC_EUR", "LIQ"],
+          SR.bitcoin_senza_bolle, "Ricerca di ogni notte (2026-12-07); Mayer (2017), Gerritsen et al. (2020)",
+          "Bitcoin quando chiude sopra la sua media a 150 giorni e non è in bolla (prezzo sotto 2,4 volte la media "
+          "a 200 giorni, il «multiplo di Mayer»); altrimenti liquidità all'€STR. Sul banco 2015-2026 (dati Yahoo "
+          "in euro): +65,5% l'anno, calo massimo 57% (bitcoin tenuto +56%, calo 83%); esame dal 2023 +23,9% l'anno "
+          "(costi doppi +19,2%); batte il 100% delle casuali, Sharpe sgonfiato 0,92 con 381 prove."),
+     "costi": {**costi(["BTC_EUR"]), "LIQ": Costi(commissione=0.0, slittamento=0.0)},
+     "partenza": "2026-12-08"},
     # --- FUORI CONCORSO (2026-12-06, richiesta di Alessandro: più strategie da guardare, anche long e short).
     # Regole dei video provate in torneo/video_rotture.py, fissate prima della partenza (7/12/2026). Non contano per
     # il verdetto della prova di 90 giorni partita il 4/11: girano da sole, dal 7/12 in avanti.

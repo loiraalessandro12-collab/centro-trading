@@ -317,6 +317,25 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
         if sid == "v_turtle_leva":
             frasi = [f + " (con leva 1,5)" for f in frasi]
         serve = _serve_rotture(R.iloc[-1], w.iloc[-1], m, regola, lati)
+    elif sid == "btc_mayer":
+        c = dati["BTC_EUR"]["close"]
+        M = riga(pd.DataFrame({"c": c, "m": c.rolling(150, min_periods=150).mean(),
+                               "m200": c.rolling(200, min_periods=200).mean()}))
+        for _, r in M.iterrows():
+            sopra = r["c"] > r["m"]
+            mult = r["c"] / r["m200"] if r["m200"] and np.isfinite(r["m200"]) else float("nan")
+            bolla = bool(np.isfinite(mult) and mult >= 2.4)
+            t = (f"bitcoin ha chiuso a {_n(r['c'])} €, {'sopra' if sopra else 'sotto'} la media a 150 giorni "
+                 f"({_n(r['m'])} €), multiplo di Mayer {_n(mult, 2)}")
+            frasi.append(t + (": fuori, è in bolla (multiplo 2,4 o più)" if bolla else
+                              (": dentro" if sopra else ": fuori, in liquidità")))
+        r = M.iloc[-1]
+        if W["BTC_EUR"].iloc[-1] > 0:
+            serve = (f"Esce se bitcoin chiude sotto {_n(r['m'])} € (media a 150 giorni) o sopra "
+                     f"{_n(2.4 * r['m200'])} € (2,4 volte la media a 200 giorni: bolla).")
+        else:
+            serve = (f"Rientra se bitcoin chiude sopra {_n(r['m'])} € (media a 150 giorni) restando sotto "
+                     f"{_n(2.4 * r['m200'])} € (2,4 volte la media a 200 giorni).")
     elif sid == "v_nasdaq_oro":
         N = _nasdaq(dati, idx)
         frasi = [f"metà oro sempre tenuto; metà Nasdaq: {_frase_nasdaq(r)}" for _, r in N.iterrows()]
