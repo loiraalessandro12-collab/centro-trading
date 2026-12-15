@@ -1357,8 +1357,20 @@ _ELENCO = [
     ("media_200", "1g", "V1", 1, -0.0079, False), ("struttura", "1g", "V2", 14, 0.0107, False),
     ("tartarughe", "1g", "V1", 17, 0.0509, False),
 ]
+# Varianti scelte di nuovo dall'esame sui minuti completi (chat dell'oro, 15/12/2026: scelta sul 2020-2023, esame
+# 1/1/2024 -> 14/12/2026), in gara IN PIÙ accanto alle 23: famiglia, timeframe, variante; annuo prima e dopo i costi e
+# operazioni nell'esame sui minuti; esame passato; annuo dopo i costi della stessa variante sulle candele orarie
+# (esame fino al 15/10/2026). In gara girano sulle candele orarie come le altre.
+_ELENCO_MINUTI = [
+    ("tartarughe", "1h", "V1", 0.598, 0.480, 416, True, 0.283),
+    ("donchian", "1h", "V1+BP", 0.331, 0.243, 301, True, 0.179),
+    ("ema_incrocio", "1h", "V1", 0.332, 0.230, 396, False, 0.265),
+    ("struttura", "1h", "V2", 0.101, 0.059, 336, False, 0.067),
+    ("candele_atr", "1h", "V2", 0.122, -0.024, 831, False, -0.100),
+    ("struttura", "4h", "V1", 0.017, 0.002, 67, False, -0.007),
+]
 # Fuori dalla gara: «oro comprato e tenuto» 1g (c'è già il confronto «oro», PAXG tenuto) e le aperture di New York e
-# del COMEX a 1 ora (servono i minuti).
+# del COMEX a 1 ora (servono i minuti; la variante nuova del COMEX resta alla gara al minuto della chat dell'oro).
 
 
 def _pct(x: float) -> str:
@@ -1392,6 +1404,26 @@ for _fam, _tf, _var, _op, _annuo, _passa in _ELENCO:
                         ", decisioni solo con l'oro vero aperto."),
         "esame": {"operazioni": _op, "annuo_netto": _annuo, "passa": _passa},
         "f": _funzione(f"v_oro_{_breve}_{_tf}"),
+    })
+for _fam, _tf, _var, _prima, _dopo, _op, _passa, _ore in _ELENCO_MINUTI:
+    _breve, _nome, _f, _esp, _sopr, _fonte, _riga = FAMIGLIE[_fam]
+    _id = f"v_oro_{_breve}_{_tf}_min"
+    COMBINAZIONI.append({
+        "id": _id, "famiglia": _fam, "tf": _tf, "variante": _var, "tf_gara": "1h", "mercati": [MERCATO],
+        "esposizione": _esp, "soprannome": f"{_sopr} {_tf} M",
+        "nome": f"{_nome} sull'oro a {_TF_PAROLE[_tf]}, variante scelta coi minuti",
+        "riga": _riga, "origine": f"Esame sui minuti dell'oro del 15/12/2026 ({_fonte})",
+        "descrizione": (f"{_riga[0].upper() + _riga[1:]}; {variante_in_parole(_fam, _var)}. Variante scelta dall'esame "
+                        f"sui minuti (1/1/2024 → 14/12/2026): {_pct(_prima)} → {_pct(_dopo)} l'anno prima e dopo i "
+                        f"costi, {_op} operazioni{', esame passato' if _passa else ''}. Quei numeri vengono "
+                        f"dall'esecuzione minuto per minuto; in gara gira sulle candele orarie come le altre, dove "
+                        f"dentro l'ora conta il caso peggiore: sulle ore la stessa variante ha fatto {_pct(_ore)} l'anno. "
+                        "In gara: PAXG in euro come CFD, rischio 1% per operazione, al massimo 1× i 100 €, decisioni "
+                        "solo con l'oro vero aperto."),
+        "esame": {"operazioni": _op, "annuo_netto": _dopo, "annuo_lordo": _prima, "passa": _passa,
+                  "base": "minuti"},
+        "esame_ore": {"annuo_netto": _ore},
+        "f": _funzione(_id),
     })
 PER_ID = {c["id"]: c for c in COMBINAZIONI}
 SOPRANNOMI = {c["id"]: c["soprannome"] for c in COMBINAZIONI}
