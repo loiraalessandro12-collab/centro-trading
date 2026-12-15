@@ -21,6 +21,7 @@ from torneo import strategie_oro as SO
 from torneo import strategie_video as SV
 from torneo import strategie_oro_tf as SOT
 from torneo import strategie_timeframe as STF
+from torneo import strategie_video_tf as SVT
 
 NOMI = {"BTC_EUR": "bitcoin", "ORO_EUR": "l'oro", "LQQ_EUR": "il Nasdaq a leva 2", "QQQ_USD": "il Nasdaq",
         "ETH_EUR": "ether", "SOL_EUR": "solana"}
@@ -518,6 +519,8 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
         frasi, serve = SOT.spiega(sid, dati, idx)
     elif sid == "v_donchian_4h":                 # bitcoin a 4 ore (torneo/strategie_timeframe.py)
         frasi, serve = STF.spiega(dati, idx)
+    elif sid in SVT.PER_ID:                       # regole dei video su più timeframe (torneo/strategie_video_tf.py)
+        frasi, serve = SVT.spiega(sid, dati, idx)
     if not frasi:
         frasi = ["regola senza spiegazione automatica"] * len(idx)
     return {"frasi": pd.Series([_cap(f) for f in frasi], index=idx), "serve": serve}

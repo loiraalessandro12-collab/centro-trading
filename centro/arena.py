@@ -26,6 +26,7 @@ from torneo import strategie_ricerca as SR  # noqa: E402
 from torneo import strategie_video as SV  # noqa: E402
 from torneo import strategie_oro_tf as SOT  # noqa: E402
 from torneo import strategie_timeframe as STF  # noqa: E402
+from torneo import strategie_video_tf as SVT  # noqa: E402
 from torneo.motore import Costi, simula  # noqa: E402
 from centro import motivi as MOT  # noqa: E402
 
@@ -332,6 +333,38 @@ STRATEGIE += [
           "della gara: +47% l'anno, calo massimo 40%. Dalle prove sui timeframe del 15/12: 7 soglie su 8, manca lo "
           "Sharpe sgonfiato."),
      "giornalieri": ["BTC_EUR"], "storia": STF.storia_btc_4h, "partenza": STF.PARTENZA},
+]
+# Le 3 migliori regole dei video provate su più timeframe il 15/12/2026, una per famiglia
+# (ricerca/video_tutti_tf_2026-12-15/parte_esistenti, torneo/strategie_video_tf.py): fuori concorso dal 15/12.
+# «storia»: lo storico fisso usa i dati della ricerca; «giornalieri»: l'Alligatore a 1 ora fa partire la media a 200
+# giorni dalle chiusure giornaliere di bitcoin (la cache oraria della gara è più corta di 200 giorni).
+STRATEGIE += [
+    {**_s("v_rsi70_eth_4h", "RSI sopra 70 come spinta su ether, candele da 4 ore", "fuori concorso", "1h", ["ETH_EUR"],
+          SVT.rsi70_eth_4h, "Regole dei video su più timeframe del 15/12/2026 (G06, Unbiased Trading: RSI come spinta, "
+          "ether a 4 ore, il grafico del video)",
+          "Compra ether quando l'RSI a 14 candele da 4 ore sale sopra 70, cioè quando la spinta è forte; vende quando "
+          "scende sotto 30. Niente stop. Sul passato 2017-2026 (candele Binance in euro) con i costi della gara: +67% l'anno, calo "
+          "massimo 58%. Dalle prove dei video su più timeframe del 15/12: 7 soglie su 8, manca lo Sharpe "
+          "sgonfiato."),
+     "storia": SVT.storia_eth_4h, "partenza": SVT.PARTENZA_ORARIE},
+    {**_s("v_alligator_1h", "Alligatore di Williams su bitcoin, candele da 1 ora", "fuori concorso", "1h", ["BTC_EUR"],
+          SVT.alligatore_1h, "Regole dei video su più timeframe del 15/12/2026 (riga 83, TradeIQ: Alligatore con lo "
+          "schema R1, bitcoin a 1 ora, conversione A)",
+          "Guarda bitcoin ogni ora: compra quando la media corta dell'Alligatore (5 giorni) incrocia sopra quella "
+          "lunga (13 giorni) e bitcoin è sopra la media a 200 giorni; vende all'incrocio opposto o se scende di circa "
+          "1,5 volte l'oscillazione media di un giorno sotto il prezzo d'entrata. Sul passato 2018-2026 (candele Binance in euro) con i costi della gara: +31% l'anno, calo "
+          "massimo 32%. Dalle prove dei video su più timeframe del 15/12: 7 soglie su 8, manca lo Sharpe "
+          "sgonfiato."),
+     "giornalieri": ["BTC_EUR"], "storia": SVT.storia_btc_1h, "partenza": SVT.PARTENZA_ORARIE},
+    {**_s("v_p1er_sol", "Canale gaussiano con filtro dei mercati laterali su solana", "fuori concorso", "1d",
+          ["SOL_EUR"], SVT.p1er_sol, "Regole dei video su più timeframe del 15/12/2026 (riga 64: canale gaussiano "
+          "144 / 2 con efficiency ratio, solana a 1 giorno)",
+          "Compra solana quando chiude sopra la banda alta del canale gaussiano con il filtro in salita, come "
+          "Maestrale su bitcoin, ma solo se il mercato non è laterale (efficiency ratio a 30 giorni almeno 0,20); "
+          "vende quando chiude sotto la banda alta. Sul passato 2021-2026 (candele Binance in euro) con i costi della gara: +104% l'anno, calo "
+          "massimo 53%; solana ha meno di 6 anni di storia. Dalle prove dei video su più timeframe del 15/12: "
+          "6 soglie su 8, mancano gli anni di dati e lo Sharpe sgonfiato."),
+     "storia": SVT.storia_sol, "partenza": SVT.PARTENZA_SOL},
 ]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 
