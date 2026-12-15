@@ -62,6 +62,9 @@ def main():
     for s in SV.A.STRATEGIE:   # i valori giorno per giorno vanno tutti insieme in storico_tutte.json
         scrivi(dati, f"storico_{s['id']}.json", {k: v for k, v in (SV.S.storico.get(s["id"]) or {}).items() if k != "giorni"})
     scrivi(dati, "storico_tutte.json", SV.storico_tutte())
+    giri_prova = os.path.join(fisso, "giri_prova.json")
+    if os.path.exists(giri_prova):     # 15/12/2026: operazioni chiuse della prova sul passato (centro/prepara_storico.py)
+        shutil.copy(giri_prova, os.path.join(dati, "giri_prova.json"))
     for tf in ("1h", "1d"):
         for m in SV.A.MERCATI:
             df = SV.S.chiusi[tf].get(m)

@@ -40,6 +40,7 @@ class Risultato:
     operazioni: list = field(default_factory=list)   # ogni operazione chiusa: rendimento sul capitale
     n_ordini: int = 0
     ordini_sotto_minimo: int = 0
+    giri_aperti: list = field(default_factory=list)  # solo con il registro: le posizioni aperte a fine storia e i loro conti
 
 
 def allinea(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame) -> tuple[pd.DatetimeIndex, dict, dict]:
@@ -63,7 +64,13 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
     soglia: si ribilancia un mercato solo se il peso desiderato si discosta da quello attuale di più
     di 'soglia' (in valore assoluto); entrate e uscite complete si fanno sempre.
     registro: se è una lista, ci finisce ogni ordine eseguito (data, mercato, compra/vendi, prezzo,
-    importo in euro, costo, peso prima e dopo). Non cambia i conti."""
+    importo in euro, costo, peso prima e dopo). Non cambia i conti.
+    15/12/2026: con il registro, l'ordine che chiude una posizione (uscita o giro da long a short) porta anche i conti
+    dell'operazione intera: risultato_lordo_eur (solo il movimento dei prezzi), costi_eur (commissioni e slittamento di
+    entrata, ribilanciamenti e uscita), swap_eur (finanziamento notturno) e risultato_netto_eur = lordo - costi - swap.
+    In un giro il costo dell'ordine si divide tra la parte che chiude e quella che apre. Le posizioni ancora aperte a
+    fine storia, con gli stessi conti, vanno in Risultato.giri_aperti. Sono solo contatori in più: i conti sopra
+    (cassa, unità, equity, costi, operazioni) restano identici."""
     pesi = pesi.fillna(0.0)
     idx, O, C = allinea(prezzi, pesi)
     mercati = list(pesi.columns)
@@ -80,6 +87,11 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
     pnl_aperto = np.zeros(k)
     cap_ingresso = np.zeros(k)
     operazioni = []
+    # conti di ogni operazione per le pagine (solo con il registro): lordo dai prezzi, costi, finanziamento
+    traccia = registro is not None
+    lordo_op = np.zeros(k)
+    costi_op = np.zeros(k)
+    fin_op = np.zeros(k)
     prezzo_prec = np.array([C[m][0] for m in mercati])
     eq[0] = capitale
     for i in range(1, n):
@@ -88,6 +100,8 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
         ok = np.isfinite(ap) & np.isfinite(ch) & (ap > 0)
         # 1) movimento dalla chiusura precedente all'apertura (salto della notte / del weekend)
         pnl_aperto += np.where(ok & np.isfinite(prezzo_prec), unita * (ap - prezzo_prec), 0.0)
+        if traccia:
+            lordo_op += np.where(ok & np.isfinite(prezzo_prec), unita * (ap - prezzo_prec), 0.0)
         valore_ap = cassa + float(np.nansum(np.where(ok, unita * ap, unita * prezzo_prec)))
         # 2) esecuzione dei pesi decisi alla chiusura precedente
         w_obj = W[i - 1]
@@ -113,17 +127,27 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
             if unita[j] == 0.0:
                 cap_ingresso[j] = valore_ap
                 pnl_aperto[j] = 0.0
+                lordo_op[j] = costi_op[j] = fin_op[j] = 0.0
             unita_nuove = unita[j] + valore / ap[j]
             cassa -= valore + costo
             costi_tot += costo
             pnl_aperto[j] -= costo
             n_ordini += 1
+            # in un giro (da long a short o viceversa) all'operazione che chiude va solo il costo della parte chiusa
+            costo_chiude = costo * min(1.0, abs(unita[j] * ap[j]) / abs(valore)) if gira and valore else costo
+            costi_op[j] += costo_chiude
             if registro is not None:
                 registro.append({"tempo": idx[i], "mercato": m, "lato": "compra" if valore > 0 else "vendi",
                                  "prezzo": float(ap[j]), "importo_eur": float(abs(valore)), "costo_eur": float(costo),
                                  "peso_prima": float(w_att), "peso_dopo": float(w_obj[j]),
                                  "conto_eur": float(valore_ap)})
             if w_obj[j] == 0.0 or gira:
+                if traccia:
+                    registro[-1].update({"risultato_lordo_eur": float(lordo_op[j]), "costi_eur": float(costi_op[j]),
+                                         "swap_eur": float(fin_op[j]),
+                                         "risultato_netto_eur": float(lordo_op[j] - costi_op[j] - fin_op[j])})
+                    lordo_op[j] = fin_op[j] = 0.0
+                    costi_op[j] = costo - costo_chiude      # giro: il costo d'entrata della nuova (altrimenti 0)
                 operazioni.append(pnl_aperto[j] / cap_ingresso[j] if cap_ingresso[j] > 0 else 0.0)
                 pnl_aperto[j] = 0.0
                 cap_ingresso[j] = valore_ap if gira else 0.0
@@ -139,8 +163,11 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
                 cassa -= f
                 costi_tot += f
                 pnl_aperto[j] -= f
+                fin_op[j] += f
         # 4) movimento dall'apertura alla chiusura
         pnl_aperto += np.where(ok, unita * (ch - ap), 0.0)
+        if traccia:
+            lordo_op += np.where(ok, unita * (ch - ap), 0.0)
         prezzo_prec = np.where(ok, ch, prezzo_prec)
         valore_ch = cassa + float(np.nansum(unita * prezzo_prec))
         eq[i] = valore_ch
@@ -152,7 +179,11 @@ def simula(prezzi: dict[str, pd.DataFrame], pesi: pd.DataFrame, costi: dict[str,
     for j in range(k):
         if unita[j] != 0.0 and cap_ingresso[j] > 0:
             operazioni.append(pnl_aperto[j] / cap_ingresso[j])
+    aperti = [{"mercato": m, "unita": float(unita[j]), "risultato_lordo_eur": float(lordo_op[j]),
+               "costi_eur": float(costi_op[j]), "swap_eur": float(fin_op[j]),
+               "risultato_netto_eur": float(lordo_op[j] - costi_op[j] - fin_op[j])}
+              for j, m in enumerate(mercati) if traccia and unita[j] != 0.0]
     e = pd.Series(eq, index=idx).ffill()
     r = e.pct_change().fillna(0.0)
     return Risultato(equity=e, rendimenti=r, esposizione=pd.Series(esp, index=idx), costi=costi_tot,
-                     operazioni=operazioni, n_ordini=n_ordini, ordini_sotto_minimo=sotto)
+                     operazioni=operazioni, n_ordini=n_ordini, ordini_sotto_minimo=sotto, giri_aperti=aperti)

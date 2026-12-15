@@ -343,6 +343,55 @@ def _operazioni(reg: list) -> dict:
     return {"giri_chiusi": len(giri), "quota_vinti": (len(vinti) / len(giri)) if giri else None}
 
 
+def _giri(ordini: list) -> list:
+    """15/12/2026: le operazioni chiuse una per una, da entrata a uscita, per mercato, long e short (stesse regole di
+    _operazioni). I conti vengono dal motore, che li scrive sull'ordine che chiude (torneo/motore.py, simula):
+    risultato prima dei costi (solo il movimento dei prezzi), costi (commissioni e slittamento), swap (finanziamento)
+    e risultato dopo i costi. importo_eur = importo dell'entrata (in un giro da long a short: la parte che apre);
+    ordini = quanti ordini ha avuto l'operazione (entrata, ribilanciamenti, uscita); motivo = il perché, se c'è.
+    massimo_eur = l'importo più alto investito (dopo gli aumenti dei ribilanciamenti): è la base della percentuale,
+    perché sull'importo d'entrata una posizione partita piccola e poi aumentata darebbe percentuali senza senso."""
+    giri, aperti = [], {}
+    for o in ordini:
+        m, prima, dopo = o["mercato"], o["peso_prima"], o["peso_dopo"]
+        gira = abs(prima) > 1e-9 and abs(dopo) > 1e-9 and (prima > 0) != (dopo > 0)
+        e = aperti.get(m)
+        if e is not None:
+            e["ordini"] += 1
+            if abs(dopo) > 1e-9 and not gira:
+                e["massimo_eur"] = max(e["massimo_eur"], abs(dopo) * o.get("conto_eur", 0.0))
+            if abs(dopo) <= 1e-9 or gira:
+                del aperti[m]
+                if "risultato_netto_eur" in o:
+                    giri.append({"mercato": m, "verso": e["verso"], "t_entrata": e["tempo"], "prezzo_entrata": e["prezzo"],
+                                 "t_uscita": o["tempo"], "prezzo_uscita": o["prezzo"], "importo_eur": e["importo_eur"],
+                                 "massimo_eur": e["massimo_eur"],
+                                 "ordini": e["ordini"], "lordo_eur": o["risultato_lordo_eur"], "costi_eur": o["costi_eur"],
+                                 "swap_eur": o["swap_eur"], "netto_eur": o["risultato_netto_eur"],
+                                 "motivo_entrata": e["motivo"], "motivo_uscita": o.get("motivo", "")})
+        if abs(dopo) > 1e-9 and (abs(prima) <= 1e-9 or gira):
+            entra = o["importo_eur"] - (abs(prima) * o.get("conto_eur", 0.0) if gira else 0.0)
+            aperti[m] = {"verso": 1 if dopo > 0 else -1, "tempo": o["tempo"], "prezzo": o["prezzo"],
+                         "importo_eur": entra, "massimo_eur": entra, "ordini": 1, "motivo": o.get("motivo", "")}
+    return giri
+
+
+def giro_breve(g: dict) -> dict:
+    """Un'operazione chiusa in forma corta per le pagine (stato_*.json, giri_prova.json). Costi e swap sono importi
+    pagati (positivi); il netto è arrotondato al centesimo e il lordo = netto + costi + swap, così le cifre mostrate
+    tornano sempre tra loro. "max" (l'importo più alto investito, base della percentuale) c'è solo se i
+    ribilanciamenti hanno aumentato la posizione di oltre l'1%: altrimenti la base è "eur"."""
+    costi, swap, netto = round(g["costi_eur"], 2), round(g["swap_eur"], 2), round(g["netto_eur"], 2)
+    breve = {"m": g["mercato"], "v": g["verso"], "te": int(g["t_entrata"]), "pe": float(f"{g['prezzo_entrata']:.6g}"),
+             "tu": int(g["t_uscita"]), "pu": float(f"{g['prezzo_uscita']:.6g}"), "eur": round(g["importo_eur"], 2),
+             "n": g["ordini"], "lordo": round(netto + costi + swap, 2), "costi": costi, "swap": swap, "netto": netto,
+             "me": g.get("motivo_entrata") or "", "mu": g.get("motivo_uscita") or ""}
+    massimo = g.get("massimo_eur") or 0.0
+    if massimo > g["importo_eur"] * 1.01:
+        breve["max"] = round(massimo, 2)
+    return breve
+
+
 def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capitale: float) -> dict:
     """Una strategia dal vivo: pesi decisi solo sulle candele chiuse; simulazione dalla candela prima
     della partenza fino alla candela in corso, segnata al prezzo di adesso."""
@@ -396,7 +445,9 @@ def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capita
             "pesi": {m: float(in_vigore[m]) for m in s["mercati"]},
             "ordini": ordini, "racconto": racconto,
             "equity": [[_tempo(t), round(float(v), 4)] for t, v in eq.items()],
-            "costi": float(res.costi), **_operazioni(reg)}
+            "costi": float(res.costi), **_operazioni(reg),
+            # 15/12/2026: le operazioni chiuse con i loro conti, e quelle ancora aperte (per la quadratura)
+            "giri": _giri(ordini), "giri_aperti": res.giri_aperti}
 
 
 def _migliaia(x: float) -> str:
@@ -418,8 +469,20 @@ def prossimo_passo(chiusi: dict) -> str:
             f"(ultima chiusura {_migliaia(c)} €, {dist} dalla banda; filtro {filtro}).")
 
 
-def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float = 100.0) -> dict:
-    """La stessa strategia provata sul passato: dal 2018 (giornaliere) o da luglio 2021 (a 1 ora)."""
+def _giri_prova(s: dict, dati: dict, W: pd.DataFrame, reg: list) -> list:
+    """15/12/2026: le operazioni chiuse della prova sul passato, con il perché di entrata e uscita (centro/motivi.py).
+    Se il perché non si riesce a scrivere restano i conti."""
+    ordini = [{**o, "tempo": _tempo(o["tempo"])} for o in reg]
+    try:
+        MOT.racconto(s, dati, W, ordini)
+    except Exception:  # noqa: BLE001
+        pass
+    return _giri(ordini)
+
+
+def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float = 100.0, con_giri: bool = False) -> dict:
+    """La stessa strategia provata sul passato: dal 2018 (giornaliere) o da luglio 2021 (a 1 ora).
+    con_giri (15/12/2026, centro/prepara_storico.py): aggiunge le operazioni chiuse col loro perché; i conti non cambiano."""
     if s["id"] == "p5":          # monete: storico Binance in euro (torneo 2), con le monete crollate
         sys.path.insert(0, os.path.join(RADICE, "torneo"))
         import torneo2
@@ -429,7 +492,10 @@ def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float =
         W = W.loc[:, (W != 0).any()].loc[inizio:]
         reg = []
         res = simula({m: dati[m] for m in W.columns}, W, costi(W.columns), capitale=capitale, soglia=0.05, registro=reg)
-        return _storico_da(res, reg, inizio, capitale)
+        out = _storico_da(res, reg, inizio, capitale)
+        if con_giri:
+            out.update(giri=_giri_prova(s, dati, W, reg), giri_aperti=res.giri_aperti)
+        return out
     if s["tf"] == "1d":
         dati = {m: dati_giornalieri[m] for m in s["mercati"]}
         inizio = "2018-01-01"
@@ -444,7 +510,10 @@ def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float =
     reg = []
     res = simula(dati, W, s.get("costi") or costi(s["mercati"]), capitale=capitale, soglia=s.get("soglia", 0.05),
                  candele_anno=365 if s["tf"] == "1d" else 365 * 24, registro=reg)
-    return _storico_da(res, reg, inizio, capitale)
+    out = _storico_da(res, reg, inizio, capitale)
+    if con_giri:
+        out.update(giri=_giri_prova(s, dati, W, reg), giri_aperti=res.giri_aperti)
+    return out
 
 
 def _storico_da(res, reg, inizio, capitale: float = 100.0) -> dict:

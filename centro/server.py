@@ -301,7 +301,8 @@ def ricalcola_arena() -> None:
         S.secondi_calcolo = round(time.time() - t0, 1)
 
 
-def calcola_storico() -> None:
+def calcola_storico(con_giri: bool = False) -> None:
+    """con_giri (15/12/2026): anche le operazioni chiuse col loro perché, per centro/prepara_storico.py."""
     try:
         from torneo.gara import carica_giornalieri, leggi
         d = carica_giornalieri()
@@ -315,7 +316,7 @@ def calcola_storico() -> None:
         orari = {"BTC_EUR": leggi(os.path.join(RADICE, "dati", "BTC-EUR_1h.csv"))}
         for s in A.STRATEGIE:
             try:
-                r = A.storico(s, d, orari)
+                r = A.storico(s, d, orari, con_giri=con_giri)
                 with S.lock:
                     S.storico[s["id"]] = r
             except Exception as e:  # noqa: BLE001
@@ -373,6 +374,9 @@ def _curva_giornaliera(equity: list, capitale: float) -> list:
     return [[g, round(v / capitale - 1.0, 4)] for g, v in sorted(giorni.items())]
 
 
+GIRI_MAX = 40      # operazioni chiuse per strategia nel file della pagina (le più recenti)
+
+
 def riassunto(budget: int) -> dict:
     with S.lock:
         arena = S.arena.get(budget, {})
@@ -399,6 +403,10 @@ def riassunto(budget: int) -> dict:
                                           "prima": round(float(o["peso_prima"]), 3), "dopo": round(float(o["peso_dopo"]), 3),
                                           "cosa": o.get("cosa", ""), "motivo": o.get("motivo", "")}
                                          for o in r["ordini"][-80:]],
+                          # 15/12/2026: le operazioni chiuse dalla partenza, con risultato prima e dopo i costi, costi,
+                          # swap e perché (la liquidità all'€STR non è un'operazione: resta fuori)
+                          "giri": [A.giro_breve(g) for g in r.get("giri") or []
+                                   if g["mercato"] not in ("LIQ", "QQQ_USD")][-GIRI_MAX:],
                           "racconto": r.get("racconto") or {}})
         avvisi = []
         adesso = _ora_utc()

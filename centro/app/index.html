@@ -140,6 +140,35 @@ nav.schede a[aria-current="page"]{color:var(--lime)}
 .nostra h3{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .avviso{font-size:12px;color:var(--muted);border-left:2px solid var(--line2);padding-left:10px}
 .errore{background:rgba(242,112,156,.08);border:1px solid rgba(242,112,156,.3);color:#F6B3C9;border-radius:14px;padding:12px;font-size:14px}
+/* Operazioni chiuse (15/12/2026): righe dentro la card come le altre liste; nessun riquadro arrotondato annidato.
+   Cifre tabulari allineate a destra, segno + o − sempre scritto, campo di scelta con bordo a 3:1 sul fondo. */
+.giro{padding:13px 2px;border-bottom:1px solid var(--line)}
+.giro:last-child{border-bottom:0}
+.giro-testa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.giro-testa b{font-size:15px;min-width:0}
+.giro-testa .netto{text-align:right;white-space:nowrap}
+.giro-testa small{font-size:12px;color:var(--muted);min-width:0}
+.giro-testa small.dx{text-align:right;white-space:nowrap}
+.giro-testa .conf-tag{display:inline-block;white-space:nowrap}
+.giro-conti{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:3px 10px;margin:10px 0 0;font-size:13px}
+.giro-conti dt{grid-column:1;color:var(--muted);min-width:0}
+.giro-conti dd{margin:0;text-align:right;white-space:nowrap}
+.giro-conti dd.e{grid-column:2} .giro-conti dd.p{grid-column:3}
+.giro-nota{font-size:12px;color:var(--dim);margin:8px 0 0;overflow-wrap:anywhere}
+.giro summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;font-size:13px;font-weight:600;color:var(--muted)}
+.giro summary::-webkit-details-marker{display:none}
+.giro summary::after{content:"+";font-size:17px;font-weight:400}
+.giro details[open] summary::after{content:"−"}
+.giro details p{font-size:13px;color:#C9D6CE;margin:0 0 6px}
+.giro-mini{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:start;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.giro-mini:last-child{border-bottom:0}
+.giro-mini .punto{width:8px;height:8px;border-radius:99px;margin-top:6px;background:var(--muted)}
+.giro-mini .punto.su{background:var(--pos)} .giro-mini .punto.giu{background:var(--neg)}
+.giro-mini .chi{min-width:0;font-size:14px}
+.giro-mini small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.giro-mini .soldi{text-align:right;font-size:14px;font-weight:600;white-space:nowrap}
+.scelta{width:100%;-webkit-appearance:none;appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A69B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/14px;border:1px solid rgba(255,255,255,.36);border-radius:14px;padding:11px 40px 11px 14px;color:var(--text);font:inherit;font-size:16px}
+.altre{width:100%;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600;color:var(--text)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:8px}
 </style>
@@ -391,6 +420,7 @@ function vistaOggi() {
   </section>
   ${schedaContro(gara, tutte)}
   ${schedaDiario(tutte)}
+  ${schedaChiuse()}
   ${schedaFuori(tutte)}
   ${S.stato.prossimo_passo ? `<section class="card"><div class="etichetta">Cosa succede adesso</div><p class="testo" style="margin:8px 0 0">${esc(S.stato.prossimo_passo)}</p></section>` : ""}
   <section>
@@ -457,6 +487,122 @@ function schedaFuori(tutte) {
     <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short, ${partite ? "in gara dal 7 dicembre" : "al via il 7 dicembre"}; dal 15 dicembre anche le candidate della ricerca. Non contano per il verdetto della sfida.</p>
     <div class="lista">${f.map((s, i) => riga(s, i + 1)).join("")}</div>
   </section>`;
+}
+
+// ---------------------------------------------------------------- operazioni chiuse (15/12/2026)
+// Ogni operazione chiusa (entrata → uscita) con risultato prima e dopo i costi, commissioni e spread, swap e perché.
+// Dal vivo da stato_*.json (campo giri); prova sul passato da giri_prova.json, caricato solo quando serve.
+let fonteOp = "vivo", quanteOp = 25;
+const PASSO_OP = 25;
+const euro2 = (v) => nf(2).format(Math.abs(v)) + " €";
+const conSegno = (v) => (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + euro2(v);
+const segnoEur = (v) => v > 0.004 ? "pos-t" : v < -0.004 ? "neg-t" : "muted";   // come il segno scritto
+const costoOp = (v) => (v >= 0.005 ? "−" : "") + euro2(v);
+const prezzoOp = (v) => (v >= 1000 ? nf(0).format(v) : v >= 1 ? nf(2).format(v) : v.toLocaleString("it-IT", {maximumSignificantDigits: 4})) + " €";
+const quotaOp = (v, base) => base > 0 ? v / base : null;
+const versoOp = (g) => g.v < 0 ? "short" : "long";
+function periodoOp(g, anno) {
+  const a = new Date(g.te * 1000).getUTCFullYear(), b = new Date(g.tu * 1000).getUTCFullYear();
+  const conAnno = anno || b !== new Date().getUTCFullYear();
+  const f = (t, y) => new Date(t * 1000).toLocaleDateString("it-IT", {day: "numeric", month: "short", ...(y ? {year: "numeric"} : {}), timeZone: "UTC"});
+  return f(g.te, conAnno && a !== b) + " → " + f(g.tu, conAnno);
+}
+const ordinaOp = (x, y) => y.g.tu - x.g.tu || y.g.te - x.g.te || x.s.soprannome.localeCompare(y.s.soprannome, "it");
+function giriVivo() {
+  const out = [];
+  for (const s of strategie()) for (const g of s.giri || []) out.push({s, g});
+  return out.sort(ordinaOp);
+}
+function giriProva() {
+  if (!S.prova) return [];
+  const meta = Object.fromEntries(strategie().map((s) => [s.id, s]));
+  const out = [];
+  for (const [id, x] of Object.entries(S.prova.strategie || {})) {
+    const s = meta[id] || {id, soprannome: soprannome(id, id)};
+    for (const g of x.giri || []) out.push({s, g});
+  }
+  return out.sort(ordinaOp);
+}
+async function caricaProva() {
+  if (S.prova || S.provaInCorso) return;
+  S.provaInCorso = true;
+  try { S.prova = await json(DATI + "giri_prova.json"); S.provaErrore = null; }
+  catch (e) { S.provaErrore = "Non riesco a leggere la prova sul passato (" + e.message + ")."; }
+  S.provaInCorso = false;
+  if (location.hash.startsWith("#operazioni")) disegnaVista();
+}
+function rigaGiro({s, g}, prova) {
+  const base = g.max || g.eur, pl = quotaOp(g.lordo, base), pn = quotaOp(g.netto, base), rib = (g.n || 2) - 2;
+  return `<article class="giro">
+    <div class="giro-testa">
+      <b>${esc(s.soprannome)}${prova ? "<span class='conf-tag'>prova sul passato</span>" : ""}</b>
+      <b class="netto num ${segnoEur(g.netto)}">${conSegno(g.netto)}</b>
+      <small>${esc(nomeMercato(g.m))} · ${versoOp(g)} · <span class="num">${periodoOp(g, prova)}</span></small>
+      <small class="dx num"><span class="${segno(pn)}">${pct(pn)}</span> dopo i costi</small>
+    </div>
+    <dl class="giro-conti num">
+      <dt>Prima dei costi</dt><dd class="e ${segnoEur(g.lordo)}">${conSegno(g.lordo)}</dd><dd class="p ${segno(pl)}">${pct(pl)}</dd>
+      <dt>Commissioni e spread</dt><dd class="e">${costoOp(g.costi)}</dd>
+      <dt>Swap (finanziamento)</dt><dd class="e">${costoOp(g.swap)}</dd>
+    </dl>
+    <p class="giro-nota num">Entrata a ${prezzoOp(g.pe)} · uscita a ${prezzoOp(g.pu)} · importo ${euro2(g.eur)}${g.max ? `, poi fino a ${euro2(g.max)}` : ""}${rib > 0 ? ` · ${rib === 1 ? "1 ribilanciamento" : rib + " ribilanciamenti"}` : ""}</p>
+    ${g.me || g.mu ? `<details><summary>Perché</summary>${g.me ? `<p><b>Entrata.</b> ${esc(g.me)}</p>` : ""}${g.mu ? `<p><b>Uscita.</b> ${esc(g.mu)}</p>` : ""}</details>` : ""}
+  </article>`;
+}
+function schedaChiuse() {
+  if (!(S.stato.arena || []).some((a) => "giri" in a)) return "";   // dati vecchi, senza il campo: niente scheda
+  const voci = giriVivo();
+  const vinte = voci.filter(({g}) => g.netto > 0).length, tot = voci.reduce((a, {g}) => a + g.netto, 0);
+  return `<section class="card">
+    <div class="testa"><h2>Operazioni chiuse</h2><a href="#operazioni" style="font-size:13px;font-weight:600;text-decoration:none">Tutte →</a></div>
+    ${voci.length ? `<p class="testo" style="margin:0 0 4px">${voci.length === 1 ? "1 chiusa" : voci.length + " chiuse"} finora, ${vinte} in guadagno: <b class="num ${segnoEur(tot)}">${conSegno(tot)}</b> dopo i costi.</p>
+    <div class="lista">${voci.slice(0, 3).map(({s, g}) => {
+      const pn = quotaOp(g.netto, g.max || g.eur);
+      return `<button class="giro-mini" data-vai="#operazioni/${esc(s.id)}">
+        <span class="punto ${g.netto > 0.004 ? "su" : g.netto < -0.004 ? "giu" : ""}" aria-hidden="true"></span>
+        <span class="chi"><b>${esc(s.soprannome)}</b> · ${esc(nomeMercato(g.m))} ${versoOp(g)}<small class="num">${periodoOp(g)}</small></span>
+        <span class="soldi num"><span class="${segnoEur(g.netto)}">${conSegno(g.netto)}</span><small class="${segno(pn)}">${pct(pn)}</small></span></button>`;
+    }).join("")}</div>` : `<p class="testo" style="margin:0">Nessuna operazione chiusa finora: quando una strategia esce da un mercato, qui compare il risultato.</p>`}
+  </section>`;
+}
+function vistaOperazioni(id) {
+  if (!S.stato) return errore() || "<div class='vuoto'>Carico la gara…</div>";
+  const prova = fonteOp === "prova";
+  if (prova && !S.prova && !S.provaErrore) caricaProva();
+  const tutte = prova ? giriProva() : giriVivo();
+  const conti = {};
+  for (const {s} of tutte) conti[s.id] = (conti[s.id] || 0) + 1;
+  const nomi = Object.fromEntries(strategie().map((s) => [s.id, s.soprannome]));
+  const scelte = Object.keys(conti);
+  if (id && !scelte.includes(id) && nomi[id]) scelte.push(id);
+  scelte.sort((a, b) => (nomi[a] || a).localeCompare(nomi[b] || b, "it"));
+  const voci = id ? tutte.filter(({s}) => s.id === id) : tutte;
+  const vinte = voci.filter(({g}) => g.netto > 0).length, tot = voci.reduce((a, {g}) => a + g.netto, 0);
+  const lordo = voci.reduce((a, {g}) => a + g.lordo, 0);
+  const nuovo = !prova && !(S.stato.arena || []).some((a) => "giri" in a);
+  let corpo;
+  if (prova && !S.prova) corpo = S.provaErrore ? `<div class="errore">${esc(S.provaErrore)}</div>` : "<div class='vuoto'>Carico la prova sul passato…</div>";
+  else if (nuovo) corpo = "<div class='vuoto'>Le operazioni chiuse arrivano con il prossimo aggiornamento dei dati.</div>";
+  else if (!voci.length) corpo = `<div class="vuoto">${id ? `${esc(nomi[id] || id)} non ha ancora chiuso operazioni ${prova ? "nella prova sul passato" : "in gara"}.` : "Nessuna operazione chiusa finora."}</div>`;
+  else corpo = `<p class="testo" style="margin:0">${voci.length === 1 ? "1 operazione" : voci.length + " operazioni"}, ${vinte} in guadagno${prova && !id ? ""   // prova: conti diversi, gli euro si sommano solo dentro una strategia
+    : `: <b class="num ${segnoEur(tot)}">${conSegno(tot)}</b> dopo i costi <span class="muted num">(${conSegno(lordo)} prima)</span>`}.</p>
+    <section class="card" style="padding-top:4px;padding-bottom:4px">${voci.slice(0, quanteOp).map((v) => rigaGiro(v, prova)).join("")}</section>
+    ${voci.length > quanteOp ? `<button class="altre" data-piu="1">Mostra altre ${Math.min(PASSO_OP, voci.length - quanteOp)} di ${voci.length - quanteOp}</button>` : ""}`;
+  const nota = prova
+    ? `Le ultime ${S.prova ? S.prova.per_strategia : 12} operazioni di ogni strategia prima della sua partenza in gara. Conto partito da 100 € nel 2018: gli importi seguono quel conto, conta la percentuale (sull'importo più alto investito). Il passato non garantisce il futuro.`
+    : `Importi su ${euro(budget)} a strategia. La percentuale è sull'importo investito (il più alto, se è stato aumentato). La liquidità all'€STR non conta come operazione.`;
+  return `${errore()}
+  <a class="indietro" href="#oggi">← Oggi</a>
+  <div><div class="etichetta">${prova ? "Prova sul passato · dal 2018" : "Gara dal vivo"}</div><h1>Operazioni chiuse</h1></div>
+  <div class="segmenti" role="group" aria-label="Quali operazioni">
+    <button data-fonte="vivo" aria-pressed="${!prova}">Gara dal vivo</button>
+    <button data-fonte="prova" aria-pressed="${prova}">Prova sul passato</button></div>
+  <select class="scelta" id="filtroOp" aria-label="Filtra per strategia">
+    <option value="">Tutte le strategie · ${tutte.length}</option>
+    ${scelte.map((x) => `<option value="${esc(x)}"${x === id ? " selected" : ""}>${esc(nomi[x] || x)} · ${conti[x] || 0}</option>`).join("")}
+  </select>
+  ${corpo}
+  <p class="avviso">${nota}</p>`;
 }
 
 // ---------------------------------------------------------------- vista: Classifica
@@ -582,6 +728,9 @@ function vistaStrategia(id) {
       <div class="dato"><div class="etichetta">Operazioni</div><b class="num">${s.n_ordini || 0}</b><div class="muted" style="font-size:12px;margin-top:4px">costi pagati ${euro(s.costi || 0)}</div></div>
       <div class="dato" style="grid-column:1/-1"><div class="etichetta">Ultimo ordine</div><b style="font-size:14px;font-weight:600">${u ? `${esc(u.lato === "compra" ? "Comprato" : "Venduto")} ${esc(nomeMercato(u.mercato))} a ${prezzo(u.prezzo)} · ${data(u.tempo * 1000, {day: "numeric", month: "long"})}` : "Nessun ordine finora"}</b></div>
     </div>
+    ${"giri" in s ? `<a href="#operazioni/${esc(s.id)}" style="display:block;margin-top:12px;font-size:13px;font-weight:600;text-decoration:none">${(s.giri || []).length
+      ? `Operazioni chiuse: ${s.giri.length}, <span class="num">${conSegno(s.giri.reduce((a, g) => a + g.netto, 0))}</span> dopo i costi →`
+      : "Operazioni chiuse e prova sul passato →"}</a>` : ""}
   </section>
   <section class="card testo">
     <h2 style="margin-bottom:8px">Come funziona</h2>
@@ -687,11 +836,12 @@ function vistaInfo() {
 // ---------------------------------------------------------------- navigazione
 function disegnaVista() {
   const h = location.hash || "#oggi";
-  const scheda = h.startsWith("#s/") ? "classifica" : h.slice(1);
+  const scheda = h.startsWith("#s/") ? "classifica" : h.startsWith("#operazioni") ? "oggi" : h.slice(1);
   document.querySelectorAll("nav.schede a").forEach((a) => a.toggleAttribute("aria-current", false) || (a.dataset.scheda === scheda && a.setAttribute("aria-current", "page")));
   GRAFICI.clear();
   const v = document.getElementById("vista");
   v.innerHTML = h.startsWith("#s/") ? vistaStrategia(decodeURIComponent(h.slice(3))) :
+    h.startsWith("#operazioni") ? vistaOperazioni(decodeURIComponent(h.slice(12))) :
     h === "#classifica" ? vistaClassifica() : h === "#lab" ? vistaLab() : h === "#mercati" ? vistaMercati() : h === "#info" ? vistaInfo() : vistaOggi();
   montaGrafici();
 }
@@ -704,9 +854,11 @@ window.addEventListener("hashchange", () => {
   if (!strategia) window.scrollTo(0, 0); else window.scrollTo(0, 0);
 });
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-vai],[data-gruppo],[data-periodo],[data-lab],[data-budget]");
+  const b = e.target.closest("[data-vai],[data-gruppo],[data-periodo],[data-lab],[data-budget],[data-fonte],[data-piu]");
   if (!b) return;
   if (b.dataset.vai) { location.hash = b.dataset.vai; return; }
+  if (b.dataset.fonte) { fonteOp = b.dataset.fonte; quanteOp = PASSO_OP; }
+  if (b.dataset.piu) quanteOp += PASSO_OP;
   if (b.dataset.gruppo) filtroGruppo = b.dataset.gruppo;
   if (b.dataset.periodo) periodo = b.dataset.periodo;
   if (b.dataset.lab) filtroLab = b.dataset.lab;
@@ -719,6 +871,11 @@ document.addEventListener("input", (e) => {
   const pos = e.target.selectionStart;
   disegnaVista();
   const c = document.getElementById("cerca"); if (c) { c.focus(); c.setSelectionRange(pos, pos); }
+});
+document.addEventListener("change", (e) => {     // filtro per strategia delle operazioni chiuse
+  if (e.target.id !== "filtroOp") return;
+  quanteOp = PASSO_OP;
+  location.hash = e.target.value ? "#operazioni/" + encodeURIComponent(e.target.value) : "#operazioni";
 });
 document.getElementById("ricarica").addEventListener("click", () => carica());
 let ridim; window.addEventListener("resize", () => { clearTimeout(ridim); ridim = setTimeout(montaGrafici, 150); });
