@@ -25,6 +25,7 @@ from torneo import strategie_oro as SO  # noqa: E402
 from torneo import strategie_ricerca as SR  # noqa: E402
 from torneo import strategie_video as SV  # noqa: E402
 from torneo import strategie_oro_tf as SOT  # noqa: E402
+from torneo import strategie_timeframe as STF  # noqa: E402
 from torneo.motore import Costi, simula  # noqa: E402
 from centro import motivi as MOT  # noqa: E402
 
@@ -312,6 +313,26 @@ STRATEGIE += [{**_s(c["id"], c["nome"], "fuori concorso", c["tf_gara"], c["merca
                "costi": {**COSTI_CFD_ORO, **({SOT.TASSO: SENZA_COSTI} if SOT.TASSO in c["mercati"] else {})},
                "partenza": SOT.PARTENZA}
               for c in SOT.COMBINAZIONI]
+# Le due migliori delle prove sui timeframe del 15/12/2026 (ricerca/tutti_i_timeframe_2026-12-15,
+# torneo/strategie_timeframe.py): fuori concorso dal 15/12. «storia»: lo storico fisso usa i dati della ricerca;
+# «giornalieri»: la regola a 4 ore legge anche le candele giornaliere chiuse di bitcoin (media a 200 giorni).
+STRATEGIE += [
+    {**_s("v_turtle_sol", "Tartarughe su solana, solo long", "fuori concorso", "1d", ["SOL_EUR"],
+          lambda d: SV.rotture(d, "SOL_EUR", "turtle", "L"), "Prove sui timeframe del 15/12/2026 (v_turtle su solana, 1 giorno)",
+          "Compra solana quando chiude sopra il massimo degli ultimi 20 giorni; vende sotto il minimo degli ultimi 10 "
+          "giorni o se perde 2 volte l'oscillazione media (ATR): le regole della Tartaruga su bitcoin. Sul passato "
+          "2020-2026 (candele Binance in euro) con i costi della gara: +110% l'anno, calo massimo 60%; solana ha solo "
+          "6 anni di storia. Dalle prove sui timeframe del 15/12: 7 soglie su 8, manca lo Sharpe sgonfiato."),
+     "storia": STF.storia_sol, "partenza": STF.PARTENZA},
+    {**_s("v_donchian_4h", "Rotture a 20 giorni con media 200 su bitcoin, candele da 4 ore", "fuori concorso", "1h",
+          ["BTC_EUR"], STF.donchian_4h, "Prove sui timeframe del 15/12/2026 (v_donchian su bitcoin a 4 ore, conversione A)",
+          "Come il Falco, ma guarda bitcoin ogni 4 ore: compra quando una candela da 4 ore chiude sopra il massimo degli "
+          "ultimi 20 giorni ed è sopra la media a 200 giorni (sulle chiusure giornaliere); esce sotto il minimo di 20 "
+          "giorni o con lo stop a circa 1,5 volte l'oscillazione media di un giorno. Sul passato 2018-2026 con i costi "
+          "della gara: +47% l'anno, calo massimo 40%. Dalle prove sui timeframe del 15/12: 7 soglie su 8, manca lo "
+          "Sharpe sgonfiato."),
+     "giornalieri": ["BTC_EUR"], "storia": STF.storia_btc_4h, "partenza": STF.PARTENZA},
+]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 
 
@@ -399,12 +420,22 @@ def giro_breve(g: dict) -> dict:
     return breve
 
 
+def con_giornalieri(s: dict, dati: dict, giornalieri: dict) -> dict:
+    """15/12/2026: una strategia a 1 ora può leggere anche le candele giornaliere chiuse di alcuni mercati (campo
+    «giornalieri»), col nome «<mercato>@1d». Non si comprano: servono ai calcoli (v_donchian_4h: la media a 200
+    giorni di bitcoin). Senza il campo i dati restano quelli di prima."""
+    if not s.get("giornalieri"):
+        return dati
+    return {**dati, **{m + STF.GIORNALIERE: giornalieri[m] for m in s["giornalieri"]}}
+
+
 def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capitale: float) -> dict:
     """Una strategia dal vivo: pesi decisi solo sulle candele chiuse; simulazione dalla candela prima
     della partenza fino alla candela in corso, segnata al prezzo di adesso."""
     tf = s["tf"]
     dati = {m: chiusi[tf][m] for m in s["mercati"]}
-    W = s["f"](dati).fillna(0.0)
+    dati_f = con_giornalieri(s, dati, chiusi.get("1d", {}))
+    W = s["f"](dati_f).fillna(0.0)
     for m in s["mercati"]:
         if m not in W.columns:
             W[m] = 0.0
@@ -432,7 +463,7 @@ def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capita
     W = rinvia_alle_sedute(W, dati, liq_resto=not s.get("liq_fissa", False))
     if len(W) < 2:                  # non ancora partita: si racconta solo cosa leggerebbe oggi
         try:
-            racconto = {**MOT.racconto(s, dati, W_tutta.tail(2), []), "decisioni": 0, "con_ordine": 0, "senza_ordine": 0,
+            racconto = {**MOT.racconto(s, dati_f, W_tutta.tail(2), []), "decisioni": 0, "con_ordine": 0, "senza_ordine": 0,
                         "giornale": [], "partenza": s.get("partenza")}
         except Exception as e:  # noqa: BLE001
             racconto = {"errore": f"{type(e).__name__}: {e}"}
@@ -445,7 +476,7 @@ def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capita
     in_vigore = W.iloc[-2]          # deciso alla chiusura dell'ultima candela chiusa, eseguito ora
     ordini = [{**o, "tempo": _tempo(o["tempo"])} for o in reg]
     try:                            # 6/12/2026: il perché di ogni ordine e di ogni giorno senza ordini
-        racconto = MOT.racconto(s, dati, W, ordini)
+        racconto = MOT.racconto(s, dati_f, W, ordini)
     except Exception as e:  # noqa: BLE001
         racconto = {"errore": f"{type(e).__name__}: {e}"}
     return {"valore": float(eq.iloc[-1]), "rendimento": float(eq.iloc[-1] / capitale - 1),
@@ -488,7 +519,8 @@ def _giri_prova(s: dict, dati: dict, W: pd.DataFrame, reg: list) -> list:
 
 
 def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float = 100.0, con_giri: bool = False) -> dict:
-    """La stessa strategia provata sul passato: dal 2018 (giornaliere) o da luglio 2021 (a 1 ora).
+    """La stessa strategia provata sul passato: dal 2018 (giornaliere) o da luglio 2021 (a 1 ora); con il campo
+    «storia» (15/12/2026) sui dati e dal giorno della ricerca che l'ha provata.
     con_giri (15/12/2026, centro/prepara_storico.py): aggiunge le operazioni chiuse col loro perché; i conti non cambiano."""
     if s["id"] == "p5":          # monete: storico Binance in euro (torneo 2), con le monete crollate
         sys.path.insert(0, os.path.join(RADICE, "torneo"))
@@ -503,13 +535,18 @@ def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float =
         if con_giri:
             out.update(giri=_giri_prova(s, dati, W, reg), giri_aperti=res.giri_aperti)
         return out
-    if s["tf"] == "1d":
+    if s.get("storia"):         # 15/12/2026: i dati e l'inizio della ricerca che ha provato la regola (solo sul PC)
+        dati_f, inizio = s["storia"]()
+        dati = {m: dati_f[m] for m in s["mercati"]}
+    elif s["tf"] == "1d":
         dati = {m: dati_giornalieri[m] for m in s["mercati"]}
         inizio = "2018-01-01"
+        dati_f = con_giornalieri(s, dati, dati_giornalieri)
     else:
         dati = {m: dati_orari[m] for m in s["mercati"]}
         inizio = "2021-07-01"
-    W = s["f"](dati).fillna(0.0)
+        dati_f = con_giornalieri(s, dati, dati_giornalieri)
+    W = s["f"](dati_f).fillna(0.0)
     for m in s["mercati"]:
         if m not in W.columns:
             W[m] = 0.0
@@ -519,7 +556,7 @@ def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float =
                  candele_anno=365 if s["tf"] == "1d" else 365 * 24, registro=reg)
     out = _storico_da(res, reg, inizio, capitale)
     if con_giri:
-        out.update(giri=_giri_prova(s, dati, W, reg), giri_aperti=res.giri_aperti)
+        out.update(giri=_giri_prova(s, dati_f, W, reg), giri_aperti=res.giri_aperti)
     return out
 
 

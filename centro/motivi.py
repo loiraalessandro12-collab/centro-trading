@@ -20,9 +20,10 @@ from torneo import strategie as ST
 from torneo import strategie_oro as SO
 from torneo import strategie_video as SV
 from torneo import strategie_oro_tf as SOT
+from torneo import strategie_timeframe as STF
 
 NOMI = {"BTC_EUR": "bitcoin", "ORO_EUR": "l'oro", "LQQ_EUR": "il Nasdaq a leva 2", "QQQ_USD": "il Nasdaq",
-        "ETH_EUR": "ether"}
+        "ETH_EUR": "ether", "SOL_EUR": "solana"}
 # 15/12/2026: i mercati del paniere della Tartaruga 2 (CFD, prezzi nella valuta del mercato)
 NOMI_PANIERE = {"IXIC_USD": ("Nasdaq Composite", "$"), "N225_JPY": ("Nikkei", "¥"), "GDAXI_EUR": ("DAX", "€"),
                 "FCHI_EUR": ("CAC 40", "€"), "AEX_EUR": ("AEX", "€"), "BFX_EUR": ("BEL 20", "€"),
@@ -450,8 +451,8 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
         N = _nasdaq(dati, idx)
         frasi = [_frase_nasdaq(r) for _, r in N.iterrows()]
         serve = _serve_nasdaq(N.iloc[-1])
-    elif sid in ("v_turtle", "v_donchian", "v_turtle_ls", "v_oro_rotture", "v_turtle_leva"):
-        m = "ORO_EUR" if sid == "v_oro_rotture" else "BTC_EUR"
+    elif sid in ("v_turtle", "v_donchian", "v_turtle_ls", "v_oro_rotture", "v_turtle_leva", "v_turtle_sol"):
+        m = "ORO_EUR" if sid == "v_oro_rotture" else "SOL_EUR" if sid == "v_turtle_sol" else "BTC_EUR"
         regola = "donchian" if sid in ("v_donchian", "v_oro_rotture") else "turtle"
         lati = "LS" if sid in ("v_turtle_ls", "v_oro_rotture") else "L"
         R = riga(_rotture(dati, m))
@@ -515,6 +516,8 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
         frasi, serve = _spiega_tartaruga(dati, W, idx)
     elif sid in SOT.PER_ID:                       # oro a 1 ora, 4 ore e 1 giorno (torneo/strategie_oro_tf.py)
         frasi, serve = SOT.spiega(sid, dati, idx)
+    elif sid == "v_donchian_4h":                 # bitcoin a 4 ore (torneo/strategie_timeframe.py)
+        frasi, serve = STF.spiega(dati, idx)
     if not frasi:
         frasi = ["regola senza spiegazione automatica"] * len(idx)
     return {"frasi": pd.Series([_cap(f) for f in frasi], index=idx), "serve": serve}
