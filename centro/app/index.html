@@ -169,11 +169,14 @@ const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Lib
   mix_oro: "Orione", mix_voto: "Antares", p3_30: "Zefiro", p3_neutra: "Scirocco", nasdaq2: "Altair",
   btc: "Bitcoin tenuto", mista: "Metà bitcoin, metà oro", oro: "Oro tenuto",
   v_turtle: "Tartaruga", v_donchian: "Falco", v_turtle_ls: "Tartaruga doppia", v_oro_rotture: "Ariete",
-  v_turtle_leva: "Lepre", v_nasdaq_oro: "Bilancia"};
+  v_turtle_leva: "Lepre", v_nasdaq_oro: "Bilancia",
+  v_nasdaq_vol: "Vega", v_nasdaq_ribassi: "Gabbiano", v_btc_mayer_stop: "Riccio", v_eth_chandelier: "Lince",
+  v_miscela_m2: "Cassiopea", v_tartaruga_paniere: "Testuggine"};
 const FUORI_DAL = Date.UTC(2026, 11, 7);
 const CONFRONTI = new Set(["btc", "mista", "oro"]);
 const GRUPPI = {profilo: "Bitcoin", letteratura: "Classiche", confronto: "Confronto", oro: "Oro", mix: "Miste", mesi: "Miste", ricerca: "Ricerca", "fuori concorso": "Fuori concorso"};
-const MERCATI = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità"};
+const MERCATI = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità",
+  IXIC_USD: "Nasdaq Composite (CFD)", N225_JPY: "Nikkei (CFD)", GDAXI_EUR: "DAX (CFD)", FCHI_EUR: "CAC 40 (CFD)", AEX_EUR: "AEX (CFD)", BFX_EUR: "BEL 20 (CFD)", HSI_HKD: "Hang Seng (CFD)", GLD_USD: "Oro (CFD)", SLV_USD: "Argento (CFD)"};
 const FAMIGLIE_TEMA = {"media mobile": "venti", "momentum nel tempo": "venti", "rottura di canale": "rapaci", "ritorno alla media": "maree", "stagionalità e calendario": "stelle", "allocazione": "costellazioni"};
 let budget = 10000;
 try { budget = Number(localStorage.getItem("budget")) || 10000; } catch (e) {}
@@ -451,7 +454,7 @@ function schedaFuori(tutte) {
   const partite = Date.now() >= FUORI_DAL;
   return `<section class="card">
     <div class="testa"><h2>Fuori concorso</h2><a href="#classifica" data-gruppo="Fuori concorso" style="font-size:13px;font-weight:600;text-decoration:none">Tutte →</a></div>
-    <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short. ${partite ? "Girano dal 7 dicembre" : "Partono il 7 dicembre"}: non contano per il verdetto della sfida.</p>
+    <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short, ${partite ? "in gara dal 7 dicembre" : "al via il 7 dicembre"}; dal 15 dicembre anche le candidate della ricerca. Non contano per il verdetto della sfida.</p>
     <div class="lista">${f.map((s, i) => riga(s, i + 1)).join("")}</div>
   </section>`;
 }
