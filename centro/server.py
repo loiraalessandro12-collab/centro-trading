@@ -30,6 +30,7 @@ RADICE = os.path.dirname(QUI)
 sys.path.insert(0, RADICE)
 
 from centro import arena as A  # noqa: E402
+from torneo import strategie_oro_tf as SOT  # noqa: E402
 
 CONFIG = json.load(open(os.path.join(QUI, "config_centro.json"), encoding="utf-8"))
 CACHE = os.path.join(QUI, "dati")
@@ -212,6 +213,22 @@ def aggiorna_yahoo(forza: bool = False) -> None:
     _YAHOO["ultimo"] = time.time()
 
 
+def aggiorna_tasso_reale() -> None:
+    """Tasso reale USA a 10 anni, mercato di solo segnale di v_oro_fattori_1g (torneo/strategie_oro_tf.py): Tesoro
+    USA, riserva FRED, senza chiave. Cache in centro/dati/TASSO_REALE_USA_1d.csv: i giorni salvati non si riscrivono
+    mai; si scarica solo se manca l'ultimo giorno lavorativo. Se le fonti non rispondono resta la cache."""
+    try:
+        df, errore = SOT.tasso_per_la_gara(CACHE)
+    except Exception as e:  # noqa: BLE001
+        S.errore(f"tasso reale USA non raggiungibile e nessuna cache: {type(e).__name__}")
+        return
+    if errore:
+        S.errore(f"tasso reale USA non raggiungibile, uso quello salvato: {errore[:120]}")
+    with S.lock:
+        S.chiusi["1d"][SOT.TASSO] = df
+        S.correnti["1d"][SOT.TASSO] = None
+
+
 def aggiorna_monete(ex) -> None:
     """Candele giornaliere delle monete del profilo 5 (solo quelle quotate in euro su Kraken)."""
     adesso = _ora_utc()
@@ -314,6 +331,11 @@ def calcola_storico(con_giri: bool = False) -> None:
             except Exception:  # noqa: BLE001
                 d[m] = scarica_yahoo(simbolo, "max")
         orari = {"BTC_EUR": leggi(os.path.join(RADICE, "dati", "BTC-EUR_1h.csv"))}
+        try:                                    # oro a 1 ora: XAU/EUR di Dukascopy dal 2021 (solo sul PC)
+            orari["ORO_EUR"] = SOT.orari_storici()
+            d[SOT.TASSO] = SOT.tasso_per_la_gara(CACHE)[0]
+        except Exception as e:  # noqa: BLE001
+            S.errore(f"storico dell'oro a 1 ora non pronto: {type(e).__name__}")
         for s in A.STRATEGIE:
             try:
                 r = A.storico(s, d, orari, con_giri=con_giri)
@@ -340,6 +362,7 @@ def ciclo() -> None:
             if time.time() - ultima_candela >= CONFIG["aggiorna_candele_s"]:
                 aggiorna_candele(ex)
                 aggiorna_yahoo()            # ETF e indici: da sola si limita a una volta ogni 30 minuti
+                aggiorna_tasso_reale()      # tasso reale USA di v_oro_fattori_1g: solo se manca un giorno
                 ultima_candela = time.time()
             S.fase = "leggo i prezzi e calcolo l'arena"
             aggiorna_prezzi(ex)

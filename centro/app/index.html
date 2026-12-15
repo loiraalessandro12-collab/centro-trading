@@ -200,12 +200,19 @@ const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Lib
   v_turtle: "Tartaruga", v_donchian: "Falco", v_turtle_ls: "Tartaruga doppia", v_oro_rotture: "Ariete",
   v_turtle_leva: "Lepre", v_nasdaq_oro: "Bilancia",
   v_nasdaq_vol: "Vega", v_nasdaq_ribassi: "Gabbiano", v_btc_mayer_stop: "Riccio", v_eth_chandelier: "Lince",
-  v_miscela_m2: "Cassiopea", v_tartaruga_paniere: "Testuggine"};
+  v_miscela_m2: "Cassiopea", v_tartaruga_paniere: "Testuggine",
+  v_oro_atr_1h: "Scudo 1h", v_oro_donchian_1h: "Ducato 1h", v_oro_ema_1h: "Zecchino 1h", v_oro_fascia_1h: "Sovrano 1h",
+  v_oro_notte_1h: "Bisante 1h", v_oro_lunedi_1h: "Marengo 1h", v_oro_struttura_1h: "Fiorino 1h", v_oro_tartarughe_1h: "Doblone 1h",
+  v_oro_ttfm_1h: "Genovino 1h", v_oro_volume_1h: "Sterlina 1h", v_oro_atr_4h: "Scudo 4h", v_oro_donchian_4h: "Ducato 4h",
+  v_oro_ema_4h: "Zecchino 4h", v_oro_struttura_4h: "Fiorino 4h", v_oro_tartarughe_4h: "Doblone 4h", v_oro_volume_4h: "Sterlina 4h",
+  v_oro_atr_1g: "Scudo 1g", v_oro_donchian_1g: "Ducato 1g", v_oro_ema_1g: "Zecchino 1g", v_oro_fattori_1g: "Carato 1g",
+  v_oro_media200_1g: "Pepita 1g", v_oro_struttura_1g: "Fiorino 1g", v_oro_tartarughe_1g: "Doblone 1g"};
 const FUORI_DAL = Date.UTC(2026, 11, 7);
 const CONFRONTI = new Set(["btc", "mista", "oro"]);
 const GRUPPI = {profilo: "Bitcoin", letteratura: "Classiche", confronto: "Confronto", oro: "Oro", mix: "Miste", mesi: "Miste", ricerca: "Ricerca", "fuori concorso": "Fuori concorso"};
 const MERCATI = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità",
-  IXIC_USD: "Nasdaq Composite (CFD)", N225_JPY: "Nikkei (CFD)", GDAXI_EUR: "DAX (CFD)", FCHI_EUR: "CAC 40 (CFD)", AEX_EUR: "AEX (CFD)", BFX_EUR: "BEL 20 (CFD)", HSI_HKD: "Hang Seng (CFD)", GLD_USD: "Oro (CFD)", SLV_USD: "Argento (CFD)"};
+  IXIC_USD: "Nasdaq Composite (CFD)", N225_JPY: "Nikkei (CFD)", GDAXI_EUR: "DAX (CFD)", FCHI_EUR: "CAC 40 (CFD)", AEX_EUR: "AEX (CFD)", BFX_EUR: "BEL 20 (CFD)", HSI_HKD: "Hang Seng (CFD)", GLD_USD: "Oro (CFD)", SLV_USD: "Argento (CFD)",
+  TASSO_REALE_USA: "Tasso reale USA (solo segnale)"};
 const FAMIGLIE_TEMA = {"media mobile": "venti", "momentum nel tempo": "venti", "rottura di canale": "rapaci", "ritorno alla media": "maree", "stagionalità e calendario": "stelle", "allocazione": "costellazioni"};
 let budget = 10000;
 try { budget = Number(localStorage.getItem("budget")) || 10000; } catch (e) {}
@@ -484,7 +491,7 @@ function schedaFuori(tutte) {
   const partite = Date.now() >= FUORI_DAL;
   return `<section class="card">
     <div class="testa"><h2>Fuori concorso</h2><a href="#classifica" data-gruppo="Fuori concorso" style="font-size:13px;font-weight:600;text-decoration:none">Tutte →</a></div>
-    <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short, ${partite ? "in gara dal 7 dicembre" : "al via il 7 dicembre"}; dal 15 dicembre anche le candidate della ricerca. Non contano per il verdetto della sfida.</p>
+    <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short, ${partite ? "in gara dal 7 dicembre" : "al via il 7 dicembre"}; dal 15 dicembre anche le candidate della ricerca e 23 regole sull'oro a 1 ora, 4 ore e 1 giorno. Non contano per il verdetto della sfida.</p>
     <div class="lista">${f.map((s, i) => riga(s, i + 1)).join("")}</div>
   </section>`;
 }
@@ -821,7 +828,7 @@ function vistaInfo() {
   const voci = [
     ["Come funziona la sfida", `<p>Ogni strategia parte con ${euro(budget)} finti e compra o vende da sola, seguendo le sue regole, con i prezzi veri e i costi veri. Nessuno tocca niente per 90 giorni, dal 4 novembre al 2 febbraio.</p><p>I controlli intermedi (3 dicembre, 2 gennaio, 1 febbraio) servono a guardare, non a cambiare le regole: il verdetto si dà solo alla fine.</p>`],
     ["La gara nuova da 10.000 €", `<p>Il laboratorio sta provando tutte le strategie pubblicate (libri, studi, siti, video) su almeno 30 anni di dati. Quelle che rendono più della liquidità dopo i costi, anche di poco, entrano in una gara nuova: 10.000 € finti a testa per 3 mesi, tutte con la stessa partenza.</p>`],
-    ["I nomi delle strategie", `<p>Ogni strategia ha un soprannome unico, per riconoscerla al volo: venti per quelle che seguono la tendenza su bitcoin (Maestrale, Tramontana…), stelle per le miste e le classiche (Antares, Sirio…), nomi d'oro per quelle sull'oro (Aurea, Lingotto). I confronti tengono il nome del mercato. Nella gara nuova ogni famiglia avrà il suo tema: si possono cambiare.</p>`],
+    ["I nomi delle strategie", `<p>Ogni strategia ha un soprannome unico, per riconoscerla al volo: venti per quelle che seguono la tendenza su bitcoin (Maestrale, Tramontana…), stelle per le miste e le classiche (Antares, Sirio…), nomi d'oro per quelle sull'oro (Aurea, Lingotto) e monete d'oro, con il timeframe accanto, per quelle a 1 ora, 4 ore e 1 giorno (Ducato 1h, Doblone 4h…). I confronti tengono il nome del mercato. Nella gara nuova ogni famiglia avrà il suo tema: si possono cambiare.</p>`],
     ["Parole da sapere", `<p><b>Lungo</b>: compra e guadagna se il prezzo sale. <b>Corto</b>: vende allo scoperto e guadagna se il prezzo scende. <b>Fuori</b>: tiene euro o liquidità.</p><p><b>Liquidità</b>: soldi fermi che rendono un piccolo interesse, come un conto deposito. <b>Sopra la liquidità</b>: quanto una strategia ha reso in più di così.</p><p><b>Calo massimo</b>: la perdita più grande dal punto più alto, prima di recuperare. <b>Backtest</b>: la prova di una regola sui dati passati. <b>Costi doppi</b>: la stessa prova con commissioni raddoppiate, per vedere se regge.</p>`],
     ["Mettila sulla schermata Home", `<p>Su iPhone apri questa pagina con <b>Safari</b>, tocca il tasto <b>Condividi</b> (il quadrato con la freccia) e scegli <b>Aggiungi alla schermata Home</b>. Da lì si apre a tutto schermo, come un'app.</p><p>Su Android: menu di Chrome → <b>Installa app</b>.</p>`],
     ["Da dove vengono i dati", `<p>Ogni mezz'ora un programma su GitHub legge i prezzi (Kraken per bitcoin e oro, Yahoo per gli indici), rifà i conti di tutte le strategie e aggiorna i file che questa app legge. Il laboratorio dei backtest gira sul PC e pubblica i risultati quando ha finito un giro.</p>`],

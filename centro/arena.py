@@ -24,6 +24,7 @@ from torneo import strategie as ST  # noqa: E402
 from torneo import strategie_oro as SO  # noqa: E402
 from torneo import strategie_ricerca as SR  # noqa: E402
 from torneo import strategie_video as SV  # noqa: E402
+from torneo import strategie_oro_tf as SOT  # noqa: E402
 from torneo.motore import Costi, simula  # noqa: E402
 from centro import motivi as MOT  # noqa: E402
 
@@ -305,6 +306,12 @@ STRATEGIE = [
           "2018 eseguendo alla seduta dopo (il 15/12): +6,0% l'anno, calo 46%."),
      "costi": COSTI_PANIERE, "soglia": 0.02, "liq_fissa": True, "partenza": "2026-12-15"},   # soglia della prova (banco: 2 punti)
 ]
+# Oro a 1 ora, 4 ore e 1 giorno (notte del 15/12/2026, torneo/strategie_oro_tf.py): 23 regole fuori concorso
+STRATEGIE += [{**_s(c["id"], c["nome"], "fuori concorso", c["tf_gara"], c["mercati"], c["f"], c["origine"],
+                    c["descrizione"]),
+               "costi": {**COSTI_CFD_ORO, **({SOT.TASSO: SENZA_COSTI} if SOT.TASSO in c["mercati"] else {})},
+               "partenza": SOT.PARTENZA}
+              for c in SOT.COMBINAZIONI]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 
 

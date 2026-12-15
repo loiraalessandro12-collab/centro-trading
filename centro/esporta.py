@@ -46,6 +46,7 @@ def main():
     ex = ccxt.kraken({"enableRateLimit": True, "timeout": 20000})
     SV.aggiorna_candele(ex)
     SV.aggiorna_yahoo(forza=True)       # ETF e indici della gara (ricerca di ogni notte)
+    SV.aggiorna_tasso_reale()           # tasso reale USA di v_oro_fattori_1g (Tesoro USA, senza chiave)
     SV.aggiorna_monete(ex)
     SV.aggiorna_prezzi(ex)
     SV.ricalcola_arena()

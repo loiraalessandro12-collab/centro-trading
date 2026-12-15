@@ -19,6 +19,7 @@ import pandas as pd
 from torneo import strategie as ST
 from torneo import strategie_oro as SO
 from torneo import strategie_video as SV
+from torneo import strategie_oro_tf as SOT
 
 NOMI = {"BTC_EUR": "bitcoin", "ORO_EUR": "l'oro", "LQQ_EUR": "il Nasdaq a leva 2", "QQQ_USD": "il Nasdaq",
         "ETH_EUR": "ether"}
@@ -512,6 +513,8 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
                  + _serve_nasdaq(N.iloc[-1]))
     elif sid == "v_tartaruga_paniere":
         frasi, serve = _spiega_tartaruga(dati, W, idx)
+    elif sid in SOT.PER_ID:                       # oro a 1 ora, 4 ore e 1 giorno (torneo/strategie_oro_tf.py)
+        frasi, serve = SOT.spiega(sid, dati, idx)
     if not frasi:
         frasi = ["regola senza spiegazione automatica"] * len(idx)
     return {"frasi": pd.Series([_cap(f) for f in frasi], index=idx), "serve": serve}
