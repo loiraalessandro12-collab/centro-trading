@@ -29,11 +29,18 @@ from centro import motivi as MOT  # noqa: E402
 
 MERCATI = {"BTC_EUR": "BTC/EUR", "ETH_EUR": "ETH/EUR", "SOL_EUR": "SOL/EUR", "ORO_EUR": "PAXG/EUR"}
 NOMI_MERCATI = {"BTC_EUR": "Bitcoin", "ETH_EUR": "Ether", "SOL_EUR": "Solana", "ORO_EUR": "Oro (PAXG)",
-                "LQQ_EUR": "Nasdaq 100 a leva 2 (ETF LQQ)", "QQQ_USD": "Nasdaq 100 in dollari (QQQ, solo segnale)"}
+                "LQQ_EUR": "Nasdaq 100 a leva 2 (ETF LQQ)", "QQQ_USD": "Nasdaq 100 in dollari (QQQ, solo segnale)",
+                # 15/12/2026: il paniere della Tartaruga 2 (indici e metalli come CFD, prezzi nella valuta del mercato)
+                "IXIC_USD": "Nasdaq Composite (CFD)", "N225_JPY": "Nikkei 225 (CFD)", "GDAXI_EUR": "DAX (CFD)",
+                "FCHI_EUR": "CAC 40 (CFD)", "AEX_EUR": "AEX (CFD)", "BFX_EUR": "BEL 20 (CFD)", "HSI_HKD": "Hang Seng (CFD)",
+                "GLD_USD": "Oro (CFD, prezzo di GLD)", "SLV_USD": "Argento (CFD, prezzo di SLV)"}
 # mercati da Yahoo (ETF, indici): candele giornaliere a borsa chiusa, scaricate dal centro (server.aggiorna_yahoo).
 # CHIUSURA_UTC = ora UTC dopo cui la candela del giorno è chiusa (con un'ora di margine per l'ora legale).
-MERCATI_YAHOO = {"LQQ_EUR": "LQQ.PA", "QQQ_USD": "QQQ"}
-CHIUSURA_UTC = {"LQQ.PA": 17, "QQQ": 22}
+MERCATI_YAHOO = {"LQQ_EUR": "LQQ.PA", "QQQ_USD": "QQQ",
+                 "IXIC_USD": "^IXIC", "N225_JPY": "^N225", "GDAXI_EUR": "^GDAXI", "FCHI_EUR": "^FCHI", "AEX_EUR": "^AEX",
+                 "BFX_EUR": "^BFX", "HSI_HKD": "^HSI", "GLD_USD": "GLD", "SLV_USD": "SLV"}
+CHIUSURA_UTC = {"LQQ.PA": 17, "QQQ": 22, "^IXIC": 22, "^N225": 7, "^GDAXI": 17, "^FCHI": 17, "^AEX": 17, "^BFX": 17,
+                "^HSI": 9, "GLD": 22, "SLV": 22}
 COSTI_ETF = Costi(commissione=0.001, slittamento=0.0005, minimo_ordine_eur=5.0)
 # monete per il profilo 5 (solo candele giornaliere; il server tiene quelle che Kraken quota in euro)
 ALT = ["BTC", "ETH", "SOL", "XRP", "ADA", "DOGE", "DOT", "LTC", "LINK", "AVAX", "ATOM", "XLM", "ETC", "UNI", "FIL",
@@ -48,6 +55,39 @@ SLITTAMENTO = {"BTC_EUR": 0.0005, "ETH_EUR": 0.0005, "SOL_EUR": 0.001, "ORO_EUR"
 # oro con un CFD (long e short): spread e slittamento 0,012% per lato; finanziamento notturno long 6% e
 # short 1% all'anno (torneo dell'oro del 2026-11-06, ricerca/oro_mercato_2026-11.md)
 COSTI_CFD_ORO = {"ORO_EUR": Costi(commissione=0.0, slittamento=0.00012, fin_long_annuo=0.06, fin_short_annuo=0.01)}
+# 15/12/2026: costi della prova della Tartaruga 2 sul paniere (torneo/ricerca/2026-12-11_tartaruga_paniere.py): indici
+# come CFD 0,02% per lato e finanziamento 5% l'anno da long (banco.costi_per); oro e argento come CFD 0,03% e 5%.
+COSTI_PANIERE = {**{m: Costi(commissione=0.0, slittamento=0.0002, fin_long_annuo=0.05, fin_short_annuo=0.01)
+                    for m in SV.PANIERE_INDICI},
+                 **{m: Costi(commissione=0.0, slittamento=0.0003, fin_long_annuo=0.05, fin_short_annuo=0.01)
+                    for m in SV.PANIERE_METALLI},
+                 "LIQ": Costi(commissione=0.0, slittamento=0.0)}
+SENZA_COSTI = Costi(commissione=0.0, slittamento=0.0)
+
+
+def rinvia_alle_sedute(W: pd.DataFrame, dati: dict, liq_resto: bool = True) -> pd.DataFrame:
+    """15/12/2026, difetto trovato da A5 la notte del 10/12 (ricerca/notte_2026-12-10/a5_storia_lunga/RISULTATI.md,
+    «Cosa resta» punto 5) e verificato con i numeri il 15/12. Un mercato di borsa (ETF, indice: MERCATI_YAHOO) non ha
+    candele nel fine settimana e nelle feste. Sul calendario di un mercato che si scambia sempre (oro PAXG, bitcoin) la
+    sua candela del sabato era una copia di quella del venerdì: la decisione presa la sera del venerdì (chiusura
+    americana delle 22) veniva eseguita al prezzo d'apertura del venerdì mattina, un'occhiata al futuro. Qui una
+    decisione presa la sera prima di un giorno senza seduta aspetta la prima seduta vera (dal vivo: aspetta che la
+    candela del giorno sia chiusa e scaricata, poi si esegue alla sua apertura). Vale solo per i mercati di borsa con
+    un peso (il QQQ di solo segnale non conta). Di norma la liquidità è «il resto»: la parte rinviata resta in
+    liquidità, così la somma dei pesi non cambia; con liq_resto=False (paniere con i CFD, liquidità fissa al 100%)
+    resta com'è. Sul calendario del mercato stesso (per esempio nasdaq2 sui giorni di LQQ) non cambia niente. Dal vivo
+    si applica dopo il taglio alla partenza: alla partenza non c'è niente in mano, quindi un mercato di borsa si compra
+    alla sua prima seduta vera, mai sulla candela copiata."""
+    borsa = [m for m in W.columns if m in MERCATI_YAHOO and m in dati and (W[m].abs() > 1e-12).any()]
+    if not borsa:
+        return W
+    ok = pd.DataFrame({m: W.index.isin(dati[m].index) for m in borsa}, index=W.index)
+    domani = ok.shift(-1).fillna(True).astype(bool)
+    out = W.copy()
+    out[borsa] = W[borsa].where(domani).ffill().fillna(0.0)
+    if liq_resto and "LIQ" in W.columns:
+        out["LIQ"] = W["LIQ"] + (W[borsa] - out[borsa]).sum(axis=1)
+    return out
 
 
 def costi(mercati) -> dict:
@@ -213,6 +253,57 @@ STRATEGIE = [
      "costi": {**costi(["ORO_EUR"]), "LQQ_EUR": COSTI_ETF, "LIQ": Costi(commissione=0.0, slittamento=0.0),
                "QQQ_USD": Costi(commissione=0.0, slittamento=0.0)},
      "partenza": "2026-12-07"},
+    # --- 15/12/2026: tutte le candidate che aspettavano un sì (Alessandro, 14/12 notte: «falle entrare tutte in gara»).
+    # Regole copiate dagli script delle prove con i parametri già scelti (torneo/strategie_video.py), fissate prima della
+    # partenza del 15/12/2026. Fuori concorso: non contano per il verdetto della prova di 90 giorni partita il 4/11.
+    # Elenco, regole e numeri onesti in ricerca/tutte_in_gara_2026-12-15/GARA_RESOCONTO.md.
+    {**_s("v_nasdaq_vol", "Nasdaq a leva 2 dosato sulla volatilità", "fuori concorso", "1d", ["LQQ_EUR", "LIQ", "QQQ_USD"],
+          SV.nasdaq_dosato_volatilita, "Notte del 10/12/2026 (storia lunga, verificata due volte); Moreira e Muir (2017)",
+          "Una volta al mese, dopo la chiusura americana dell'ultimo giorno di borsa, misura quanto ha oscillato il Nasdaq "
+          "(QQQ in dollari) negli ultimi 21 giorni e tiene 0,20 diviso quell'oscillazione volte il Nasdaq (al massimo 2) con "
+          "l'ETF a leva 2 LQQ; il resto in liquidità all'€STR. Sul passato 1986-2026 (leva 2 ricostruita prima del 2009): "
+          "+15,2% l'anno, calo massimo 51% (2000-2002). Sui soli dati veri di LQQ 2009-2026: +21,6% l'anno, calo 28%, ma "
+          "batte solo l'86,5% delle copie a caso (ne servirebbe il 95%)."),
+     "costi": {"LQQ_EUR": COSTI_ETF, "LIQ": SENZA_COSTI, "QQQ_USD": SENZA_COSTI}, "partenza": "2026-12-15"},
+    {**_s("v_nasdaq_ribassi", "Nasdaq a leva 2 con filtro e ribassi brevi", "fuori concorso", "1d", ["LQQ_EUR", "LIQ", "QQQ_USD"],
+          SV.nasdaq_filtro_piu_ribassi, "Ricerca di ogni notte (5/12/2026); Connors e Alvarez (2008), Nagel (2012)",
+          "Come «nasdaq2» (LQQ quando il Nasdaq in dollari è sopra la media a 150 giorni); quando il filtro è spento compra "
+          "LQQ solo dopo un ribasso di 1-3 giorni (RSI a 2 giorni sotto 20) e lo rivende alla prima chiusura sopra la media "
+          "a 5 giorni. Provata su QLD 2006-2026: +28,4% l'anno, calo 50%; rifatta su LQQ 2009-2026 col banco corretto: "
+          "+28,7% l'anno, calo 52%, ma batte solo il 67,5% delle copie a caso. Sul 1986-2005 la stessa idea cala del 90%."),
+     "costi": {"LQQ_EUR": COSTI_ETF, "LIQ": SENZA_COSTI, "QQQ_USD": SENZA_COSTI}, "partenza": "2026-12-15"},
+    {**_s("v_btc_mayer_stop", "Bitcoin senza le bolle con stop che segue", "fuori concorso", "1d", ["BTC_EUR", "LIQ"],
+          SV.bitcoin_senza_bolle_con_stop, "Notte del 10/12/2026 (correzione C3 su btc_mayer); Kaminski e Lo (2014)",
+          "Come «btc_mayer» (bitcoin sopra la media a 150 giorni e sotto 2,4 volte la media a 200), più uno stop che segue "
+          "il prezzo: esce se bitcoin chiude 4 volte l'oscillazione media sotto la chiusura più alta dall'entrata, e rientra "
+          "solo su un nuovo massimo di 20 giorni. Sul banco 2015-2026: +52,0% l'anno con calo massimo 44% (btc_mayer: calo "
+          "57%); nell'esame dal 2023 +16,2% contro +23,9% di btc_mayer: rischia meno ma ha reso meno."),
+     "costi": {**costi(["BTC_EUR"]), "LIQ": SENZA_COSTI}, "partenza": "2026-12-15"},
+    {**_s("v_eth_chandelier", "Rotture a 20 giorni su ether con uscita Chandelier", "fuori concorso", "1d", ["ETH_EUR"],
+          SV.eth_donchian_chandelier, "Tutti i video del 6/12/2026 (TradeIQ, tSTd_kvNFGw; prova G03)",
+          "Compra ether quando chiude sopra il massimo degli ultimi 20 giorni ed è sopra la media a 200; esce allo stop "
+          "iniziale (1,5 volte l'oscillazione media) o quando chiude sotto il «Chandelier» (massimo di 22 giorni meno 3 "
+          "oscillazioni medie). Solo long, spot. Sul passato 2018-2026: +47,1% l'anno, calo 36%, ma solo 26 operazioni, quasi "
+          "tutto il guadagno nel 2020-2021 ed ether scelto guardando indietro: sulle 64 monete del paniere la stessa regola "
+          "fa +9,5% l'anno di mediana."),
+     "partenza": "2026-12-15"},
+    {**_s("v_miscela_m2", "Miscela M2 senza banda di rumore", "fuori concorso", "1d", ["BTC_EUR", "LQQ_EUR", "LIQ", "QQQ_USD"],
+          SV.miscela_m2_eseguibile, "Notte del 10/12/2026 (miscela M2, versione eseguibile)",
+          "Il 27,95% fa come «nasdaq2» e il 15,78% come «btc_mayer»; il 56,27% che in M2 andava alla banda di rumore sul "
+          "Nasdaq (operazioni di 5 minuti su un CFD, che la gara non sa fare) resta in liquidità all'€STR. M2 intera: +26,3% "
+          "l'anno dal 2015, calo 24%; senza la banda perde il pezzo che guadagnava nei crolli del Nasdaq, quindi rende e "
+          "protegge meno."),
+     "costi": {**costi(["BTC_EUR"]), "LQQ_EUR": COSTI_ETF, "LIQ": SENZA_COSTI, "QQQ_USD": SENZA_COSTI},
+     "partenza": "2026-12-15"},
+    {**_s("v_tartaruga_paniere", "Tartaruga 2 su 7 indici, oro e argento", "fuori concorso", "1d",
+          ["LIQ"] + SV.PANIERE_INDICI + SV.PANIERE_METALLI, SV.tartaruga_paniere,
+          "Ricerca di ogni notte (11/12/2026, tema 21); Faith (2007), regole di Dennis ed Eckhardt",
+          "Tartaruga sistema 2 solo lunga con CFD su Nasdaq Composite, Nikkei, DAX, CAC 40, AEX, BEL 20, Hang Seng, oro e "
+          "argento: entra sopra il massimo di 55 giorni, esce sotto il minimo di 20 o allo stop a 2N; ogni unità rischia "
+          "l'1% e se ne aggiunge una ogni mezzo N di salita, fino a 4. Dal 1986: +12,7% l'anno, calo 58%, esame dal 2023 "
+          "+18,0%, ma perde quasi ogni anno dal 2011 al 2023 e i costi dei CFD pesano 6,3 punti l'anno. Rifatta qui dal "
+          "2018 eseguendo alla seduta dopo (il 15/12): +6,0% l'anno, calo 46%."),
+     "costi": COSTI_PANIERE, "soglia": 0.02, "liq_fissa": True, "partenza": "2026-12-15"},   # soglia della prova (banco: 2 punti)
 ]
 PER_ID = {s["id"]: s for s in STRATEGIE}
 
@@ -280,6 +371,9 @@ def esegui(s: dict, chiusi: dict, correnti: dict, partenza: pd.Timestamp, capita
     prima = W.loc[:partenza - passo]
     W_tutta = W
     W = pd.concat([prima.iloc[-1:], W.loc[partenza:]]) if len(prima) else W.loc[partenza:]
+    # 15/12/2026: niente esecuzioni sulle candele copiate di un mercato di borsa (fine settimana, feste, candela del
+    # giorno non ancora chiusa): vedi rinvia_alle_sedute
+    W = rinvia_alle_sedute(W, dati, liq_resto=not s.get("liq_fissa", False))
     if len(W) < 2:                  # non ancora partita: si racconta solo cosa leggerebbe oggi
         try:
             racconto = {**MOT.racconto(s, dati, W_tutta.tail(2), []), "decisioni": 0, "con_ordine": 0, "senza_ordine": 0,
@@ -346,7 +440,7 @@ def storico(s: dict, dati_giornalieri: dict, dati_orari: dict, capitale: float =
     for m in s["mercati"]:
         if m not in W.columns:
             W[m] = 0.0
-    W = W[s["mercati"]].loc[inizio:]
+    W = rinvia_alle_sedute(W[s["mercati"]], dati, liq_resto=not s.get("liq_fissa", False)).loc[inizio:]  # 15/12/2026
     reg = []
     res = simula(dati, W, s.get("costi") or costi(s["mercati"]), capitale=capitale, soglia=s.get("soglia", 0.05),
                  candele_anno=365 if s["tf"] == "1d" else 365 * 24, registro=reg)

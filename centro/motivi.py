@@ -18,8 +18,14 @@ import pandas as pd
 
 from torneo import strategie as ST
 from torneo import strategie_oro as SO
+from torneo import strategie_video as SV
 
-NOMI = {"BTC_EUR": "bitcoin", "ORO_EUR": "l'oro", "LQQ_EUR": "il Nasdaq a leva 2", "QQQ_USD": "il Nasdaq"}
+NOMI = {"BTC_EUR": "bitcoin", "ORO_EUR": "l'oro", "LQQ_EUR": "il Nasdaq a leva 2", "QQQ_USD": "il Nasdaq",
+        "ETH_EUR": "ether"}
+# 15/12/2026: i mercati del paniere della Tartaruga 2 (CFD, prezzi nella valuta del mercato)
+NOMI_PANIERE = {"IXIC_USD": ("Nasdaq Composite", "$"), "N225_JPY": ("Nikkei", "¥"), "GDAXI_EUR": ("DAX", "€"),
+                "FCHI_EUR": ("CAC 40", "€"), "AEX_EUR": ("AEX", "€"), "BFX_EUR": ("BEL 20", "€"),
+                "HSI_HKD": ("Hang Seng", "HK$"), "GLD_USD": ("oro (GLD)", "$"), "SLV_USD": ("argento (SLV)", "$")}
 
 
 def _n(x: float, dec: int = 0) -> str:
@@ -217,6 +223,142 @@ def _serve_nasdaq(r) -> str:
     return f"Compra l'ETF a leva 2 se il Nasdaq chiude sopra {_n(r['m'], 2)} $ (media a 150 giorni)."
 
 
+# ------------------------------------------------ 15/12/2026: pezzi di frase delle candidate entrate fuori concorso
+def _spiega_nasdaq_vol(dati, W, idx):
+    """Nasdaq dosato sulla volatilità: la dose di ogni mese viene dall'oscillazione del QQQ a fine mese."""
+    s = dati["QQQ_USD"]["close"].astype(float)
+    vol = s.pct_change().rolling(21, min_periods=21).std() * np.sqrt(252)
+    fine = vol.resample("ME").last()
+    giorno = s.index.to_series().resample("ME").last()        # l'ultimo giorno di borsa del mese
+    M = pd.DataFrame({"vol": fine, "giorno": giorno})
+    M = M.reindex(M.index.union(idx)).ffill().reindex(idx)
+    w = W["LQQ_EUR"].reindex(idx).fillna(0.0)
+    frasi = []
+    for i in range(len(idx)):
+        r = M.iloc[i]
+        if not np.isfinite(r["vol"]):
+            frasi.append("oscillazione del Nasdaq non ancora misurabile: liquidità")
+            continue
+        esp = min(0.20 / r["vol"], 2.0)
+        frasi.append(f"il {pd.Timestamp(r['giorno']).strftime('%d/%m')} il Nasdaq (QQQ) oscillava del {_pc(r['vol'], 1)} "
+                     f"l'anno sugli ultimi 21 giorni di borsa: 0,20 diviso {_n(r['vol'], 3)} = {_n(esp, 2)} volte il Nasdaq, "
+                     f"cioè il {_pc(w.iloc[i])} nell'ETF a leva 2 (LQQ) e il resto in liquidità all'€STR")
+    v = float(vol.dropna().iloc[-1]) if vol.notna().any() else float("nan")
+    oggi = min(0.20 / v, 2.0) / 2 if np.isfinite(v) and v > 0 else float("nan")
+    serve = (f"La dose cambia solo dopo l'ultimo giorno di borsa del mese. Con l'oscillazione di oggi ({_pc(v, 1)} l'anno "
+             f"sugli ultimi 21 giorni) il mese prossimo l'ETF sarebbe al {_pc(oggi)}; arriva al 100% solo se "
+             f"l'oscillazione scende al 10% o meno.")
+    return frasi, serve
+
+
+def _spiega_ribassi(dati, idx):
+    x = SV.stato_filtro_piu_ribassi(dati)
+    gruppo = (x["ribasso"] != x["ribasso"].shift()).cumsum()       # il ribasso in corso: da quando e a che prezzo
+    x["dal"] = x.index.to_series().groupby(gruppo).transform("first")
+    x["rsi_dal"] = x["rsi2"].groupby(gruppo).transform("first")
+    x["c_dal"] = x["c"].groupby(gruppo).transform("first")
+    x = x.reindex(x.index.union(idx)).ffill().reindex(idx)
+    frasi = []
+    for _, r in x.iterrows():
+        if not np.isfinite(r["m150"]):
+            frasi.append("media del Nasdaq non ancora pronta")
+            continue
+        base = f"il Nasdaq (QQQ) ha chiuso a {_n(r['q'], 2)} $, {'sopra' if r['acceso'] else 'sotto'} la media a 150 giorni ({_n(r['m150'], 2)} $)"
+        if r["acceso"]:
+            frasi.append(base + ": tutto nell'ETF a leva 2 (LQQ)")
+        elif r["ribasso"]:
+            frasi.append(base + f", ma LQQ è in un ribasso breve dal {pd.Timestamp(r['dal']):%d/%m} (RSI a 2 giorni "
+                         f"{_n(r['rsi_dal'])}, sotto 20, alla chiusura di {_n(r['c_dal'], 2)} €; oggi {_n(r['rsi2'])}): "
+                         f"ETF a leva 2 fino alla prima chiusura sopra la media a 5 giorni ({_n(r['m5'], 2)} €)")
+        else:
+            frasi.append(base + f" e nessun ribasso breve da comprare (RSI a 2 giorni di LQQ {_n(r['rsi2'])}, serve sotto 20): "
+                         "soldi in liquidità all'€STR")
+    r = x.iloc[-1]
+    if r["acceso"]:
+        serve = (f"Se il Nasdaq chiude sotto {_n(r['m150'], 2)} $ (media a 150 giorni) vende l'ETF, salvo un ribasso breve "
+                 f"in corso su LQQ.")
+    elif r["ribasso"]:
+        serve = (f"Vende l'ETF alla prima chiusura di LQQ sopra la media a 5 giorni ({_n(r['m5'], 2)} €), a meno che il "
+                 f"Nasdaq torni sopra {_n(r['m150'], 2)} $.")
+    else:
+        serve = (f"Compra l'ETF se il Nasdaq chiude sopra {_n(r['m150'], 2)} $ (media a 150 giorni), oppure per un ribasso "
+                 f"breve se l'RSI a 2 giorni di LQQ scende sotto 20.")
+    return frasi, serve
+
+
+def _frase_mayer_stop(r) -> str:
+    if not r["base"]:
+        perche = (f"in bolla (multiplo di Mayer {_n(r['mult'], 2)}, limite 2,4)" if r["c"] > r["m150"] else
+                  f"sotto la media a 150 giorni ({_n(r['m150'])} €)")
+        return f"bitcoin ha chiuso a {_n(r['c'])} €, {perche}: fuori, in liquidità"
+    if r["fermo"]:
+        return (f"bitcoin a {_n(r['c'])} € è sopra la media a 150 giorni e fuori dalle bolle, ma lo stop l'ha fatto uscire: "
+                f"rientra solo sopra {_n(r['alto20'])} € (massimo delle 20 chiusure prima); intanto liquidità")
+    return (f"bitcoin ha chiuso a {_n(r['c'])} €, sopra la media a 150 giorni e fuori dalle bolle: dentro; lo stop è a "
+            f"{_n(r['stop'])} € (chiusura più alta dall'entrata, {_n(r['picco'])} €, meno 4 volte l'oscillazione media)")
+
+
+def _serve_mayer_stop(r) -> str:
+    if not r["base"]:
+        return (f"Rientra quando bitcoin chiude sopra la media a 150 giorni (oggi {_n(r['m150'])} €) restando sotto 2,4 "
+                "volte la media a 200 giorni.")
+    if r["fermo"]:
+        return f"Rientra se bitcoin chiude sopra {_n(r['alto20'])} € (massimo delle 20 chiusure prima) con la base ancora accesa."
+    return (f"Esce se bitcoin chiude sotto {_n(r['stop'])} € (stop che segue il prezzo), sotto la media a 150 giorni o "
+            "sopra 2,4 volte la media a 200 giorni.")
+
+
+def _frase_chandelier(r) -> str:
+    if not np.isfinite(r["e200"]) or not np.isfinite(r["hi20"]):
+        return "livelli di ether non ancora pronti"
+    if r["pos"] > 0:
+        return (f"ether ha chiuso a {_n(r['c'])} €: dentro; esce sotto {_n(r['stop'])} € (stop iniziale) o sotto "
+                f"{_n(r['chandelier'])} € (Chandelier: massimo di 22 giorni meno 3 oscillazioni medie)")
+    sopra = r["c"] > r["e200"]
+    return (f"ether ha chiuso a {_n(r['c'])} €, {'sopra' if sopra else 'sotto'} la media esponenziale a 200 "
+            f"({_n(r['e200'])} €); massimo delle 20 candele prima {_n(r['hi20'])} €: fuori, in euro")
+
+
+def _serve_chandelier(r) -> str:
+    if r["pos"] > 0:
+        return f"Esce se ether chiude sotto {_n(max(r['stop'], r['chandelier']))} € (il più alto fra stop iniziale e Chandelier)."
+    return (f"Compra se ether chiude sopra {_n(max(r['hi20'], r['e200']))} € (massimo delle 20 candele prima e media "
+            "esponenziale a 200).")
+
+
+def _spiega_tartaruga(dati, W, idx):
+    stati = {}
+    for m in SV.PANIERE_INDICI + SV.PANIERE_METALLI:
+        if m not in dati:
+            continue
+        x = SV.stato_tartaruga2(dati[m]["close"].astype(float))
+        gruppo = ((x["unita"] > 0) != (x["unita"].shift() > 0)).cumsum()    # da quando è dentro
+        x["dal"] = x.index.to_series().groupby(gruppo).transform("first")
+        stati[m] = x.reindex(x.index.union(idx)).ffill().reindex(idx)
+    frasi = []
+    for i, t in enumerate(idx):
+        dentro, vicino = [], None
+        for m, x in stati.items():
+            r = x.iloc[i]
+            nome, val = NOMI_PANIERE[m]
+            if r["unita"] > 0 and W[m].reindex(idx).iloc[i] > 0:
+                dentro.append(f"{nome} ({int(r['unita'])} unità dal {pd.Timestamp(r['dal']):%d/%m}, stop {_n(r['stop'])} {val})")
+            elif np.isfinite(r["alto55"]) and r["c"] > 0:
+                d = r["alto55"] / r["c"] - 1
+                if vicino is None or d < vicino[1]:
+                    vicino = (nome, d)
+        if dentro:
+            t_ = "dentro su " + ", ".join(dentro)
+        else:
+            t_ = "nessun mercato sopra il massimo di 55 giorni: tutto in liquidità all'€STR"
+        if vicino:
+            t_ += f"; il più vicino a entrare è {vicino[0]} (manca il {_pc(max(vicino[1], 0), 1)} al massimo di 55 giorni)"
+        frasi.append(t_)
+    serve = ("Entra su un mercato quando chiude sopra il massimo delle 55 chiusure prima; aggiunge un'unità ogni mezzo N di "
+             "salita (fino a 4); esce sotto il minimo delle 20 chiusure prima o allo stop a 2N.")
+    return frasi, serve
+
+
 # ------------------------------------------------------------------------------------------- strategia per strategia
 def _cap(t: str) -> str:
     return t[:1].upper() + t[1:] if t else t
@@ -340,6 +482,36 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
         N = _nasdaq(dati, idx)
         frasi = [f"metà oro sempre tenuto; metà Nasdaq: {_frase_nasdaq(r)}" for _, r in N.iterrows()]
         serve = _serve_nasdaq(N.iloc[-1])
+    # ------------------------------------------------ 15/12/2026: le candidate entrate fuori concorso
+    elif sid == "v_nasdaq_vol":
+        frasi, serve = _spiega_nasdaq_vol(dati, W, idx)
+    elif sid == "v_nasdaq_ribassi":
+        frasi, serve = _spiega_ribassi(dati, idx)
+    elif sid == "v_btc_mayer_stop":
+        x = riga(SV.stato_mayer_con_stop(dati))
+        frasi = [_frase_mayer_stop(r) for _, r in x.iterrows()]
+        serve = _serve_mayer_stop(x.iloc[-1])
+    elif sid == "v_eth_chandelier":
+        x = riga(SV.stato_donchian_chandelier(dati))
+        frasi = [_frase_chandelier(r) for _, r in x.iterrows()]
+        serve = _serve_chandelier(x.iloc[-1])
+    elif sid == "v_miscela_m2":
+        c = dati["BTC_EUR"]["close"].astype(float)
+        x = riga(pd.DataFrame({"c": c, "m": c.rolling(150, min_periods=150).mean(),
+                               "m200": c.rolling(200, min_periods=200).mean()}))
+        N = _nasdaq(dati, idx)
+        for i in range(len(idx)):
+            r, q = x.iloc[i], N.iloc[i]
+            mult = r["c"] / r["m200"] if np.isfinite(r["m200"]) and r["m200"] else float("nan")
+            btc_si = bool(r["c"] > r["m"] and np.isfinite(mult) and mult < 2.4)
+            frasi.append(f"15,78% a bitcoin senza le bolle: bitcoin {_n(r['c'])} €, media a 150 giorni {_n(r['m'])} €, "
+                         f"multiplo di Mayer {_n(mult, 2)}: {'dentro' if btc_si else 'fuori'}; 27,95% al Nasdaq ×2: "
+                         f"{_frase_nasdaq(q)}; il resto (anche il 56,27% della banda di rumore) in liquidità all'€STR")
+        r = x.iloc[-1]
+        serve = (f"Bitcoin: dentro se chiude sopra {_n(r['m'])} € e sotto {_n(2.4 * r['m200'])} €, fuori altrimenti. "
+                 + _serve_nasdaq(N.iloc[-1]))
+    elif sid == "v_tartaruga_paniere":
+        frasi, serve = _spiega_tartaruga(dati, W, idx)
     if not frasi:
         frasi = ["regola senza spiegazione automatica"] * len(idx)
     return {"frasi": pd.Series([_cap(f) for f in frasi], index=idx), "serve": serve}
@@ -347,7 +519,8 @@ def spiega(s: dict, dati: dict, W: pd.DataFrame) -> dict:
 
 def _cosa(o: dict) -> str:
     m = o["mercato"]
-    nome = {"BTC_EUR": "bitcoin", "ORO_EUR": "oro", "LQQ_EUR": "ETF Nasdaq ×2", "LIQ": "liquidità"}.get(m, m.replace("_EUR", ""))
+    nome = {"BTC_EUR": "bitcoin", "ORO_EUR": "oro", "LQQ_EUR": "ETF Nasdaq ×2", "LIQ": "liquidità", "ETH_EUR": "ether",
+            **{k: v[0] + " (CFD)" for k, v in NOMI_PANIERE.items()}}.get(m, m.replace("_EUR", ""))
     prima, dopo = o["peso_prima"], o["peso_dopo"]
     if m == "LIQ":
         return (f"Mette il {_pesi(dopo)} in liquidità all'€STR" if abs(dopo) > abs(prima)
