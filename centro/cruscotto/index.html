@@ -56,6 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .numero small{display:block;font-size:12px;color:var(--muto);letter-spacing:.02em}
 .numero b{display:block;font-size:24px;font-weight:650;margin-top:4px;line-height:1.15}
 .numero span{display:block;font-size:12.5px;color:var(--fioco);margin-top:3px}
+.numero b span{display:inline;font-size:inherit;margin-top:0;color:inherit}
+.numero b span.pos{color:var(--menta)} .numero b span.neg{color:var(--rosa)} .numero b span.zero{color:var(--muto)}
 @media (max-width:600px){.numero{padding:12px}.numero b{font-size:20px}.testata h1{font-size:24px}}
 
 /* --- cosa compriamo oggi (tutta la gara) */
@@ -184,6 +186,35 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .altre{display:block;width:100%;margin-top:10px;padding:10px;border-radius:999px;background:var(--piano2);border:1px solid var(--bordo2);font-size:13.5px;font-weight:600;text-align:center}
 .vuoto-chiuse{color:var(--muto);font-size:14px;padding:14px 0}
 .vai-chiuse{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--menta);text-align:left}
+
+/* --- oro al minuto (15/12/2026): la gara al minuto dell'oro della chat dell'oro (torneo/oro_minuti/dal_vivo), in una
+   vista a sé. Schede uguali a quelle delle operazioni chiuse (raggio 16, dentro solo linee e pillole, niente riquadri
+   annidati); in attesa di storico = piano più basso e testo grigio; cifre tabulari allineate a destra; l'interruttore
+   di vista cambia subito, senza animazione (comando ripetuto) */
+body:not(.vista-oro) .solo-oro{display:none}
+body.vista-oro .solo-gara{display:none}
+.avvisi-oro{display:grid;gap:8px;margin-bottom:12px}
+.avviso{border:1px solid var(--bordo);border-radius:16px;padding:12px 16px;font-size:13.5px}
+.avviso b{font-weight:650}
+.avviso.rosso{background:var(--rosa-velo);border-color:rgba(243,166,190,.32)}
+.avviso.giallo{background:var(--oro-velo);border-color:rgba(235,203,139,.28)}
+.gruppo-oro{margin-top:26px}
+.gruppo-oro .testa-sezione{flex-wrap:wrap} .gruppo-oro .testa-sezione h2{white-space:nowrap}
+.descr-gruppo{font-size:13.5px;color:var(--muto);max-width:100ch;margin-bottom:12px}
+.comb.attesa{background:transparent}
+.comb.attesa :is(b,small,span,p,summary,dd,dt){color:var(--fioco)}
+.riga-oro{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bordo);font-size:14px}
+.riga-oro b{font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
+.riga-oro b i{width:8px;height:8px;border-radius:99px;flex:0 0 auto}
+.riga-oro b.semplice{display:block}
+.riga-oro > span{white-space:nowrap;font-weight:600}
+.sotto-oro .etichetta{font-size:11px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+.intero{white-space:nowrap}
+.comb .testa-op small.passa{color:var(--menta)}
+.etichetta.pari{color:var(--menta);background:var(--menta-velo);border-color:rgba(159,227,184,.28)}
+.sotto-oro{display:block;font-size:12.5px;color:var(--fioco);margin-top:3px;overflow-wrap:anywhere}
+.conti-op.due{grid-template-columns:minmax(0,1fr) auto}
+.limiti{margin:28px 0 0;padding-left:18px;font-size:13px;color:var(--muto);display:grid;gap:4px;max-width:100ch}
 @media (prefers-reduced-motion:reduce){.freccia{transition:none}}
 </style>
 </head>
@@ -192,26 +223,32 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <header class="testata">
     <div>
       <h1>Cruscotto della gara</h1>
-      <p class="sotto" id="sotto">Carico i dati…</p>
+      <p class="sotto solo-gara" id="sotto">Carico i dati…</p>
+      <p class="sotto solo-oro" id="sottoOro">Carico la gara al minuto…</p>
     </div>
     <div class="comandi">
-      <div class="interruttore" role="group" aria-label="Capitale di ogni strategia">
+      <div class="interruttore" role="group" aria-label="Quale gara">
+        <button type="button" data-vista-gara="ore" aria-pressed="true">Gara oraria</button>
+        <button type="button" data-vista-gara="minuti" aria-pressed="false">Oro al minuto</button>
+      </div>
+      <div class="interruttore solo-gara" role="group" aria-label="Capitale di ogni strategia">
         <button type="button" data-budget="100" aria-pressed="false">100 €</button>
         <button type="button" data-budget="10000" aria-pressed="true">10.000 €</button>
       </div>
-      <div class="stato-dati" id="statoDati"><span class="puntino"></span><span>—</span></div>
+      <div class="stato-dati solo-gara" id="statoDati"><span class="puntino"></span><span>—</span></div>
+      <div class="stato-dati solo-oro" id="statoOro"><span class="puntino"></span><span>—</span></div>
     </div>
   </header>
 
-  <section class="numeri" id="numeri" aria-label="La gara in numeri"></section>
-  <section class="mercati" id="mercati" aria-label="Cosa compriamo oggi"></section>
+  <section class="numeri solo-gara" id="numeri" aria-label="La gara in numeri"></section>
+  <section class="mercati solo-gara" id="mercati" aria-label="Cosa compriamo oggi"></section>
 
-  <div class="corpo">
+  <div class="corpo solo-gara">
     <nav class="elenco" id="elenco" aria-label="Strategie"></nav>
     <main class="dettaglio" id="dettaglio"></main>
   </div>
 
-  <section class="chiuse" id="chiuse" aria-labelledby="titoloChiuse">
+  <section class="chiuse solo-gara" id="chiuse" aria-labelledby="titoloChiuse">
     <div class="testa-sezione"><h2 id="titoloChiuse">Operazioni chiuse</h2><span class="num" id="contaChiuse"></span></div>
     <p class="sotto-chiuse" id="sottoChiuse"></p>
     <div class="comandi-chiuse">
@@ -223,7 +260,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <div id="listaChiuse"></div>
   </section>
-  <p class="nota">Soldi finti, prezzi veri (Kraken e borsa). Le decisioni si prendono alla chiusura del giorno (dell'ora per le regole a 1 ora e a 4 ore) e si eseguono all'apertura dopo, con commissioni e slittamento. Nessuna di queste strategie è un consiglio di investimento. · <a href="../app/">App Sfida 90</a></p>
+
+  <section class="solo-oro" id="oro" aria-label="Gara al minuto dell'oro"></section>
+  <p class="nota solo-oro">Soldi finti, prezzi veri: PAXG/USD di Kraken minuto per minuto. Nessuna di queste strategie è un consiglio di investimento. · <a href="../app/">App Sfida 90</a></p>
+  <p class="nota solo-gara">Soldi finti, prezzi veri (Kraken e borsa). Le decisioni si prendono alla chiusura del giorno (dell'ora per le regole a 1 ora e a 4 ore) e si eseguono all'apertura dopo, con commissioni e slittamento. Nessuna di queste strategie è un consiglio di investimento. · <a href="../app/">App Sfida 90</a></p>
 </div>
 
 <script>
@@ -665,6 +705,200 @@ document.addEventListener("click", (e) => {     // dal riquadro della strategia:
   document.getElementById("chiuse").scrollIntoView({block: "start"});
 });
 
+// --- oro al minuto (15/12/2026): la gara al minuto dell'oro (torneo/oro_minuti/dal_vivo, della chat dell'oro), che
+// GitHub fa girare a ogni giro prima della gara oraria. Dati da dati/oro_minuto.json (centro/esporta.py), letti solo
+// quando si apre la vista. Accanto alle «ore sui minuti», la stessa regola nella gara oraria (confronto_gara_oraria).
+let vistaGara = location.hash === "#oro-al-minuto" ? "minuti" : "ore", datiOro = null, erroreOro = null, quanteOpOro = 12;
+const PASSO_OP_ORO = 12;
+const dataUtc = (s) => (s ? Date.parse(String(s).replace(" ", "T") + ":00Z") : NaN);
+const oraRoma = (t) => new Date(t).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"});
+const giornoRoma = (t) => new Date(t).toLocaleDateString("it-IT", {day: "numeric", month: "short", timeZone: "Europe/Rome"});
+const quandoRoma = (t) => `${giornoRoma(t)} alle ${oraRoma(t)}`;
+const daQuando = (t) => giornoRoma(t) === giornoRoma(Date.now()) ? `dalle ${oraRoma(t)}` : `dal ${giornoRoma(t)} alle ${oraRoma(t)}`;
+const dollari = (v, d = 2) => nf(d).format(v) + " $";
+const conSegnoN = (v, d = 2) => (v > 0.0049 ? "+" : v < -0.0049 ? "−" : "") + nf(d).format(Math.abs(v));
+const maiuscola = (s) => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
+const nomeBreve = (nome) => String(nome || "").replace(/\s*\([^)]*\)\s*$/, "");
+const USCITE = {obiettivo: "obiettivo raggiunto", stop: "stop", stop_segue: "stop che segue", tempo: "a tempo", segnale: "segnale opposto", "fine dati": "ancora aperta"};
+
+function mostraVista(v) {
+  vistaGara = v;
+  document.body.classList.toggle("vista-oro", v === "minuti");
+  document.querySelectorAll("[data-vista-gara]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vistaGara === v)));
+  history.replaceState(null, "", v === "minuti" ? "#oro-al-minuto" : (scelta ? "#" + scelta : location.pathname + location.search));
+  if (v === "minuti") { disegnaOro(); caricaOro().catch(oroNonLetto); }
+  else if (stato) disegna();      // il grafico si ridisegna con la sua larghezza vera
+}
+async function caricaOro() {
+  const r = await fetch(`../dati/oro_minuto.json?t=${Date.now()}`, {cache: "no-store"});
+  if (!r.ok) throw new Error(r.status === 404 ? "dati non ancora pubblicati" : "oro_minuto " + r.status);
+  const nuovo = await r.json();
+  if (datiOro && nuovo.esportato === datiOro.esportato) return;      // niente di nuovo: non ridisegno
+  datiOro = nuovo; erroreOro = null;
+  disegnaOro();
+}
+function oroNonLetto(e) { erroreOro = e.message; if (!datiOro) disegnaOro(); }
+
+function disegnaOro() {
+  const box = document.getElementById("oro"), sot = document.getElementById("sottoOro"), sd = document.getElementById("statoOro");
+  if (!datiOro) {
+    sot.textContent = "Gara al minuto dell'oro";
+    sd.lastElementChild.textContent = "—";
+    box.innerHTML = `<p class="vuoto-chiuse">${esc(erroreOro ? `Non riesco a leggere la gara al minuto (${erroreOro}). Riprovo fra cinque minuti.` : "Carico la gara al minuto…")}</p>`;
+    return;
+  }
+  const st = datiOro.stato || {}, cc = st.combinazioni || [], rp = st.riepilogo || {};
+  const cap0 = st.capitale_iniziale_eur || 100;
+  const partenza = st.partenza ? dataUtc(st.partenza.dal_utc) : NaN;
+  sot.textContent = `Soldi finti · ${cc.length} combinazioni sull'oro con i prezzi di Kraken minuto per minuto${isNaN(partenza) ? "" : ` · partita il ${quandoRoma(partenza)}`}`;
+  const agg = dataUtc(st.aggiornato_utc), vecchi = !(Date.now() - agg < 90 * 60e3);
+  sd.classList.toggle("vecchi", vecchi);
+  const candela = dataUtc(st.ultima_candela_utc);
+  sd.lastElementChild.textContent = (vecchi ? `Dati fermi ${Date.now() - agg > 20 * 36e5 ? "dal " + quandoRoma(agg) : "dalle " + oraRoma(agg)}` : `Aggiornato alle ${oraRoma(agg)}`) +
+    (isNaN(candela) ? "" : ` · ultima candela ${oraRoma(candela)}`);
+
+  // avvisi in alto: controllo delle operazioni chiuse, buchi nei minuti, avvisi del programma
+  const avvisi = [];
+  const ctr = st.controllo_operazioni_chiuse || {};
+  if (ctr.ok === false) avvisi.push(`<div class="avviso rosso"><b>Controllo delle operazioni chiuse non passato:</b> ${nf(0).format((ctr.differenze || []).length)} differenze rispetto ai giri di prima. Le righe vecchie restano come erano: va guardato sul PC.</div>`);
+  const buchi = st.buchi || [];
+  if (buchi.length) {
+    const u = buchi[buchi.length - 1];
+    avvisi.push(`<div class="avviso giallo"><b>${buchi.length === 1 ? "Un buco" : buchi.length + " buchi"} nei minuti.</b> ${buchi.length > 1 ? "L'ultimo: " : ""}dal ${esc(quandoRoma(dataUtc(u.dal_utc)))} al ${esc(quandoRoma(dataUtc(u.al_utc)))}, <span class="num">${nf(0).format(u.minuti_di_borsa ?? u.minuti ?? 0)}</span> minuti di borsa senza candele (giri saltati per più di 12 ore).</div>`);
+  }
+  for (const a of (st.avvisi || []).filter((a) => !/^buco di /.test(a))) avvisi.push(`<div class="avviso giallo">${esc(maiuscola(a) + (/[.!?]$/.test(a) ? "" : "."))}</div>`);
+
+  // numeri
+  const media = cc.length ? cc.reduce((a, c) => a + ((c.capitale_eur ?? cap0) / cap0 - 1), 0) / cc.length : 0;
+  const tot = cc.reduce((a, c) => a + (c.capitale_eur ?? cap0), 0);
+  const aperte = cc.filter((c) => c.posizione), corte = aperte.filter((c) => c.posizione.lato === "short").length;
+  const vinte = cc.reduce((a, c) => a + (c.vinte || 0), 0), perse = cc.reduce((a, c) => a + (c.perse || 0), 0);
+  const passano = cc.filter((c) => (c.prova || {}).passa).length;
+  const attesa = cc.filter((c) => (c.storico || {}).pronta === false);
+  const primaPronta = attesa.map((c) => dataUtc(c.storico.pronta_dal_utc)).filter((t) => !isNaN(t)).sort((a, b) => a - b)[0];
+  const numeri = [
+    ["Media della gara", `<span class="${segno(media)}">${pct(media, 2)}</span>`, `conto di tutte ${euro(tot)} da ${euro(cap0 * cc.length)}`],
+    ["Posizioni aperte", `${aperte.length} su ${cc.length}`, aperte.length ? `${corte} short, ${aperte.length - corte} long` : "tutte fuori, aspettano il segnale"],
+    ["Operazioni chiuse", nf(0).format(rp.operazioni_chiuse ?? vinte + perse), `${vinte} vinte, ${perse} perse`],
+    ["Passano l'esame", `${passano} su ${cc.length}`, "anni mai visti, dal 2024"],
+    ["Oro adesso", st.ultimo_prezzo ? dollari(st.ultimo_prezzo) : "—", "PAXG/USD su Kraken"],
+    attesa.length ? ["In attesa di storico", nf(0).format(attesa.length), primaPronta ? `la prima opera dal ${quandoRoma(primaPronta)}` : ""]
+      : ["In attesa di storico", "0", "tutte possono operare"],
+  ].map(([t, b, s]) => `<div class="numero"><small>${t}</small><b class="num">${b}</b><span class="num">${esc(s)}</span></div>`).join("");
+
+  // un gruppo per sezione: prima le posizioni aperte, poi le altre nell'ordine della gara
+  const gruppi = (st.gruppi || []).map((g) => {
+    const pg = (rp.per_gruppo || {})[g.id] || {};
+    const l = cc.filter((c) => c.gruppo === g.id);
+    l.sort((a, b) => (b.posizione ? 1 : 0) - (a.posizione ? 1 : 0));
+    const att = l.filter((c) => (c.storico || {}).pronta === false).length;
+    const descr = String(g.descrizione || "").replace(/\s*\([^)]*\.py\)/g, "").replace("la gara di BOT TRADING", "la gara oraria");
+    const p0 = Object.values(datiOro.confronto_gara_oraria || {}).flat().map((x) => x.partenza).find(Boolean);
+    const conf = g.id === "ore_sui_minuti" ? ` In fondo a ogni scheda, la stessa regola nella gara oraria${p0 ? " (dal " + giorno(Date.parse(p0) / 1000) + ")" : ""}: con la stessa variante il confronto è alla pari, ma qui ogni operazione rischia l'${nf(0).format((st.rischio_per_operazione || 0.01) * 100)}% del conto, con la leva se serve, lì al massimo 1× il conto.` : "";
+    return `<section class="gruppo-oro" aria-label="${esc(maiuscola(g.nome))}">
+      <div class="testa-sezione"><h2>${esc(maiuscola(g.nome))}</h2><span class="num">${pg.capitale_adesso_eur != null ? `${euro(pg.capitale_adesso_eur, 2)} da ${euro(pg.capitale_iniziale_eur ?? cap0 * l.length)} · ` : ""}${pg.in_guadagno ?? 0} in guadagno, ${pg.in_perdita ?? 0} in perdita${att ? ` · ${att} in attesa` : ""}</span></div>
+      <p class="descr-gruppo">${esc(maiuscola(descr))}.${esc(conf)}</p>
+      <div class="griglia-chiuse">${l.map((c) => combOro(c, cap0)).join("")}</div>
+    </section>`;
+  }).join("");
+
+  const limiti = [
+    "PAXG non è l'XAUUSD dell'esame: su Kraken sta qualche dollaro sotto, anche se minuto per minuto si muove quasi uguale.",
+    "Di notte su Kraken si scambia poco: la fascia asiatica vuole metà dei minuti fra le 2 e le 8 di Londra, quindi non entrerà quasi mai.",
+    "Le EMA 200 a 4 ore partono dai dati del 30 ottobre: fino a gennaio-febbraio possono dare risposte diverse dall'esame.",
+    "Il prezzo è in dollari; il conto di ogni combinazione parte da 100 € e il risultato è dopo spread (0,30 $ l'oncia) e swap. Gira su GitHub ogni mezz'ora, con la gara oraria.",
+  ];
+  box.innerHTML = `<div class="avvisi-oro">${avvisi.join("")}</div>
+    <div class="numeri">${numeri}</div>
+    ${gruppi}
+    <section class="chiuse" aria-labelledby="titoloOpOro">
+      <div class="testa-sezione"><h2 id="titoloOpOro">Ultime operazioni chiuse</h2><span class="num" id="contaOpOro"></span></div>
+      <p class="sotto-chiuse" style="margin-bottom:10px">Tutte le combinazioni, dalla più recente. Il risultato è sul conto da 100 € della combinazione; $/oz è il guadagno per oncia d'oro.</p>
+      <div id="opOro"></div>
+    </section>
+    <ul class="limiti">${limiti.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  disegnaOpOro();
+}
+
+function combOro(c, cap0) {
+  const s = c.storico || {}, attesa = s.pronta === false, p = c.posizione, pr = c.prova || {};
+  const capi = c.capitale_eur ?? cap0, r = capi / cap0 - 1;
+  let riga;
+  if (c.errore) riga = `<p class="riga-oro"><b class="neg">Errore nel calcolo</b></p><small class="sotto-oro">${esc(c.errore)}</small>`;
+  else if (attesa) riga = `<p class="riga-oro"><b>In attesa di storico</b><span>${isNaN(dataUtc(s.pronta_dal_utc)) ? "" : "dal " + esc(quandoRoma(dataUtc(s.pronta_dal_utc)))}</span></p>
+      <small class="sotto-oro num">${esc(maiuscola(s.che_cosa_serve || "servono più candele"))}${s.candele_che_servono ? ` (finora ${nf(0).format(s.candele_chiuse_nello_storico || 0)})` : ""}.</small>`;
+  else if (p) {
+    const corto = p.lato === "short", g = p.guadagno_eur_dopo_costi ?? 0;
+    riga = `<div class="riga-oro"><b><i style="background:${corto ? C.rosa : C.menta}"></i>${corto ? "Short" : "Long"} ${esc(daQuando(dataUtc(p.entrata_utc)))}</b><span class="num ${segnoEur(g)}">${conSegno(g)}</span></div>
+      <small class="sotto-oro num">entrata ${dollari(p.prezzo_entrata)}${p.esposizione_1x ? " · senza stop, esposizione 1×" : ` · stop ${dollari(p.stop_adesso ?? p.stop)}${p.stop_che_segue ? " (segue il prezzo)" : ""}`}${p.obiettivo ? ` · obiettivo ${dollari(p.obiettivo)}` : ""}${!p.esposizione_1x && p.leva ? ` · leva ${nf(1).format(p.leva)}×` : ""}</small>`;
+  } else riga = `<p class="riga-oro"><b>Fuori, aspetta il segnale</b></p>
+      <small class="sotto-oro num">${c.operazioni ? `${nf(0).format(c.operazioni)} ${c.operazioni === 1 ? "operazione chiusa" : "operazioni chiuse"}: ${c.vinte || 0} vinte, ${c.perse || 0} perse` : "Nessuna operazione finora"}</small>`;
+  let conf = "";
+  if (c.gruppo === "ore_sui_minuti") {
+    const x = ((datiOro.confronto_gara_oraria || {})[c.id] || [])[0];
+    conf = x ? `<div class="riga-oro"><b class="semplice">Gara oraria · <span class="intero">${esc(SOPRANNOMI[x.id] || x.id)}</span></b><span class="num ${segno(x.rendimento)}">${pct(x.rendimento, 2)}</span></div>
+      <small class="sotto-oro num"><span class="etichetta${x.stessa_variante ? " pari" : ""}">${x.stessa_variante ? "stessa variante" : "variante " + esc(x.variante) + ", non alla pari"}</span>${euro(x.valore, 2)} · differenza ${conSegnoN((r - x.rendimento) * 100)} punti</small>`
+      : `<p class="riga-oro"><b>Gara oraria</b><span class="zero">non c'è</span></p>`;
+  }
+  const u = c.ultima_operazione;
+  const perche = [p && p.perche ? `<p><b>Entrata.</b> ${esc(p.perche)}</p>` : "",
+    !p && u && u.perche ? `<p><b>Ultima operazione.</b> ${esc(u.perche)}</p>` : "",
+    `<p><b>${esc(c.nome || c.strategia)}.</b> ${esc(maiuscola(c.regole || c.descrizione_variante || ""))}</p>`,
+    pr.testo ? `<p><b>Esame.</b> ${esc(maiuscola(pr.testo))}</p>` : ""].join("");
+  return `<article class="chiusa comb${attesa ? " attesa" : ""}">
+    <div class="testa-op">
+      <b>${esc(nomeBreve(c.nome || c.strategia))}<span class="etichetta">${esc(c.timeframe)} · ${esc(c.variante)}</span></b>
+      <span class="netto num ${attesa ? "zero" : segnoEur(capi - cap0)}">${euro(capi, 2)}</span>
+      <small class="${pr.passa && !attesa ? "passa" : ""}">${pr.passa === true ? "Passa l'esame" : pr.passa === false ? "Non passa l'esame" : "Esame non disponibile"}</small>
+      <small class="dx num"><span class="${attesa ? "zero" : segno(r)}">${pct(r, 2)}</span></small>
+    </div>
+    ${riga}${conf}
+    <details><summary>Dettagli <span class="freccia" aria-hidden="true">▾</span></summary>${perche}</details>
+  </article>`;
+}
+
+function disegnaOpOro() {
+  const el = document.getElementById("opOro");
+  if (!el || !datiOro) return;
+  const ops = datiOro.operazioni || [], tot = datiOro.operazioni_totali ?? ops.length;
+  const nomi = {}, gruppi = {};
+  for (const c of (datiOro.stato || {}).combinazioni || []) if (!nomi[c.strategia]) nomi[c.strategia] = nomeBreve(c.nome);
+  for (const g of (datiOro.stato || {}).gruppi || []) gruppi[g.id] = g.nome;
+  document.getElementById("contaOpOro").textContent = tot ? nf(0).format(tot) + (tot === 1 ? " operazione" : " operazioni") : "";
+  if (!ops.length) { el.innerHTML = `<p class="vuoto-chiuse">Nessuna operazione chiusa finora.</p>`; return; }
+  const periodo = (o) => {
+    const e = dataUtc(o.entrata_utc), u = dataUtc(o.uscita_utc);
+    return giornoRoma(e) === giornoRoma(u) ? `${giornoRoma(e)} ${oraRoma(e)} → ${oraRoma(u)}` : `${giornoRoma(e)} ${oraRoma(e)} → ${giornoRoma(u)} ${oraRoma(u)}`;
+  };
+  el.innerHTML = `<div class="griglia-chiuse">${ops.slice(0, quanteOpOro).map((o) => {
+    const ris = Number(o.risultato_eur) || 0, pc = (Number(o.conto_pct_dopo_costi) || 0) / 100;
+    const prima = Number(o.usd_oz_prima_costi) || 0, dopo = Number(o.usd_oz_dopo_costi) || 0, leva = Number(o.leva) || 0;
+    const [ent, usc] = String(o.perche || "").replace(/^ENTRATA:\s*/, "").split(/\s*USCITA:\s*/);
+    return `<article class="chiusa">
+      <div class="testa-op">
+        <b>${esc(nomi[o.strategia] || o.strategia)}<span class="etichetta">${esc(o.timeframe)} · ${esc(o.variante)}</span></b>
+        <span class="netto num ${segnoEur(ris)}">${conSegno(ris)}</span>
+        <small>${esc(gruppi[o.gruppo] || o.gruppo)} · ${o.lato === "short" ? "short" : "long"} · <span class="num">${esc(periodo(o))}</span></small>
+        <small class="dx num"><span class="${segno(pc)}">${pct(pc, 2)}</span> del conto</small>
+      </div>
+      <dl class="conti-op due num">
+        <dt>Prima dei costi</dt><dd class="e ${segnoEur(prima)}">${conSegnoN(prima)} $/oz</dd>
+        <dt>Dopo i costi</dt><dd class="e ${segnoEur(dopo)}">${conSegnoN(dopo)} $/oz</dd>
+        <dt>Uscita</dt><dd class="e">${esc(USCITE[o.uscita] || o.uscita)}</dd>
+      </dl>
+      <p class="prezzi num">Entrata a ${dollari(Number(o.prezzo_entrata))} · uscita a ${dollari(Number(o.prezzo_uscita))}${Number(o.stop) ? ` · stop ${dollari(Number(o.stop))}` : ""}${Number(o.obiettivo) ? ` · obiettivo ${dollari(Number(o.obiettivo))}` : ""}${leva > 1.0001 ? ` · leva ${nf(1).format(leva)}×` : ""}</p>
+      ${ent || usc ? `<details><summary>Perché <span class="freccia" aria-hidden="true">▾</span></summary>${ent ? `<p><b>Entrata.</b> ${esc(maiuscola(ent))}</p>` : ""}${usc ? `<p><b>Uscita.</b> ${esc(maiuscola(usc))}</p>` : ""}</details>` : ""}
+    </article>`;
+  }).join("")}</div>
+  ${ops.length > quanteOpOro ? `<button type="button" class="altre" data-piu-oro="1">Mostra altre ${Math.min(PASSO_OP_ORO, ops.length - quanteOpOro)} di ${nf(0).format(ops.length - quanteOpOro)}</button>` : ""}`;
+}
+document.getElementById("oro").addEventListener("click", (e) => {
+  if (!e.target.closest("[data-piu-oro]")) return;
+  quanteOpOro += PASSO_OP_ORO;
+  disegnaOpOro();
+});
+document.querySelectorAll("[data-vista-gara]").forEach((b) => b.addEventListener("click", () => mostraVista(b.dataset.vistaGara)));
+
 document.querySelectorAll("[data-budget]").forEach((b) => b.addEventListener("click", () => {
   budget = Number(b.dataset.budget);
   try { localStorage.setItem("cruscotto-budget", String(budget)); } catch (e) {}
@@ -676,6 +910,8 @@ function errore(e) {
 }
 carica().catch(errore);
 setInterval(() => carica().catch(() => {}), 5 * 60e3);   // i dati cambiano ogni mezz'ora: controllo ogni 5 minuti
+if (vistaGara === "minuti") mostraVista("minuti");
+setInterval(() => { if (vistaGara === "minuti") caricaOro().catch(oroNonLetto); }, 5 * 60e3);
 </script>
 </body>
 </html>

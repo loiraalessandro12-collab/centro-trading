@@ -34,6 +34,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
+      # 15/12/2026: gara al minuto dell'oro (torneo/oro_minuti/dal_vivo, vedi il suo README). Prima dei conti
+      # dell'arena, così la pagina legge i file nuovi; se si rompe, la gara oraria va avanti uguale.
+      - name: Gara al minuto dell'oro (soldi finti)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -B torneo/oro_minuti/dal_vivo/gara_minuto.py
       - name: Conti dell'arena con i prezzi di Kraken
         run: python -B centro/esporta.py sito
       - name: Salva le candele nuove (servono per la storia oraria oltre i 30 giorni)
@@ -41,6 +47,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add centro/dati
+          for f in PAXGUSD_1m.csv operazioni.csv stato.json; do     # gara al minuto dell'oro: minuti, operazioni, stato
+            if [ -e "torneo/oro_minuti/dal_vivo/$f" ]; then git add "torneo/oro_minuti/dal_vivo/$f"; fi
+          done
           if git diff --cached --quiet; then echo "Nessuna candela nuova"; exit 0; fi
           git commit -q -m "Candele $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do

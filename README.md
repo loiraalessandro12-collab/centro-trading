@@ -15,7 +15,8 @@ Ogni mezz'ora GitHub prende i prezzi pubblici di Kraken, rifà i conti e aggiorn
 ## Come gira
 
 `.github/workflows/centro.yml` lancia `centro/esporta.py`, salva le candele nuove in `centro/dati/` e pubblica la
-pagina con GitHub Pages. Alla fine lancia `.github/workflows/pausa.yml`, che aspetta 28 minuti nell'ambiente «pausa»
+pagina con GitHub Pages. Prima, dal 15/12/2026, fa un giro della gara al minuto dell'oro
+(`torneo/oro_minuti/dal_vivo/`, vedi il suo README) e ne salva i minuti, le operazioni e lo stato. Alla fine lancia `.github/workflows/pausa.yml`, che aspetta 28 minuti nell'ambiente «pausa»
 (l'attesa non occupa macchine) e rilancia il giro: una catena, un giro ogni 30-31 minuti.
 
 La catena serve perché l'orario di GitHub (`schedule`) su questo repository non è mai partito. L'orario resta, ogni

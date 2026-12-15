@@ -495,6 +495,7 @@ function schedaFuori(tutte) {
   return `<section class="card">
     <div class="testa"><h2>Fuori concorso</h2><a href="#classifica" data-gruppo="Fuori concorso" style="font-size:13px;font-weight:600;text-decoration:none">Tutte →</a></div>
     <p class="testo" style="margin:6px 0 4px">Regole prese dai video del 6 dicembre, anche long e short, ${partite ? "in gara dal 7 dicembre" : "al via il 7 dicembre"}; dal 15 dicembre anche le candidate della ricerca, 29 regole sull'oro a 1 ora, 4 ore e 1 giorno e le due migliori delle prove sui timeframe (Tartarughe su solana, rotture su bitcoin a 4 ore). Non contano per il verdetto della sfida.</p>
+    <p class="testo" style="margin:0 0 8px">Nel cruscotto c'è anche la gara al minuto dell'oro: <a href="../cruscotto/#oro-al-minuto" style="font-weight:600;text-decoration:none">Oro al minuto →</a></p>
     <div class="lista">${f.map((s, i) => riga(s, i + 1)).join("")}</div>
   </section>`;
 }

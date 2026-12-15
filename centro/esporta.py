@@ -38,6 +38,58 @@ def carica_storico_fisso(cartella: str) -> None:
     SV.S.pronto_storico = True
 
 
+ORO_MINUTO = os.path.join(RADICE, "torneo", "oro_minuti", "dal_vivo")
+COLONNE_OP = ("id", "gruppo", "strategia", "timeframe", "variante", "entrata_utc", "entrata_roma", "uscita_utc", "uscita_roma",
+              "lato", "prezzo_entrata", "stop", "obiettivo", "prezzo_uscita", "uscita", "usd_oz_prima_costi",
+              "usd_oz_dopo_costi", "conto_pct_dopo_costi", "leva", "perche", "capitale_prima_eur", "risultato_eur",
+              "capitale_dopo_eur")
+OP_NELLA_PAGINA = 200        # operazioni chiuse della gara al minuto nella pagina (le più recenti)
+
+
+def esporta_oro_minuto(dati: str) -> None:
+    """15/12/2026: la gara al minuto dell'oro (torneo/oro_minuti/dal_vivo, girata da GitHub subito prima) per la scheda
+    «Oro al minuto» del cruscotto: stato, ultime operazioni chiuse (colonne lette per nome) e, per le «ore sui minuti»,
+    la stessa regola nella gara oraria (stessa famiglia e timeframe; stessa variante = confronto alla pari).
+    Se i file mancano o non si leggono, la gara oraria non ne risente: la pagina dice che i dati non ci sono."""
+    import csv
+    try:
+        f = os.path.join(ORO_MINUTO, "stato.json")
+        if not os.path.exists(f):
+            return
+        with open(f, encoding="utf-8") as h:
+            stato = json.load(h)
+        ops = []
+        f = os.path.join(ORO_MINUTO, "operazioni.csv")
+        if os.path.exists(f):
+            with open(f, encoding="utf-8", newline="") as h:
+                ops = [{k: r.get(k, "") for k in COLONNE_OP} for r in csv.DictReader(h)]
+        ops.sort(key=lambda r: (r["uscita_utc"], r["entrata_utc"]), reverse=True)
+        da_stf = {}
+        for c in SV.SOT.COMBINAZIONI:       # le regole dell'oro a 1 ora e 4 ore della gara oraria (v_oro_*)
+            da_stf.setdefault((c["famiglia"], c["tf"]), []).append(c)
+        arena = SV.S.arena.get(100, {})
+        partenze = {s["id"]: s.get("partenza") for s in SV.A.STRATEGIE}
+        confronto = {}
+        for c in stato.get("combinazioni", []):
+            if c.get("gruppo") != "ore_sui_minuti":
+                continue
+            righe = []
+            for o in da_stf.get((c.get("strategia"), c.get("timeframe")), []):
+                r = arena.get(o["id"])
+                if not r:
+                    continue
+                righe.append({"id": o["id"], "variante": o["variante"], "stessa_variante": o["variante"] == c.get("variante"),
+                              "valore": r["valore"], "rendimento": r["rendimento"], "operazioni": len(r.get("ordini") or []),
+                              "partenza": partenze.get(o["id"])})
+            righe.sort(key=lambda x: not x["stessa_variante"])
+            confronto[c["id"]] = righe
+        scrivi(dati, "oro_minuto.json", {"esportato": SV._ora_iso(), "stato": stato, "operazioni": ops[:OP_NELLA_PAGINA],
+                                         "operazioni_totali": len(ops), "confronto_gara_oraria": confronto,
+                                         "budget_gara_oraria": 100})
+    except Exception as e:      # la scheda resta vuota, il resto del sito no
+        print("Gara al minuto dell'oro non esportata:", repr(e), flush=True)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, "sito")
     dati = os.path.join(out, "dati")
@@ -66,6 +118,7 @@ def main():
     giri_prova = os.path.join(fisso, "giri_prova.json")
     if os.path.exists(giri_prova):     # 15/12/2026: operazioni chiuse della prova sul passato (centro/prepara_storico.py)
         shutil.copy(giri_prova, os.path.join(dati, "giri_prova.json"))
+    esporta_oro_minuto(dati)           # 15/12/2026: la gara al minuto dell'oro, per la scheda «Oro al minuto» del cruscotto
     for tf in ("1h", "1d"):
         for m in SV.A.MERCATI:
             df = SV.S.chiusi[tf].get(m)
