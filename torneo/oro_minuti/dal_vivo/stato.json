@@ -1,12 +1,12 @@
 {
  "nota": "SOLDI FINTI. Simulazione della gara al minuto sull'oro: nessuna strategia garantisce un guadagno.",
- "aggiornato_utc": "2026-12-18 16:09",
- "aggiornato_roma": "2026-12-18 17:09",
- "ultima_candela_utc": "2026-12-18 16:08",
- "ultima_candela_roma": "2026-12-18 17:08",
+ "aggiornato_utc": "2026-12-18 16:41",
+ "aggiornato_roma": "2026-12-18 17:41",
+ "ultima_candela_utc": "2026-12-18 16:40",
+ "ultima_candela_roma": "2026-12-18 17:40",
  "ultima_candela_fonte": "kraken",
- "ultimo_prezzo": 3618.06,
- "ultimo_minuto_visto_utc": "2026-12-18 16:08",
+ "ultimo_prezzo": 3628.76,
+ "ultimo_minuto_visto_utc": "2026-12-18 16:40",
  "partenza": {
   "giorno_di_borsa": "2026-12-15",
   "dal_utc": "2026-12-14 22:00",
@@ -19,7 +19,7 @@
   "storico_iniziale": "Binance PAXG/USDT, candele da 1 minuto (solo per far partire gli indicatori)",
   "minuti_salvati": {
    "binance": 42887,
-   "kraken": 2346
+   "kraken": 2366
   },
   "differenza_binance_kraken": {
    "minuti_in_comune": 283,
@@ -36,16 +36,16 @@
   }
  },
  "kraken": {
-  "richiesta_utc": "2026-12-18 16:09",
+  "richiesta_utc": "2026-12-18 16:41",
   "esito": "ok",
-  "candele_ricevute": 32,
+  "candele_ricevute": 33,
   "senza_scambi": 12,
   "minuti_nuovi_salvati": 20
  },
  "buchi": [],
  "controllo_operazioni_chiuse": {
   "ok": true,
-  "operazioni_controllate": 126,
+  "operazioni_controllate": 127,
   "differenze": [],
   "tolte_perche_combinazione_non_piu_in_gara": 0
  },
@@ -66,19 +66,19 @@
  ],
  "riepilogo": {
   "combinazioni": 58,
-  "con_posizione_aperta": 10,
-  "operazioni_chiuse": 127,
-  "operazioni_nuove_in_questo_giro": 1,
+  "con_posizione_aperta": 6,
+  "operazioni_chiuse": 131,
+  "operazioni_nuove_in_questo_giro": 4,
   "in_attesa_di_storico": [],
   "per_gruppo": {
    "servono_minuti": {
     "nome": "servono i minuti",
     "combinazioni": 42,
-    "con_posizione_aperta": 7,
-    "operazioni_chiuse": 105,
+    "con_posizione_aperta": 3,
+    "operazioni_chiuse": 109,
     "in_attesa_di_storico": [],
     "capitale_iniziale_eur": 4200.0,
-    "capitale_adesso_eur": 4177.6888,
+    "capitale_adesso_eur": 4175.3415,
     "in_guadagno": 12,
     "in_perdita": 25
    },
@@ -95,8 +95,8 @@
    }
   }
  },
- "secondi_di_calcolo": 0.72,
- "secondi_del_giro": 1.58,
+ "secondi_di_calcolo": 0.7,
+ "secondi_del_giro": 1.53,
  "combinazioni": [
   {
    "id": "ttfm_1m_V1+BP",
@@ -309,7 +309,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,6% l'anno dopo i costi su 541 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.01
+   "secondi_di_calcolo": 0.011
   },
   {
    "id": "volume_profile_5m_V1+BP",
@@ -451,7 +451,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -6,2% l'anno dopo i costi su 295 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.008
+   "secondi_di_calcolo": 0.007
   },
   {
    "id": "orb_new_york_1m_V3",
@@ -817,39 +817,21 @@
     "che_cosa_serve": "nessun indicatore lungo",
     "candele_che_servono": 0
    },
-   "capitale_eur": 97.5311,
-   "risultato_pct": -2.4689,
-   "operazioni": 2,
+   "capitale_eur": 96.4755,
+   "risultato_pct": -3.5245,
+   "operazioni": 3,
    "vinte": 0,
-   "perse": 2,
-   "posizione_adesso": "vendi",
-   "posizione": {
-    "lato": "short",
-    "entrata_utc": "2026-12-18 13:25",
-    "entrata_roma": "2026-12-18 14:25",
-    "esposizione_1x": false,
-    "prezzo_entrata": 3627.04,
-    "stop": 3632.63,
-    "stop_adesso": 3632.63,
-    "stop_che_segue": false,
-    "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 8.98,
-    "guadagno_usd_oz_dopo_costi": 8.68,
-    "guadagno_conto_pct_dopo_costi": 1.5528,
-    "guadagno_eur_dopo_costi": 1.5144,
-    "rischio_usd_oz": 5.59,
-    "leva": 6.49,
-    "perche": "il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 5 minuti) a 3.628,96: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo"
-   },
-   "perche_adesso": "il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 5 minuti) a 3.628,96: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo",
+   "perse": 3,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "perche_adesso": "fuori: nessuna posizione aperta, aspetta il prossimo segnale",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-17 14:27",
-    "uscita_roma": "2026-12-17 14:31",
-    "lato": "long",
-    "usd_oz_dopo_costi": -7.22,
-    "conto_pct_dopo_costi": -1.4527,
-    "perche": "ENTRATA: il prezzo rompe il massimo dell'intervallo d'apertura del COMEX (8:20, 5 minuti) a 3.671,44: compro, stop sul minimo dell'intervallo 3.667,97, niente obiettivo. USCITA: stop all'altro estremo dell'intervallo d'apertura, a 3.666,02"
+    "entrata_roma": "2026-12-18 14:25",
+    "uscita_roma": "2026-12-18 17:26",
+    "lato": "short",
+    "usd_oz_dopo_costi": -6.05,
+    "conto_pct_dopo_costi": -1.0823,
+    "perche": "ENTRATA: il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 5 minuti) a 3.628,96: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo. USCITA: stop all'altro estremo dell'intervallo d'apertura, a 3.632,79"
    },
    "prova": {
     "variante_scelta_adesso_in_in_gara_json": "V3",
@@ -973,39 +955,21 @@
     "che_cosa_serve": "nessun indicatore lungo",
     "candele_che_servono": 0
    },
-   "capitale_eur": 97.9481,
-   "risultato_pct": -2.0519,
-   "operazioni": 2,
+   "capitale_eur": 96.9477,
+   "risultato_pct": -3.0523,
+   "operazioni": 3,
    "vinte": 0,
-   "perse": 2,
-   "posizione_adesso": "vendi",
-   "posizione": {
-    "lato": "short",
-    "entrata_utc": "2026-12-18 14:41",
-    "entrata_roma": "2026-12-18 15:41",
-    "esposizione_1x": false,
-    "prezzo_entrata": 3611.14,
-    "stop": 3632.63,
-    "stop_adesso": 3632.63,
-    "stop_che_segue": false,
-    "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": -6.92,
-    "guadagno_usd_oz_dopo_costi": -7.22,
-    "guadagno_conto_pct_dopo_costi": -0.336,
-    "guadagno_eur_dopo_costi": -0.3291,
-    "rischio_usd_oz": 21.49,
-    "leva": 1.68,
-    "perche": "il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 1 ora) a 3.612,54: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo"
-   },
-   "perche_adesso": "il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 1 ora) a 3.612,54: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo",
+   "perse": 3,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "perche_adesso": "fuori: nessuna posizione aperta, aspetta il prossimo segnale",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-17 16:06",
-    "uscita_roma": "2026-12-17 18:21",
+    "entrata_roma": "2026-12-18 15:41",
+    "uscita_roma": "2026-12-18 17:26",
     "lato": "short",
-    "usd_oz_dopo_costi": -30.57,
-    "conto_pct_dopo_costi": -1.048,
-    "perche": "ENTRATA: il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 1 ora) a 3.644,92: vendo, stop sul massimo dell'intervallo 3.674,06, niente obiettivo. USCITA: stop all'altro estremo dell'intervallo d'apertura, a 3.675,16"
+    "usd_oz_dopo_costi": -21.95,
+    "conto_pct_dopo_costi": -1.0214,
+    "perche": "ENTRATA: il prezzo rompe il minimo dell'intervallo d'apertura del COMEX (8:20, 1 ora) a 3.612,54: vendo, stop sul massimo dell'intervallo 3.632,63, niente obiettivo. USCITA: stop all'altro estremo dell'intervallo d'apertura, a 3.632,79"
    },
    "prova": {
     "variante_scelta_adesso_in_in_gara_json": "V3",
@@ -1076,11 +1040,11 @@
     "stop_adesso": 3608.77,
     "stop_che_segue": false,
     "obiettivo": 3634.93,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 0.57,
-    "guadagno_usd_oz_dopo_costi": 0.27,
-    "guadagno_conto_pct_dopo_costi": 0.031,
-    "guadagno_eur_dopo_costi": 0.0305,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 11.27,
+    "guadagno_usd_oz_dopo_costi": 10.97,
+    "guadagno_conto_pct_dopo_costi": 1.258,
+    "guadagno_eur_dopo_costi": 1.2388,
     "rischio_usd_oz": 8.72,
     "leva": 4.15,
     "perche": "alle 9:00-9:30 di New York la finestra fa minimo 3.612,74: la candela a 1 minuto scende sotto e richiude sopra (liquidità presa): compro, stop sotto il minimo 3.608,77, obiettivo il massimo della finestra 3.620,37 (filtri di Biz Pov)"
@@ -1264,7 +1228,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -13,2% l'anno dopo i costi su 712 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.009
+   "secondi_di_calcolo": 0.01
   },
   {
    "id": "banda_rumore_1m_V1+BP",
@@ -1335,7 +1299,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -33,4% l'anno dopo i costi su 549 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.033
+   "secondi_di_calcolo": 0.032
   },
   {
    "id": "banda_rumore_5m_V1+BP",
@@ -1358,39 +1322,21 @@
     "candele_che_servono": 15,
     "candele_chiuse_nello_storico": 35
    },
-   "capitale_eur": 98.9691,
-   "risultato_pct": -1.0309,
-   "operazioni": 1,
+   "capitale_eur": 97.9433,
+   "risultato_pct": -2.0567,
+   "operazioni": 2,
    "vinte": 0,
-   "perse": 1,
-   "posizione_adesso": "vendi",
-   "posizione": {
-    "lato": "short",
-    "entrata_utc": "2026-12-18 14:46",
-    "entrata_roma": "2026-12-18 15:46",
-    "esposizione_1x": false,
-    "prezzo_entrata": 3615.22,
-    "stop": 3623.441,
-    "stop_adesso": 3623.441,
-    "stop_che_segue": false,
-    "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": -2.84,
-    "guadagno_usd_oz_dopo_costi": -3.14,
-    "guadagno_conto_pct_dopo_costi": -0.3819,
-    "guadagno_eur_dopo_costi": -0.378,
-    "rischio_usd_oz": 8.221,
-    "leva": 4.4,
-    "perche": "a 5 minuti il prezzo esce dalla banda di rumore bassa (3.611,60) della sessione di New York (9:30), con media 16 che scende, nuovo minimo di 8 candele ed efficiency ratio 0,45: vendo, stop a 2 ATR (8,22 $) (filtri di Biz Pov)"
-   },
-   "perche_adesso": "a 5 minuti il prezzo esce dalla banda di rumore bassa (3.611,60) della sessione di New York (9:30), con media 16 che scende, nuovo minimo di 8 candele ed efficiency ratio 0,45: vendo, stop a 2 ATR (8,22 $) (filtri di Biz Pov)",
+   "perse": 2,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "perche_adesso": "fuori: nessuna posizione aperta, aspetta il prossimo segnale",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-16 17:35",
-    "uscita_roma": "2026-12-16 17:54",
+    "entrata_roma": "2026-12-18 15:46",
+    "uscita_roma": "2026-12-18 17:16",
     "lato": "short",
-    "usd_oz_dopo_costi": -9.997,
-    "conto_pct_dopo_costi": -1.0309,
-    "perche": "ENTRATA: a 5 minuti il prezzo esce dalla banda di rumore bassa (3.611,16) della sessione di New York (9:30), con media 16 che scende, nuovo minimo di 8 candele ed efficiency ratio 0,45: vendo, stop a 2 ATR (9,70 $) (filtri di Biz Pov). USCITA: stop iniziale a 2 ATR toccato, a 3.607,60"
+    "usd_oz_dopo_costi": -8.521,
+    "conto_pct_dopo_costi": -1.0365,
+    "perche": "ENTRATA: a 5 minuti il prezzo esce dalla banda di rumore bassa (3.611,60) della sessione di New York (9:30), con media 16 che scende, nuovo minimo di 8 candele ed efficiency ratio 0,45: vendo, stop a 2 ATR (8,22 $) (filtri di Biz Pov). USCITA: stop iniziale a 2 ATR toccato, a 3.623,44"
    },
    "prova": {
     "variante_scelta_adesso_in_in_gara_json": "V1+BP",
@@ -1424,7 +1370,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,4% l'anno dopo i costi su 314 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.019
+   "secondi_di_calcolo": 0.015
   },
   {
    "id": "banda_rumore_15m_V1+BP",
@@ -1509,7 +1455,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 1m",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 104.1691,
    "risultato_pct": 4.1691,
@@ -1580,7 +1526,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 5m",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
    "capitale_eur": 94.9835,
    "risultato_pct": -5.0165,
@@ -1651,7 +1597,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 15m",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 101.6924,
    "risultato_pct": 1.6924,
@@ -1669,11 +1615,11 @@
     "stop_adesso": 3693.27,
     "stop_che_segue": false,
     "obiettivo": 3588.96,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 40.44,
-    "guadagno_usd_oz_dopo_costi": 40.14,
-    "guadagno_conto_pct_dopo_costi": 1.1544,
-    "guadagno_eur_dopo_costi": 1.174,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 29.74,
+    "guadagno_usd_oz_dopo_costi": 29.44,
+    "guadagno_conto_pct_dopo_costi": 0.8467,
+    "guadagno_eur_dopo_costi": 0.861,
     "rischio_usd_oz": 34.77,
     "leva": 1.05,
     "perche": "a 15 minuti massimi e minimi decrescenti e chiusura sotto l'ultimo minimo di swing 3.665,45: vendo, stop sull'ultimo massimo di swing 3.693,27, obiettivo 2R"
@@ -1740,7 +1686,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 100.6378,
    "risultato_pct": 0.6378,
@@ -1811,7 +1757,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
    "capitale_eur": 111.056,
    "risultato_pct": 11.056,
@@ -1882,7 +1828,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 101.2326,
    "risultato_pct": 1.2326,
@@ -1900,11 +1846,11 @@
     "stop_adesso": 3636.98,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 12.58,
-    "guadagno_usd_oz_dopo_costi": 12.28,
-    "guadagno_conto_pct_dopo_costi": 1.937,
-    "guadagno_eur_dopo_costi": 1.9609,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 1.88,
+    "guadagno_usd_oz_dopo_costi": 1.58,
+    "guadagno_conto_pct_dopo_costi": 0.2492,
+    "guadagno_eur_dopo_costi": 0.2523,
     "rischio_usd_oz": 6.34,
     "leva": 5.73,
     "perche": "a 15 minuti chiusura sotto il minimo delle 20 candele (3.643,02) e sotto la EMA 200 (3.660,46): vendo, stop a 1,5 ATR (6,34 $), fuori sul lato opposto del canale (filtri di Biz Pov)"
@@ -1971,7 +1917,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 97.4238,
    "risultato_pct": -2.5762,
@@ -2042,7 +1988,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
    "capitale_eur": 101.0954,
    "risultato_pct": 1.0954,
@@ -2113,7 +2059,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 104.5333,
    "risultato_pct": 4.5333,
@@ -2184,7 +2130,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 96.6484,
    "risultato_pct": -3.3516,
@@ -2234,7 +2180,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,1% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.144
+   "secondi_di_calcolo": 0.142
   },
   {
    "id": "tartarughe_5m_V1+BP",
@@ -2255,7 +2201,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
    "capitale_eur": 97.2813,
    "risultato_pct": -2.7187,
@@ -2305,7 +2251,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -8,8% l'anno dopo i costi su 721 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.04
+   "secondi_di_calcolo": 0.039
   },
   {
    "id": "tartarughe_15m_V1+BP",
@@ -2326,7 +2272,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 97.7606,
    "risultato_pct": -2.2394,
@@ -2397,7 +2343,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 107.2081,
    "risultato_pct": 7.2081,
@@ -2468,41 +2414,23 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
-   "capitale_eur": 95.5455,
-   "risultato_pct": -4.4545,
-   "operazioni": 3,
-   "vinte": 0,
+   "capitale_eur": 96.28,
+   "risultato_pct": -3.72,
+   "operazioni": 4,
+   "vinte": 1,
    "perse": 3,
-   "posizione_adesso": "vendi",
-   "posizione": {
-    "lato": "short",
-    "entrata_utc": "2026-12-18 13:30",
-    "entrata_roma": "2026-12-18 14:30",
-    "esposizione_1x": false,
-    "prezzo_entrata": 3625.53,
-    "stop": 3629.108,
-    "stop_adesso": 3629.108,
-    "stop_che_segue": false,
-    "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 7.47,
-    "guadagno_usd_oz_dopo_costi": 7.17,
-    "guadagno_conto_pct_dopo_costi": 2.0042,
-    "guadagno_eur_dopo_costi": 1.9149,
-    "rischio_usd_oz": 3.577,
-    "leva": 10.13,
-    "perche": "a 5 minuti la EMA 9 incrocia sotto la EMA 21 con il prezzo sotto la EMA 200 (3.647,62): vendo, stop a 1,5 ATR, fuori all'incrocio opposto (filtri di Biz Pov)"
-   },
-   "perche_adesso": "a 5 minuti la EMA 9 incrocia sotto la EMA 21 con il prezzo sotto la EMA 200 (3.647,62): vendo, stop a 1,5 ATR, fuori all'incrocio opposto (filtri di Biz Pov)",
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "perche_adesso": "fuori: nessuna posizione aperta, aspetta il prossimo segnale",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-17 10:25",
-    "uscita_roma": "2026-12-17 10:53",
-    "lato": "long",
-    "usd_oz_dopo_costi": -3.94,
-    "conto_pct_dopo_costi": -1.2352,
-    "perche": "ENTRATA: a 5 minuti la EMA 9 incrocia sopra la EMA 21 con il prezzo sopra la EMA 200 (3.647,98): compro, stop a 1,5 ATR, fuori all'incrocio opposto (filtri di Biz Pov). USCITA: stop a 1,5 ATR toccato, a 3.659,42"
+    "entrata_roma": "2026-12-18 14:30",
+    "uscita_roma": "2026-12-18 17:13",
+    "lato": "short",
+    "usd_oz_dopo_costi": 2.75,
+    "conto_pct_dopo_costi": 0.7687,
+    "perche": "ENTRATA: a 5 minuti la EMA 9 incrocia sotto la EMA 21 con il prezzo sotto la EMA 200 (3.647,62): vendo, stop a 1,5 ATR, fuori all'incrocio opposto (filtri di Biz Pov). USCITA: incrocio opposto delle EMA 9 e 21, a 3.622,48"
    },
    "prova": {
     "variante_scelta_adesso_in_in_gara_json": "V1+BP",
@@ -2536,7 +2464,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -38,1% l'anno dopo i costi su 691 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.008
   },
   {
    "id": "ema_incrocio_15m_V1+BP",
@@ -2557,7 +2485,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 97.9358,
    "risultato_pct": -2.0642,
@@ -2607,7 +2535,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -4,6% l'anno dopo i costi su 447 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.008
+   "secondi_di_calcolo": 0.007
   },
   {
    "id": "vwap_ema9_1m_V1+BP",
@@ -2628,7 +2556,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 45233
+    "candele_chiuse_nello_storico": 45253
    },
    "capitale_eur": 97.1141,
    "risultato_pct": -2.8859,
@@ -2699,7 +2627,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "3m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 15876
+    "candele_chiuse_nello_storico": 15884
    },
    "capitale_eur": 97.4439,
    "risultato_pct": -2.5561,
@@ -2770,7 +2698,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 9676
+    "candele_chiuse_nello_storico": 9683
    },
    "capitale_eur": 97.6889,
    "risultato_pct": -2.3111,
@@ -2841,7 +2769,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 3260
+    "candele_chiuse_nello_storico": 3262
    },
    "capitale_eur": 98.5657,
    "risultato_pct": -1.4343,
@@ -3141,7 +3069,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +6,8% l'anno dopo i costi su 482 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.002
+   "secondi_di_calcolo": 0.001
   },
   {
    "id": "ttfm_1h_V2",
@@ -3393,11 +3321,11 @@
     "stop_adesso": 3687.46,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 23.86,
-    "guadagno_usd_oz_dopo_costi": 23.56,
-    "guadagno_conto_pct_dopo_costi": 0.5173,
-    "guadagno_eur_dopo_costi": 0.5067,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 13.16,
+    "guadagno_usd_oz_dopo_costi": 12.86,
+    "guadagno_conto_pct_dopo_costi": 0.2824,
+    "guadagno_eur_dopo_costi": 0.2766,
     "rischio_usd_oz": 45.54,
     "leva": 0.8,
     "perche": "a 1 ora massimi e minimi decrescenti e chiusura sotto l'ultimo minimo di swing 3.644,89: vendo, stop sull'ultimo massimo di swing 3.687,46, fuori quando la struttura si rompe"
@@ -3443,7 +3371,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +5,9% l'anno dopo i costi su 336 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.006
+   "secondi_di_calcolo": 0.005
   },
   {
    "id": "struttura_4h_V1",
@@ -3546,11 +3474,11 @@
     "stop_adesso": 3657.685,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 23.86,
-    "guadagno_usd_oz_dopo_costi": 23.56,
-    "guadagno_conto_pct_dopo_costi": 1.4944,
-    "guadagno_eur_dopo_costi": 1.4783,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 13.16,
+    "guadagno_usd_oz_dopo_costi": 12.86,
+    "guadagno_conto_pct_dopo_costi": 0.8157,
+    "guadagno_eur_dopo_costi": 0.8069,
     "rischio_usd_oz": 15.765,
     "leva": 2.31,
     "perche": "a 1 ora chiusura sotto il minimo delle 20 candele (3.644,36) e sotto la EMA 200 (3.678,34): vendo, stop a 1,5 ATR (15,76 $), fuori sul lato opposto del canale (filtri di Biz Pov)"
@@ -3976,11 +3904,11 @@
     "stop_adesso": 3671.489,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3618.06,
-    "guadagno_usd_oz_prima_costi": 34.29,
-    "guadagno_usd_oz_dopo_costi": 33.99,
-    "guadagno_conto_pct_dopo_costi": 1.776,
-    "guadagno_eur_dopo_costi": 1.782,
+    "prezzo_adesso": 3628.76,
+    "guadagno_usd_oz_prima_costi": 23.59,
+    "guadagno_usd_oz_dopo_costi": 23.29,
+    "guadagno_conto_pct_dopo_costi": 1.2169,
+    "guadagno_eur_dopo_costi": 1.221,
     "rischio_usd_oz": 19.139,
     "leva": 1.91,
     "perche": "a 1 ora la EMA 9 incrocia sotto la EMA 21 con il prezzo sotto la EMA 200 (3.679,29): vendo, stop a 1,5 ATR, fuori all'incrocio opposto"
