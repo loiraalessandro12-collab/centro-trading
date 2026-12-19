@@ -1,12 +1,12 @@
 {
  "nota": "SOLDI FINTI. Simulazione della gara al minuto sull'oro: nessuna strategia garantisce un guadagno.",
- "aggiornato_utc": "2026-12-19 02:55",
- "aggiornato_roma": "2026-12-19 03:55",
+ "aggiornato_utc": "2026-12-19 03:25",
+ "aggiornato_roma": "2026-12-19 04:25",
  "ultima_candela_utc": "2026-12-18 21:59",
  "ultima_candela_roma": "2026-12-18 22:59",
  "ultima_candela_fonte": "kraken",
  "ultimo_prezzo": 3634.23,
- "ultimo_minuto_visto_utc": "2026-12-19 02:54",
+ "ultimo_minuto_visto_utc": "2026-12-19 03:24",
  "partenza": {
   "giorno_di_borsa": "2026-12-15",
   "dal_utc": "2026-12-14 22:00",
@@ -36,10 +36,10 @@
   }
  },
  "kraken": {
-  "richiesta_utc": "2026-12-19 02:55",
+  "richiesta_utc": "2026-12-19 03:25",
   "esito": "ok",
-  "candele_ricevute": 32,
-  "senza_scambi": 23,
+  "candele_ricevute": 31,
+  "senza_scambi": 24,
   "minuti_nuovi_salvati": 0
  },
  "buchi": [],
@@ -95,8 +95,8 @@
    }
   }
  },
- "secondi_di_calcolo": 1.17,
- "secondi_del_giro": 1.81,
+ "secondi_di_calcolo": 1.11,
+ "secondi_del_giro": 1.82,
  "combinazioni": [
   {
    "id": "ttfm_1m_V1+BP",
@@ -1072,7 +1072,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -27,6% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.015
+   "secondi_di_calcolo": 0.016
   },
   {
    "id": "ict_finestre_5m_V1+BP",
@@ -1141,7 +1141,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -21,0% l'anno dopo i costi su 722 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.014
+   "secondi_di_calcolo": 0.015
   },
   {
    "id": "ict_finestre_15m_V1+BP",
@@ -1718,7 +1718,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -44,7% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.038
+   "secondi_di_calcolo": 0.037
   },
   {
    "id": "donchian_5m_V1+BP",
@@ -1789,7 +1789,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,4% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.016
+   "secondi_di_calcolo": 0.017
   },
   {
    "id": "donchian_15m_V1+BP",
@@ -2002,7 +2002,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -21,8% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.019
+   "secondi_di_calcolo": 0.02
   },
   {
    "id": "candele_atr_15m_V1+BP",
@@ -2144,7 +2144,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,1% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.233
+   "secondi_di_calcolo": 0.236
   },
   {
    "id": "tartarughe_5m_V1+BP",
@@ -2215,7 +2215,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -8,8% l'anno dopo i costi su 721 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.064
+   "secondi_di_calcolo": 0.065
   },
   {
    "id": "tartarughe_15m_V1+BP",
@@ -2286,7 +2286,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +30,3% l'anno dopo i costi su 617 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.03
+   "secondi_di_calcolo": 0.031
   },
   {
    "id": "ema_incrocio_1m_V1+BP",
@@ -2357,7 +2357,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -14,8% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.018
+   "secondi_di_calcolo": 0.017
   },
   {
    "id": "ema_incrocio_5m_V1+BP",
@@ -2428,7 +2428,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -38,1% l'anno dopo i costi su 691 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.013
   },
   {
    "id": "ema_incrocio_15m_V1+BP",
@@ -2847,7 +2847,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -0,1% l'anno dopo i costi su 4 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.0
+   "secondi_di_calcolo": 0.001
   },
   {
    "id": "fascia_asiatica_1m_V1",
@@ -2971,7 +2971,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +4,1% l'anno dopo i costi su 525 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.004
+   "secondi_di_calcolo": 0.003
   },
   {
    "id": "fascia_asiatica_15m_V1",
@@ -4159,7 +4159,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +16,0% l'anno dopo i costi su 763 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.006
+   "secondi_di_calcolo": 0.005
   }
  ]
 }
