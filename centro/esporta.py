@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -90,6 +91,47 @@ def esporta_oro_minuto(dati: str) -> None:
         print("Gara al minuto dell'oro non esportata:", repr(e), flush=True)
 
 
+BULL = os.path.join(RADICE, "torneo", "scalping_bull")
+
+
+def bull_in_scala(x: dict, b: int) -> dict:
+    """La riga del bot per un conto da b euro: quella da 100 €, in proporzione (il bot fa un conto solo)."""
+    if b == 100:
+        return x
+    x, k = json.loads(json.dumps(x)), b / 100
+    x["valore"], x["costi"] = x["valore"] * k, round(x["costi"] * k, 2)
+    for o in x["ordini_recenti"] + x["operazioni"] + x["giri"]:
+        o.update({c: round(o[c] * k, 2) for c in ("eur", "costo", "lordo", "costi", "swap", "netto") if c in o})
+    if x["ultimo_ordine"]:
+        x["ultimo_ordine"].update({c: round(x["ultimo_ordine"][c] * k, 2) for c in ("importo_eur", "costo_eur", "conto_eur")})
+    x["racconto"]["adesso"] = re.sub(", adesso [^;]*", "", x["racconto"]["adesso"])      # il guadagno scritto è quello su 100 €
+    x["descrizione"] += f" Con {b:,} € il conto è quello da 100 €, in proporzione.".replace(",", ".", 1)
+    return x
+
+
+def aggiungi_bull(dati: str, r: dict, b: int) -> None:
+    """25/12/2026: il bot delle tecniche di Scalping The Bull (torneo/scalping_bull, girato da GitHub subito prima) entra
+    nella gara con le sue tre versioni. Le righe le scrive lui («riga_gara» in stato.json): qui si mettono in fondo alle
+    altre, e si copiano i suoi due file per l'app del Playbook (bull_stato.json, bull_operazioni.csv).
+    Se mancano o non si leggono, il resto della gara non ne risente."""
+    try:
+        f = os.path.join(BULL, "stato.json")
+        if not os.path.exists(f):
+            return
+        with open(f, encoding="utf-8") as h:
+            righe = [bull_in_scala(c["riga_gara"], b) for c in json.load(h)["combinazioni"]]
+        for x in righe:
+            scrivi(dati, f"arena_{x['id']}_{b}.json", x)
+        for n, m in (("stato.json", "bull_stato.json"), ("operazioni.csv", "bull_operazioni.csv")):
+            if os.path.exists(os.path.join(BULL, n)):
+                shutil.copy(os.path.join(BULL, n), os.path.join(dati, m))
+        campi = ("id", "nome", "gruppo", "tf", "origine", "descrizione")
+        r["strategie"] = r["strategie"] + [{**{k: x[k] for k in campi}, "mercati": sorted(x["pesi"]) or ["CRIPTO_USDT"]} for x in righe]
+        r["arena"] = r["arena"] + righe
+    except Exception as e:
+        print("Bot di Scalping The Bull non aggiunto alla gara:", repr(e), flush=True)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, "sito")
     dati = os.path.join(out, "dati")
@@ -109,7 +151,9 @@ def main():
         SV.calcola_storico()
     SV.S.fase = None
     for b in SV.BUDGET:
-        scrivi(dati, f"stato_{b}.json", SV.riassunto(b))
+        r = SV.riassunto(b)
+        aggiungi_bull(dati, r, b)          # 25/12/2026: le tre versioni del bot di Scalping The Bull
+        scrivi(dati, f"stato_{b}.json", r)
         for s in SV.A.STRATEGIE:
             scrivi(dati, f"arena_{s['id']}_{b}.json", SV.S.arena.get(b, {}).get(s["id"], {}))
     for s in SV.A.STRATEGIE:   # i valori giorno per giorno vanno tutti insieme in storico_tutte.json

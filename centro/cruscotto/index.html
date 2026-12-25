@@ -287,7 +287,7 @@ const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Lib
   v_turtle_sol: "Caretta", v_donchian_4h: "Gheppio 4h",
   v_rsi70_eth_4h: "Ghepardo 4h", v_alligator_1h: "Caimano 1h", v_p1er_sol: "Airone"};
 const CONFRONTI = new Set(["btc", "mista", "oro"]);
-const NOMI_M = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", LIQ: "Liquidità all'€STR",
+const NOMI_M = {CRIPTO_USDT: "Cripto del momento", BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", LIQ: "Liquidità all'€STR",
   IXIC_USD: "Nasdaq Composite (CFD)", N225_JPY: "Nikkei (CFD)", GDAXI_EUR: "DAX (CFD)", FCHI_EUR: "CAC 40 (CFD)", AEX_EUR: "AEX (CFD)", BFX_EUR: "BEL 20 (CFD)", HSI_HKD: "Hang Seng (CFD)", GLD_USD: "Oro (CFD)", SLV_USD: "Argento (CFD)",
   TASSO_REALE_USA: "Tasso reale USA (solo segnale)"};
 const BREVI = {BTC_EUR: "bitcoin", ORO_EUR: "oro", LQQ_EUR: "il Nasdaq ×2", LIQ: "liquidità all'€STR"};
@@ -300,7 +300,7 @@ const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(d).format(Math
 const segno = (v) => v > 0.00005 ? "pos" : v < -0.00005 ? "neg" : "zero";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const giorno = (t, anno) => new Date(t * 1000).toLocaleDateString("it-IT", {day: "numeric", month: "short", ...(anno ? {year: "numeric"} : {}), timeZone: "UTC"});
-const nomeM = (m) => NOMI_M[m] || m.replace("_EUR", "");
+const nomeM = (m) => NOMI_M[m] || m.replace(/_(EUR|USDT)$/, ""), inDollari = (m) => /_USDT$/.test(m || "");   // 25/12: le monete del bot di Scalping The Bull sono in dollari
 
 let budget = 10000, stato = null, scelta = null, grafico = null, vista = "valore";
 const candele = {};
@@ -459,9 +459,9 @@ function dettaglio(s, tutte) {
     .filter(Boolean).map((t) => `<span class="etichetta">${esc(t)}</span>`).join("");
   const conti = dec ? `<div class="conti">
       <div><small>Operazioni fatte</small><b class="num">${nf(0).format(s.n_ordini || 0)}</b></div>
-      <div><small>${s.tf === "1h" ? "Ore ferme" : "Giorni fermi"}</small><b class="num">${nf(0).format(senza)}</b></div>
+      <div><small>${s.tf === "5m" ? "Occasioni scartate" : s.tf === "1h" ? "Ore ferme" : "Giorni fermi"}</small><b class="num">${nf(0).format(senza)}</b></div>
       <div class="barra" aria-hidden="true"><i style="width:${conOrd / dec * 100}%;background:var(--menta)"></i><i style="width:${senza / dec * 100}%;background:var(--piano3)"></i></div>
-      <p class="num">${nf(0).format(dec)} decisioni dalla partenza: ${nf(0).format(conOrd)} ${s.tf === "1h" ? "ore" : "giorni"} con operazioni, ${nf(0).format(senza)} senza. Commissioni pagate ${euro(s.costi || 0, 2)}.</p></div>`
+      <p class="num">${s.tf === "5m" ? `${nf(0).format(dec)} occasioni guardate dalla partenza. Costi pagati` : `${nf(0).format(dec)} decisioni dalla partenza: ${nf(0).format(conOrd)} ${s.tf === "1h" ? "ore" : "giorni"} con operazioni, ${nf(0).format(senza)} senza. Commissioni pagate`} ${euro(s.costi || 0, 2)}.</p></div>`
     : `<p class="perche">Parte il ${esc(giorno(Date.parse(rc.partenza || "2026-12-07") / 1000, true))}: da quel giorno conta le sue decisioni.</p>`;
 
   document.getElementById("dettaglio").innerHTML = `
@@ -495,14 +495,14 @@ function dettaglio(s, tutte) {
   <section class="pannello">
     <div class="testa-sezione"><h2>Operazioni fatte</h2><span class="num">${op.length ? nf(0).format(op.length) + (op.length === 1 ? " operazione" : " operazioni") : ""}</span></div>
     ${op.length ? `<div class="lista-op">${op.map((o) => `<div class="op">
-        <div class="quando num">${esc(giorno(o.t))}<small>all'apertura</small></div>
+        <div class="quando num">${s.tf === "5m" ? `${esc(new Date(o.t * 1000).toLocaleDateString("it-IT", {day: "numeric", month: "short", timeZone: "Europe/Rome"}))}<small>alle ${esc(new Date(o.t * 1000).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"}))}</small>` : `${esc(giorno(o.t))}<small>all'apertura</small>`}</div>
         <div class="cosa"><b><i style="background:${o.lato === "compra" ? C.menta : C.rosa}"></i>${esc(o.cosa || (o.lato === "compra" ? "Compra " : "Vende ") + nomeM(o.m))}</b>
           <p>${esc(o.motivo || "")}</p></div>
-        <div class="soldi num">${euro(o.eur)}<small>a ${nf(o.prezzo < 100 ? 2 : 0).format(o.prezzo)} · costo ${euro(o.costo || 0, 2)}</small></div></div>`).join("")}</div>`
+        <div class="soldi num">${euro(o.eur)}<small>a ${inDollari(o.m) ? prezzoOp(o.prezzo, o.m) : nf(o.prezzo < 100 ? 2 : 0).format(o.prezzo)} · costo ${euro(o.costo || 0, 2)}</small></div></div>`).join("")}</div>`
       : `<p class="perche" style="color:var(--muto)">${np ? "Nessuna operazione: la strategia non è ancora partita." : "Nessuna operazione dalla partenza: le regole non hanno mai dato il via. Il perché, giorno per giorno, è qui sotto."}</p>`}
   </section>
   ${giornale.length ? `<section class="pannello"><details class="fermi" ${op.length ? "" : "open"}>
-    <summary><h2>Giorni senza operazioni</h2><span class="num">${nf(0).format(fermi.length)} negli ultimi ${giornale.length} giorni <span class="freccia">▾</span></span></summary>
+    <summary><h2>${s.tf === "5m" ? "Occasioni buone, prese e no" : "Giorni senza operazioni"}</h2><span class="num">${s.tf === "5m" ? `${nf(0).format(fermi.length)} non prese su ${giornale.length}` : `${nf(0).format(fermi.length)} negli ultimi ${giornale.length} giorni`} <span class="freccia">▾</span></span></summary>
     <div style="margin-top:8px">${giornale.map((g) => `<div class="giorno"><div class="quando num">${esc(giorno(g.t))}</div>
       <p>${g.ordini.length ? `<b>${esc(g.ordini.join(" · "))}.</b> ` : "<b>Ferma.</b> "}${esc(g.motivo)}</p></div>`).join("")}</div>
   </details></section>` : ""}`;
@@ -619,12 +619,12 @@ const euro2 = (v) => nf(2).format(Math.abs(v)) + " €";
 const conSegno = (v) => (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + euro2(v);
 const segnoEur = (v) => v > 0.004 ? "pos" : v < -0.004 ? "neg" : "zero";   // come il segno scritto
 const costoOp = (v) => (v >= 0.005 ? "−" : "") + euro2(v);
-const prezzoOp = (v) => (v >= 1000 ? nf(0).format(v) : v >= 1 ? nf(2).format(v) : v.toLocaleString("it-IT", {maximumSignificantDigits: 4})) + " €";
+const prezzoOp = (v, m) => (v >= 1000 ? nf(0).format(v) : v >= 1 ? nf(2).format(v) : v.toLocaleString("it-IT", {maximumSignificantDigits: 4})) + (inDollari(m) ? " $" : " €");
 const quotaOp = (v, base) => base > 0 ? v / base : null;
 function periodoOp(g, anno) {
   const a = new Date(g.te * 1000).getUTCFullYear(), b = new Date(g.tu * 1000).getUTCFullYear();
   const conAnno = anno || b !== new Date().getUTCFullYear();
-  return giorno(g.te, conAnno && a !== b) + " → " + giorno(g.tu, conAnno);
+  if (inDollari(g.m)) { const q = (t) => new Date(t * 1000).toLocaleString("it-IT", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"}); return q(g.te) + " → " + q(g.tu); }   return giorno(g.te, conAnno && a !== b) + " → " + giorno(g.tu, conAnno);
 }
 async function caricaProva() {
   if (prova || provaInCorso) return;
@@ -651,7 +651,7 @@ function schedaChiusa({s, g}, passato) {
       <dt>Commissioni e spread</dt><dd class="e">${costoOp(g.costi)}</dd>
       <dt>Swap (finanziamento)</dt><dd class="e">${costoOp(g.swap)}</dd>
     </dl>
-    <p class="prezzi num">Entrata a ${prezzoOp(g.pe)} · uscita a ${prezzoOp(g.pu)} · importo ${euro2(g.eur)}${g.max ? `, poi fino a ${euro2(g.max)}` : ""}${rib > 0 ? ` · ${rib === 1 ? "1 ribilanciamento" : rib + " ribilanciamenti"}` : ""}</p>
+    <p class="prezzi num">Entrata a ${prezzoOp(g.pe, g.m)} · uscita a ${prezzoOp(g.pu, g.m)} · importo ${euro2(g.eur)}${g.max ? `, poi fino a ${euro2(g.max)}` : ""}${rib > 0 ? ` · ${rib === 1 ? "1 ribilanciamento" : rib + " ribilanciamenti"}` : ""}</p>
     ${g.me || g.mu ? `<details><summary>Perché <span class="freccia" aria-hidden="true">▾</span></summary>${g.me ? `<p><b>Entrata.</b> ${esc(g.me)}</p>` : ""}${g.mu ? `<p><b>Uscita.</b> ${esc(g.mu)}</p>` : ""}</details>` : ""}
   </article>`;
 }

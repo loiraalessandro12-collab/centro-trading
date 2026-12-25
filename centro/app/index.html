@@ -214,7 +214,7 @@ const SOPRANNOMI = {p1: "Maestrale", p1c: "Tramontana", p1i: "Grecale", p2: "Lib
 const FUORI_DAL = Date.UTC(2026, 11, 7);
 const CONFRONTI = new Set(["btc", "mista", "oro"]);
 const GRUPPI = {profilo: "Bitcoin", letteratura: "Classiche", confronto: "Confronto", oro: "Oro", mix: "Miste", mesi: "Miste", ricerca: "Ricerca", "fuori concorso": "Fuori concorso"};
-const MERCATI = {BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità",
+const MERCATI = {CRIPTO_USDT: "Cripto del momento", BTC_EUR: "Bitcoin", ORO_EUR: "Oro", ETH_EUR: "Ether", SOL_EUR: "Solana", LQQ_EUR: "Nasdaq ×2", QQQ_USD: "Nasdaq 100", LIQ: "Liquidità",
   IXIC_USD: "Nasdaq Composite (CFD)", N225_JPY: "Nikkei (CFD)", GDAXI_EUR: "DAX (CFD)", FCHI_EUR: "CAC 40 (CFD)", AEX_EUR: "AEX (CFD)", BFX_EUR: "BEL 20 (CFD)", HSI_HKD: "Hang Seng (CFD)", GLD_USD: "Oro (CFD)", SLV_USD: "Argento (CFD)",
   TASSO_REALE_USA: "Tasso reale USA (solo segnale)"};
 const FAMIGLIE_TEMA = {"media mobile": "venti", "momentum nel tempo": "venti", "rottura di canale": "rapaci", "ritorno alla media": "maree", "stagionalità e calendario": "stelle", "allocazione": "costellazioni"};
@@ -232,7 +232,7 @@ const freccia = (x) => x > 0.00005 ? "↑ " : x < -0.00005 ? "↓ " : "";
 const data = (t, o = {day: "numeric", month: "short"}) => new Date(t).toLocaleDateString("it-IT", o);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const soprannome = (id, nome) => SOPRANNOMI[id] || nome;
-const nomeMercato = (m) => MERCATI[m] || m.replace(/_EUR$|_USD$/, "");
+const nomeMercato = (m) => MERCATI[m] || m.replace(/_EUR$|_USDT?$/, ""), inDollari = (m) => /_USDT$/.test(m || "");   // 25/12: le monete del bot di Scalping The Bull sono in dollari
 
 // ---------------------------------------------------------------- dati
 async function json(url) {
@@ -485,7 +485,7 @@ function schedaDiario(tutte) {
     <div class="lista">${voci.slice(0, 8).map(({s, o}) => `<button class="mossa" data-vai="#s/${esc(s.id)}">
       <span class="punto ${o.lato === "compra" ? "su" : "giu"}" aria-hidden="true"></span>
       <span class="testo-mossa"><b>${esc(s.soprannome)}</b> ${verbo(o)} ${esc(nomeMercato(o.m))}
-        <small class="num">${Math.round(Math.abs(o.prima) * 100)}% → ${Math.round(Math.abs(o.dopo) * 100)}% · a ${prezzo(o.prezzo)}</small></span>
+        <small class="num">${Math.round(Math.abs(o.prima) * 100)}% → ${Math.round(Math.abs(o.dopo) * 100)}% · a ${inDollari(o.m) ? prezzoOp(o.prezzo, o.m) : prezzo(o.prezzo)}</small></span>
       <span class="quando num">${data(o.t * 1000)}</span></button>`).join("")}</div>
   </section>`;
 }
@@ -510,14 +510,14 @@ const euro2 = (v) => nf(2).format(Math.abs(v)) + " €";
 const conSegno = (v) => (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + euro2(v);
 const segnoEur = (v) => v > 0.004 ? "pos-t" : v < -0.004 ? "neg-t" : "muted";   // come il segno scritto
 const costoOp = (v) => (v >= 0.005 ? "−" : "") + euro2(v);
-const prezzoOp = (v) => (v >= 1000 ? nf(0).format(v) : v >= 1 ? nf(2).format(v) : v.toLocaleString("it-IT", {maximumSignificantDigits: 4})) + " €";
+const prezzoOp = (v, m) => (v >= 1000 ? nf(0).format(v) : v >= 1 ? nf(2).format(v) : v.toLocaleString("it-IT", {maximumSignificantDigits: 4})) + (inDollari(m) ? " $" : " €");
 const quotaOp = (v, base) => base > 0 ? v / base : null;
 const versoOp = (g) => g.v < 0 ? "short" : "long";
 function periodoOp(g, anno) {
   const a = new Date(g.te * 1000).getUTCFullYear(), b = new Date(g.tu * 1000).getUTCFullYear();
   const conAnno = anno || b !== new Date().getUTCFullYear();
   const f = (t, y) => new Date(t * 1000).toLocaleDateString("it-IT", {day: "numeric", month: "short", ...(y ? {year: "numeric"} : {}), timeZone: "UTC"});
-  return f(g.te, conAnno && a !== b) + " → " + f(g.tu, conAnno);
+  if (inDollari(g.m)) { const q = (t) => new Date(t * 1000).toLocaleString("it-IT", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome"}); return q(g.te) + " → " + q(g.tu); }   return f(g.te, conAnno && a !== b) + " → " + f(g.tu, conAnno);
 }
 const ordinaOp = (x, y) => y.g.tu - x.g.tu || y.g.te - x.g.te || x.s.soprannome.localeCompare(y.s.soprannome, "it");
 function giriVivo() {
@@ -557,7 +557,7 @@ function rigaGiro({s, g}, prova) {
       <dt>Commissioni e spread</dt><dd class="e">${costoOp(g.costi)}</dd>
       <dt>Swap (finanziamento)</dt><dd class="e">${costoOp(g.swap)}</dd>
     </dl>
-    <p class="giro-nota num">Entrata a ${prezzoOp(g.pe)} · uscita a ${prezzoOp(g.pu)} · importo ${euro2(g.eur)}${g.max ? `, poi fino a ${euro2(g.max)}` : ""}${rib > 0 ? ` · ${rib === 1 ? "1 ribilanciamento" : rib + " ribilanciamenti"}` : ""}</p>
+    <p class="giro-nota num">Entrata a ${prezzoOp(g.pe, g.m)} · uscita a ${prezzoOp(g.pu, g.m)} · importo ${euro2(g.eur)}${g.max ? `, poi fino a ${euro2(g.max)}` : ""}${rib > 0 ? ` · ${rib === 1 ? "1 ribilanciamento" : rib + " ribilanciamenti"}` : ""}</p>
     ${g.me || g.mu ? `<details><summary>Perché</summary>${g.me ? `<p><b>Entrata.</b> ${esc(g.me)}</p>` : ""}${g.mu ? `<p><b>Uscita.</b> ${esc(g.mu)}</p>` : ""}</details>` : ""}
   </article>`;
 }
@@ -738,7 +738,7 @@ function vistaStrategia(id) {
     <div class="dati-griglia">
       <div class="dato"><div class="etichetta">Posizione</div><b><span class="pillola ${p.tipo}">${ETICHETTA_POS[p.tipo]}</span></b><div class="muted" style="font-size:12px;margin-top:4px">${esc(p.testo)}</div></div>
       <div class="dato"><div class="etichetta">Operazioni</div><b class="num">${s.n_ordini || 0}</b><div class="muted" style="font-size:12px;margin-top:4px">costi pagati ${euro(s.costi || 0)}</div></div>
-      <div class="dato" style="grid-column:1/-1"><div class="etichetta">Ultimo ordine</div><b style="font-size:14px;font-weight:600">${u ? `${esc(u.lato === "compra" ? "Comprato" : "Venduto")} ${esc(nomeMercato(u.mercato))} a ${prezzo(u.prezzo)} · ${data(u.tempo * 1000, {day: "numeric", month: "long"})}` : "Nessun ordine finora"}</b></div>
+      <div class="dato" style="grid-column:1/-1"><div class="etichetta">Ultimo ordine</div><b style="font-size:14px;font-weight:600">${u ? `${esc(u.lato === "compra" ? "Comprato" : "Venduto")} ${esc(nomeMercato(u.mercato))} a ${inDollari(u.mercato) ? prezzoOp(u.prezzo, u.mercato) : prezzo(u.prezzo)} · ${data(u.tempo * 1000, {day: "numeric", month: "long"})}` : "Nessun ordine finora"}</b></div>
     </div>
     ${"giri" in s ? `<a href="#operazioni/${esc(s.id)}" style="display:block;margin-top:12px;font-size:13px;font-weight:600;text-decoration:none">${(s.giri || []).length
       ? `Operazioni chiuse: ${s.giri.length}, <span class="num">${conSegno(s.giri.reduce((a, g) => a + g.netto, 0))}</span> dopo i costi →`

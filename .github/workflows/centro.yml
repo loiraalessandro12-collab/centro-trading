@@ -40,6 +40,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python -B torneo/oro_minuti/dal_vivo/gara_minuto.py
+      # 25/12/2026: bot delle tecniche di Scalping The Bull (torneo/scalping_bull, vedi il suo LEGGIMI), con i prezzi
+      # pubblici di OKX. Anche lui prima dei conti dell'arena; se si rompe, il resto della gara va avanti uguale.
+      - name: Bot di Scalping The Bull (soldi finti)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -B torneo/scalping_bull/gara_bull.py
       - name: Conti dell'arena con i prezzi di Kraken
         run: python -B centro/esporta.py sito
       - name: Salva le candele nuove (servono per la storia oraria oltre i 30 giorni)
@@ -49,6 +55,9 @@ jobs:
           git add centro/dati
           for f in PAXGUSD_1m.csv operazioni.csv stato.json; do     # gara al minuto dell'oro: minuti, operazioni, stato
             if [ -e "torneo/oro_minuti/dal_vivo/$f" ]; then git add "torneo/oro_minuti/dal_vivo/$f"; fi
+          done
+          for f in memoria.json stato.json operazioni.csv lista.json impostazioni.json; do     # bot di Scalping The Bull
+            if [ -e "torneo/scalping_bull/$f" ]; then git add "torneo/scalping_bull/$f"; fi
           done
           if git diff --cached --quiet; then echo "Nessuna candela nuova"; exit 0; fi
           git commit -q -m "Candele $(date -u +%Y-%m-%dT%H:%MZ)"
