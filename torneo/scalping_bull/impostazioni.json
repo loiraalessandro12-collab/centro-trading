@@ -1,0 +1,61 @@
+{
+ "nota": "Gara delle tecniche di Scalping The Bull con SOLDI FINTI. La partenza non si cambia.",
+ "partenza_utc": "2026-12-25 23:10",
+ "partenza_roma": "2026-12-26 00:10",
+ "partenza_ms": 1798240200000,
+ "capitale_iniziale_eur": 100.0,
+ "fonte_dal_vivo": "OKX, futures senza scadenza in USDT",
+ "mercati": "tutte le cripto della borsa; esclusi i futures su azioni e materie prime e le monete ferme sul dollaro",
+ "lista": {
+  "prime": 7,
+  "ultime": 1,
+  "scambi_minimi_al_giorno_su_binance_usd": 10000000.0,
+  "rapporto_scambi_binance_su_questa_borsa": 2.6,
+  "ore_minime_dalla_quotazione": 120,
+  "sempre_guardata": "BTC"
+ },
+ "regola": {
+  "figure": 28,
+  "grafici": [
+   "5m",
+   "30m"
+  ],
+  "prende": "le occasioni col voto fra i migliori 2 su 100",
+  "voto_minimo": 0.02035135048815742,
+  "modello_allenato_fino_a_utc": "2026-12-25 19:35"
+ },
+ "posizioni_insieme": 4,
+ "ferma_la_giornata_dopo_una_perdita_del": 0.04,
+ "versioni": {
+  "v_bull_rischio1": {
+   "rischio_per_operazione": 0.01,
+   "valore_massimo_per_operazione": "1 volta il conto",
+   "leva_massima": 4,
+   "chi_decide": "sceglie lei le operazioni"
+  },
+  "v_bull_leva10": {
+   "leva": 10,
+   "margine": "isolato",
+   "quota_del_conto_a_garanzia": 0.1,
+   "da_dove_viene": "il consiglio a chi inizia nel video cjjh-3BsIBQ (6:58): 10 euro su un conto di 100",
+   "liquidazione_a_pct": -7.0,
+   "chi_decide": "copia le operazioni di v_bull_rischio1"
+  },
+  "v_bull_leva10_piena": {
+   "leva": 10,
+   "margine": "isolato",
+   "quota_del_conto_a_garanzia": 1.0,
+   "liquidazione_a_pct": -7.0,
+   "da_dove_viene": "nel 2021 usava tutto il conto futures (video jDRcTtgi0pQ), oggi dice leva 10 al massimo (video 0EVKMQgHbLY)",
+   "chi_decide": "copia le operazioni di v_bull_rischio1, una alla volta: salta quelle che arrivano mentre è dentro"
+  }
+ },
+ "costi_per_lato_pct": {
+  "mercato": 0.055,
+  "limite": 0.02,
+  "scivolo": 0.1,
+  "scivolo_bitcoin_ether": 0.05,
+  "finanziamento": "quello vero della borsa"
+ },
+ "ordine_minimo_usd": 5.0
+}

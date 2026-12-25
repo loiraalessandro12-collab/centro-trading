@@ -1,0 +1,257 @@
+{
+ "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
+ "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
+ "aggiornato_utc": "2026-12-25 23:10",
+ "aggiornato_roma": "2026-12-26 00:10",
+ "partenza": {
+  "dal_utc": "2026-12-25 23:10",
+  "dal_roma": "2026-12-26 00:10"
+ },
+ "capitale_iniziale_eur": 100.0,
+ "rischio_per_operazione": 0.01,
+ "fonti": {
+  "dal_vivo": "OKX, futures senza scadenza in USDT, dati pubblici"
+ },
+ "avvisi": [],
+ "lista": [
+  {
+   "posto": 1,
+   "moneta": "AT",
+   "in_24_ore_pct": 27.0,
+   "scambi_24_ore_usd": 9469293
+  },
+  {
+   "posto": 2,
+   "moneta": "CORE",
+   "in_24_ore_pct": 25.29,
+   "scambi_24_ore_usd": 24131718
+  },
+  {
+   "posto": 3,
+   "moneta": "BAT",
+   "in_24_ore_pct": 12.46,
+   "scambi_24_ore_usd": 7948195
+  },
+  {
+   "posto": 4,
+   "moneta": "RECALL",
+   "in_24_ore_pct": 11.81,
+   "scambi_24_ore_usd": 4082916
+  },
+  {
+   "posto": 5,
+   "moneta": "CAP",
+   "in_24_ore_pct": 11.13,
+   "scambi_24_ore_usd": 20628628
+  },
+  {
+   "posto": 6,
+   "moneta": "USELESS",
+   "in_24_ore_pct": 10.86,
+   "scambi_24_ore_usd": 13132783
+  },
+  {
+   "posto": 7,
+   "moneta": "CNPY",
+   "in_24_ore_pct": 9.15,
+   "scambi_24_ore_usd": 3885400
+  },
+  {
+   "posto": -1,
+   "moneta": "UP",
+   "in_24_ore_pct": -19.0,
+   "scambi_24_ore_usd": 6330462
+  }
+ ],
+ "controllo_operazioni_chiuse": {
+  "ok": true,
+  "operazioni_controllate": 0,
+  "differenze": []
+ },
+ "riepilogo": {
+  "combinazioni": 3,
+  "con_posizione_aperta": 0,
+  "operazioni_chiuse": 0,
+  "operazioni_nuove_in_questo_giro": 0,
+  "occasioni_guardate": 0,
+  "occasioni_buone": 0
+ },
+ "combinazioni": [
+  {
+   "id": "v_bull_rischio1",
+   "gruppo": "fuori concorso",
+   "gruppo_nome": "fuori concorso",
+   "strategia": "scalping_the_bull",
+   "nome": "Bot Scalping The Bull, rischio 1%",
+   "timeframe": "5m e 30m",
+   "variante": "rischio1",
+   "capitale_eur": 100.0,
+   "risultato_pct": 0.0,
+   "capitale_costi_doppi_eur": 100.0,
+   "operazioni": 0,
+   "vinte": 0,
+   "perse": 0,
+   "liquidazioni": 0,
+   "conto_azzerato": null,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "posizioni": [],
+   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+   "ultima_operazione": null,
+   "riga_gara": {
+    "id": "v_bull_rischio1",
+    "nome": "Bot Scalping The Bull, rischio 1%",
+    "gruppo": "fuori concorso",
+    "tf": "5m",
+    "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
+    "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
+    "valore": 100.0,
+    "rendimento": 0.0,
+    "pesi": {},
+    "n_ordini": 0,
+    "ultimo_ordine": null,
+    "costi": 0,
+    "curva": [
+     [
+      1798240200,
+      0.0
+     ],
+     [
+      1798240200,
+      0.0
+     ]
+    ],
+    "ordini_recenti": [],
+    "operazioni": [],
+    "giri": [],
+    "racconto": {
+     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+     "deciso_il": 1798240200,
+     "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
+     "decisioni": 0,
+     "con_ordine": 0,
+     "senza_ordine": 0,
+     "giornale": []
+    }
+   }
+  },
+  {
+   "id": "v_bull_leva10",
+   "gruppo": "fuori concorso",
+   "gruppo_nome": "fuori concorso",
+   "strategia": "scalping_the_bull",
+   "nome": "Bot Scalping The Bull, leva 10 prudente",
+   "timeframe": "5m e 30m",
+   "variante": "leva10",
+   "capitale_eur": 100.0,
+   "risultato_pct": 0.0,
+   "capitale_costi_doppi_eur": 100.0,
+   "operazioni": 0,
+   "vinte": 0,
+   "perse": 0,
+   "liquidazioni": 0,
+   "conto_azzerato": null,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "posizioni": [],
+   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+   "ultima_operazione": null,
+   "riga_gara": {
+    "id": "v_bull_leva10",
+    "nome": "Bot Scalping The Bull, leva 10 prudente",
+    "gruppo": "fuori concorso",
+    "tf": "5m",
+    "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
+    "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
+    "valore": 100.0,
+    "rendimento": 0.0,
+    "pesi": {},
+    "n_ordini": 0,
+    "ultimo_ordine": null,
+    "costi": 0,
+    "curva": [
+     [
+      1798240200,
+      0.0
+     ],
+     [
+      1798240200,
+      0.0
+     ]
+    ],
+    "ordini_recenti": [],
+    "operazioni": [],
+    "giri": [],
+    "racconto": {
+     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+     "deciso_il": 1798240200,
+     "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
+     "decisioni": 0,
+     "con_ordine": 0,
+     "senza_ordine": 0,
+     "giornale": []
+    }
+   }
+  },
+  {
+   "id": "v_bull_leva10_piena",
+   "gruppo": "fuori concorso",
+   "gruppo_nome": "fuori concorso",
+   "strategia": "scalping_the_bull",
+   "nome": "Bot Scalping The Bull, leva 10 con tutto il conto",
+   "timeframe": "5m e 30m",
+   "variante": "leva10_piena",
+   "capitale_eur": 100.0,
+   "risultato_pct": 0.0,
+   "capitale_costi_doppi_eur": 100.0,
+   "operazioni": 0,
+   "vinte": 0,
+   "perse": 0,
+   "liquidazioni": 0,
+   "conto_azzerato": null,
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "posizioni": [],
+   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+   "ultima_operazione": null,
+   "riga_gara": {
+    "id": "v_bull_leva10_piena",
+    "nome": "Bot Scalping The Bull, leva 10 con tutto il conto",
+    "gruppo": "fuori concorso",
+    "tf": "5m",
+    "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
+    "descrizione": "Leva 10 con tutto il conto a garanzia, una operazione alla volta: è la versione più vicina a come opera lui. Se il prezzo va contro del 7% il conto è finito. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) il conto è finito alla prima operazione; partendo da ognuno dei 30 mesi ha perso 30 volte su 30. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
+    "valore": 100.0,
+    "rendimento": 0.0,
+    "pesi": {},
+    "n_ordini": 0,
+    "ultimo_ordine": null,
+    "costi": 0,
+    "curva": [
+     [
+      1798240200,
+      0.0
+     ],
+     [
+      1798240200,
+      0.0
+     ]
+    ],
+    "ordini_recenti": [],
+    "operazioni": [],
+    "giri": [],
+    "racconto": {
+     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+     "deciso_il": 1798240200,
+     "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
+     "decisioni": 0,
+     "con_ordine": 0,
+     "senza_ordine": 0,
+     "giornale": []
+    }
+   }
+  }
+ ],
+ "richieste": 288,
+ "secondi_del_giro": 17.6
+}
