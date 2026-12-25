@@ -234,7 +234,7 @@ def decidi(mem, eventi):
                     c.valuta(o, decide=False)
         verso = "al rialzo" if o["lato"] > 0 else "al ribasso"
         mem.decisioni.append({"t": o["entra"] + PASSO[o["tf"]], "op": o["id"] if si else None,
-                              "testo": f"{o['moneta']}, {o['figura']} {verso} a {MINUTI[o['tf']]} minuti: " + ("entra" if si else "non entra, " + NO[p])})
+                              "testo": f"{o['moneta']}, «{o['figura']}» {verso} a {MINUTI[o['tf']]} minuti: " + ("entra" if si else "non entra, " + NO[p])})
 
 
 # ------------------------------------------------------------------ file per il sito e per l'app
