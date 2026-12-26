@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-26 13:40",
+ "aggiornato_utc": "2026-12-26 14:10",
  "lista": [
   {
    "posto": 1,
    "moneta": "MOVE",
-   "in_24_ore_pct": 33.68,
-   "scambi_24_ore_usd": 71224720
+   "in_24_ore_pct": 36.09,
+   "scambi_24_ore_usd": 75773089
   },
   {
    "posto": 2,
    "moneta": "RECALL",
-   "in_24_ore_pct": 17.7,
-   "scambi_24_ore_usd": 5743955
+   "in_24_ore_pct": 15.84,
+   "scambi_24_ore_usd": 5961446
   },
   {
    "posto": 3,
-   "moneta": "AT",
-   "in_24_ore_pct": 11.58,
-   "scambi_24_ore_usd": 23296610
+   "moneta": "ME",
+   "in_24_ore_pct": 10.09,
+   "scambi_24_ore_usd": 22103553
   },
   {
    "posto": 4,
-   "moneta": "ME",
-   "in_24_ore_pct": 9.49,
-   "scambi_24_ore_usd": 21453089
+   "moneta": "USELESS",
+   "in_24_ore_pct": 9.24,
+   "scambi_24_ore_usd": 20664048
   },
   {
    "posto": 5,
-   "moneta": "CC",
-   "in_24_ore_pct": 8.13,
-   "scambi_24_ore_usd": 5796920
+   "moneta": "PIEVERSE",
+   "in_24_ore_pct": 7.7,
+   "scambi_24_ore_usd": 32724727
   },
   {
    "posto": 6,
-   "moneta": "USELESS",
-   "in_24_ore_pct": 8.12,
-   "scambi_24_ore_usd": 20571417
+   "moneta": "CC",
+   "in_24_ore_pct": 7.54,
+   "scambi_24_ore_usd": 5938008
   },
   {
    "posto": 7,
-   "moneta": "CAP",
-   "in_24_ore_pct": 7.74,
-   "scambi_24_ore_usd": 23328965
+   "moneta": "LIT",
+   "in_24_ore_pct": 7.21,
+   "scambi_24_ore_usd": 23110152
   },
   {
    "posto": -1,
-   "moneta": "BTW",
-   "in_24_ore_pct": -12.2,
-   "scambi_24_ore_usd": 69589753
+   "moneta": "HOME",
+   "in_24_ore_pct": -15.94,
+   "scambi_24_ore_usd": 75121483
   }
  ]
 }
