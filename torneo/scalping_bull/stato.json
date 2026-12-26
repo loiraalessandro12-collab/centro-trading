@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-26 20:55",
- "aggiornato_roma": "2026-12-26 21:55",
+ "aggiornato_utc": "2026-12-26 21:25",
+ "aggiornato_roma": "2026-12-26 22:25",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,50 +17,50 @@
   {
    "posto": 1,
    "moneta": "MOVE",
-   "in_24_ore_pct": 28.74,
-   "scambi_24_ore_usd": 92548205
+   "in_24_ore_pct": 27.99,
+   "scambi_24_ore_usd": 93622528
   },
   {
    "posto": 2,
-   "moneta": "TAO",
-   "in_24_ore_pct": 11.58,
-   "scambi_24_ore_usd": 33030684
+   "moneta": "STRN",
+   "in_24_ore_pct": 13.4,
+   "scambi_24_ore_usd": 24004704
   },
   {
    "posto": 3,
-   "moneta": "STRN",
-   "in_24_ore_pct": 10.87,
-   "scambi_24_ore_usd": 23625476
+   "moneta": "TAO",
+   "in_24_ore_pct": 10.25,
+   "scambi_24_ore_usd": 37355503
   },
   {
    "posto": 4,
    "moneta": "ME",
-   "in_24_ore_pct": 9.64,
-   "scambi_24_ore_usd": 24786946
+   "in_24_ore_pct": 8.87,
+   "scambi_24_ore_usd": 24903186
   },
   {
    "posto": 5,
    "moneta": "PIEVERSE",
-   "in_24_ore_pct": 8.53,
-   "scambi_24_ore_usd": 71905132
+   "in_24_ore_pct": 8.71,
+   "scambi_24_ore_usd": 74027541
   },
   {
    "posto": 6,
-   "moneta": "SAHARA",
-   "in_24_ore_pct": 5.33,
-   "scambi_24_ore_usd": 5312070
+   "moneta": "CC",
+   "in_24_ore_pct": 4.99,
+   "scambi_24_ore_usd": 5635855
   },
   {
    "posto": 7,
    "moneta": "WET",
-   "in_24_ore_pct": 4.48,
-   "scambi_24_ore_usd": 14487627
+   "in_24_ore_pct": 4.67,
+   "scambi_24_ore_usd": 14524558
   },
   {
    "posto": -1,
    "moneta": "TRUTH",
-   "in_24_ore_pct": -30.49,
-   "scambi_24_ore_usd": 4627062
+   "in_24_ore_pct": -31.26,
+   "scambi_24_ore_usd": 4748023
   }
  ],
  "controllo_operazioni_chiuse": {
@@ -73,7 +73,7 @@
   "con_posizione_aperta": 0,
   "operazioni_chiuse": 0,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 919,
+  "occasioni_guardate": 935,
   "occasioni_buone": 0
  },
  "combinazioni": [
@@ -121,7 +121,7 @@
       0.0
      ],
      [
-      1798318500,
+      1798320300,
       0.0
      ]
     ],
@@ -130,11 +130,11 @@
     "giri": [],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798318500,
+     "deciso_il": 1798320300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 919,
+     "decisioni": 935,
      "con_ordine": 0,
-     "senza_ordine": 919,
+     "senza_ordine": 935,
      "giornale": []
     }
    }
@@ -183,7 +183,7 @@
       0.0
      ],
      [
-      1798318500,
+      1798320300,
       0.0
      ]
     ],
@@ -192,11 +192,11 @@
     "giri": [],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798318500,
+     "deciso_il": 1798320300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 919,
+     "decisioni": 935,
      "con_ordine": 0,
-     "senza_ordine": 919,
+     "senza_ordine": 935,
      "giornale": []
     }
    }
@@ -245,7 +245,7 @@
       0.0
      ],
      [
-      1798318500,
+      1798320300,
       0.0
      ]
     ],
@@ -254,16 +254,16 @@
     "giri": [],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798318500,
+     "deciso_il": 1798320300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 919,
+     "decisioni": 935,
      "con_ordine": 0,
-     "senza_ordine": 919,
+     "senza_ordine": 935,
      "giornale": []
     }
    }
   }
  ],
  "richieste": 488,
- "secondi_del_giro": 28.2
+ "secondi_del_giro": 27.8
 }
