@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-26 18:50",
+ "aggiornato_utc": "2026-12-26 19:20",
  "lista": [
   {
    "posto": 1,
    "moneta": "MOVE",
-   "in_24_ore_pct": 28.37,
-   "scambi_24_ore_usd": 89127412
+   "in_24_ore_pct": 26.45,
+   "scambi_24_ore_usd": 90751606
   },
   {
    "posto": 2,
-   "moneta": "STRN",
-   "in_24_ore_pct": 9.61,
-   "scambi_24_ore_usd": 22651832
+   "moneta": "ME",
+   "in_24_ore_pct": 8.97,
+   "scambi_24_ore_usd": 24490191
   },
   {
    "posto": 3,
-   "moneta": "PIEVERSE",
-   "in_24_ore_pct": 9.24,
-   "scambi_24_ore_usd": 68585737
+   "moneta": "STRN",
+   "in_24_ore_pct": 8.88,
+   "scambi_24_ore_usd": 23355836
   },
   {
    "posto": 4,
-   "moneta": "ME",
-   "in_24_ore_pct": 8.67,
-   "scambi_24_ore_usd": 24256777
+   "moneta": "TAO",
+   "in_24_ore_pct": 8.02,
+   "scambi_24_ore_usd": 25302721
   },
   {
    "posto": 5,
-   "moneta": "USELESS",
-   "in_24_ore_pct": 7.35,
-   "scambi_24_ore_usd": 21728553
+   "moneta": "PIEVERSE",
+   "in_24_ore_pct": 7.73,
+   "scambi_24_ore_usd": 70470981
   },
   {
    "posto": 6,
    "moneta": "SAHARA",
-   "in_24_ore_pct": 6.64,
-   "scambi_24_ore_usd": 5163711
+   "in_24_ore_pct": 5.67,
+   "scambi_24_ore_usd": 5256530
   },
   {
    "posto": 7,
-   "moneta": "MON",
-   "in_24_ore_pct": 5.73,
-   "scambi_24_ore_usd": 6319888
+   "moneta": "LIT",
+   "in_24_ore_pct": 5.04,
+   "scambi_24_ore_usd": 24002731
   },
   {
    "posto": -1,
    "moneta": "TRUTH",
-   "in_24_ore_pct": -31.25,
-   "scambi_24_ore_usd": 4267972
+   "in_24_ore_pct": -29.96,
+   "scambi_24_ore_usd": 4436688
   }
  ]
 }
