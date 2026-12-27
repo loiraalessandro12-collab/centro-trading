@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-27 03:05",
- "aggiornato_roma": "2026-12-27 04:05",
+ "aggiornato_utc": "2026-12-27 03:35",
+ "aggiornato_roma": "2026-12-27 04:35",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -73,8 +73,8 @@
   "con_posizione_aperta": 2,
   "operazioni_chiuse": 3,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 1156,
-  "occasioni_buone": 2
+  "occasioni_guardate": 1179,
+  "occasioni_buone": 3
  },
  "combinazioni": [
   {
@@ -104,9 +104,9 @@
     "prezzo_entrata": 0.005366,
     "stop": 0.005922,
     "obiettivo": 0.005041354612452246,
-    "prezzo_adesso": 0.005307,
-    "guadagno_eur": 0.1285,
-    "guadagno_pct_del_valore": 0.7915,
+    "prezzo_adesso": 0.005253,
+    "guadagno_eur": 0.2921,
+    "guadagno_pct_del_valore": 1.7999,
     "valore_eur": 16.2298,
     "leva": 0.166,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
@@ -122,15 +122,15 @@
      "prezzo_entrata": 0.005366,
      "stop": 0.005922,
      "obiettivo": 0.005041354612452246,
-     "prezzo_adesso": 0.005307,
-     "guadagno_eur": 0.1285,
-     "guadagno_pct_del_valore": 0.7915,
+     "prezzo_adesso": 0.005253,
+     "guadagno_eur": 0.2921,
+     "guadagno_pct_del_valore": 1.7999,
      "valore_eur": 16.2298,
      "leva": 0.166,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
     }
    ],
-   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,13 €",
+   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,29 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-27 03:00",
     "uscita_roma": "2026-12-27 03:25",
@@ -147,8 +147,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 97.622049,
-    "rendimento": -0.02378,
+    "valore": 97.785649,
+    "rendimento": -0.022144,
     "pesi": {
      "BIGTIME_USDT": -0.1665
     },
@@ -181,8 +181,8 @@
       0.0
      ],
      [
-      1798340700,
-      -0.0238
+      1798342500,
+      -0.0221
      ]
     ],
     "ordini_recenti": [
@@ -277,13 +277,18 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,13 €",
-     "deciso_il": 1798340700,
+     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,29 €",
+     "deciso_il": 1798342500,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1156,
+     "decisioni": 1179,
      "con_ordine": 3,
-     "senza_ordine": 1153,
+     "senza_ordine": 1176,
      "giornale": [
+      {
+       "t": 1798341000,
+       "ordini": [],
+       "motivo": "BIGTIME, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798338600,
        "ordini": [
@@ -329,9 +334,9 @@
     "prezzo_entrata": 0.005366,
     "stop": 0.005922,
     "obiettivo": 0.005041354612452246,
-    "prezzo_adesso": 0.005307,
-    "guadagno_eur": 0.7124,
-    "guadagno_pct_del_valore": 0.7915,
+    "prezzo_adesso": 0.005253,
+    "guadagno_eur": 1.6199,
+    "guadagno_pct_del_valore": 1.7999,
     "valore_eur": 90.0,
     "leva": 10,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
@@ -350,9 +355,9 @@
      "prezzo_entrata": 0.005366,
      "stop": 0.005922,
      "obiettivo": 0.005041354612452246,
-     "prezzo_adesso": 0.005307,
-     "guadagno_eur": 0.7124,
-     "guadagno_pct_del_valore": 0.7915,
+     "prezzo_adesso": 0.005253,
+     "guadagno_eur": 1.6199,
+     "guadagno_pct_del_valore": 1.7999,
      "valore_eur": 90.0,
      "leva": 10,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
@@ -361,7 +366,7 @@
      "liquidata": false
     }
    ],
-   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,71 €",
+   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 1,62 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-27 03:00",
     "uscita_roma": "2026-12-27 03:25",
@@ -378,8 +383,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 90.7124,
-    "rendimento": -0.092876,
+    "valore": 91.6199,
+    "rendimento": -0.083801,
     "pesi": {
      "BIGTIME_USDT": -1.0
     },
@@ -412,8 +417,8 @@
       0.0
      ],
      [
-      1798340700,
-      -0.0929
+      1798342500,
+      -0.0838
      ]
     ],
     "ordini_recenti": [
@@ -508,13 +513,18 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,71 €",
-     "deciso_il": 1798340700,
+     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 1,62 €",
+     "deciso_il": 1798342500,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1156,
+     "decisioni": 1179,
      "con_ordine": 3,
-     "senza_ordine": 1153,
+     "senza_ordine": 1176,
      "giornale": [
+      {
+       "t": 1798341000,
+       "ordini": [],
+       "motivo": "BIGTIME, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798338600,
        "ordini": [
@@ -601,7 +611,7 @@
       0.0
      ],
      [
-      1798340700,
+      1798342500,
       -1.0
      ]
     ],
@@ -675,12 +685,17 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798340700,
+     "deciso_il": 1798342500,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1156,
+     "decisioni": 1179,
      "con_ordine": 2,
-     "senza_ordine": 1154,
+     "senza_ordine": 1177,
      "giornale": [
+      {
+       "t": 1798341000,
+       "ordini": [],
+       "motivo": "BIGTIME, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798338600,
        "ordini": [
@@ -700,6 +715,6 @@
    }
   }
  ],
- "richieste": 450,
+ "richieste": 451,
  "secondi_del_giro": 26.6
 }
