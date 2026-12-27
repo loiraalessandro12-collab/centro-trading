@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-27 02:00",
- "aggiornato_roma": "2026-12-27 03:00",
+ "aggiornato_utc": "2026-12-27 02:35",
+ "aggiornato_roma": "2026-12-27 03:35",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -65,16 +65,16 @@
  ],
  "controllo_operazioni_chiuse": {
   "ok": true,
-  "operazioni_controllate": 0,
+  "operazioni_controllate": 6,
   "differenze": []
  },
  "riepilogo": {
   "combinazioni": 3,
-  "con_posizione_aperta": 0,
-  "operazioni_chiuse": 0,
-  "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 1114,
-  "occasioni_buone": 0
+  "con_posizione_aperta": 2,
+  "operazioni_chiuse": 3,
+  "operazioni_nuove_in_questo_giro": 6,
+  "occasioni_guardate": 1134,
+  "occasioni_buone": 2
  },
  "combinazioni": [
   {
@@ -85,19 +85,61 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 100.0,
-   "risultato_pct": 0.0,
-   "capitale_costi_doppi_eur": 100.0,
-   "operazioni": 0,
+   "capitale_eur": 97.4935,
+   "risultato_pct": -2.5065,
+   "capitale_costi_doppi_eur": 97.4219,
+   "operazioni": 1,
    "vinte": 0,
-   "perse": 0,
+   "perse": 1,
    "liquidazioni": 0,
    "conto_azzerato": null,
-   "posizione_adesso": "fuori",
-   "posizione": null,
-   "posizioni": [],
-   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-   "ultima_operazione": null,
+   "posizione_adesso": "vendi BIGTIME",
+   "posizione": {
+    "mercato": "BIGTIME_USDT",
+    "lato": "short",
+    "figura": "Viagra al rialzo",
+    "timeframe": "5m",
+    "entrata_utc": "2026-12-27 02:25",
+    "entrata_roma": "2026-12-27 03:25",
+    "prezzo_entrata": 0.005366,
+    "stop": 0.005922,
+    "obiettivo": 0.005041354612452246,
+    "prezzo_adesso": 0.005326,
+    "guadagno_eur": 0.0709,
+    "guadagno_pct_del_valore": 0.4367,
+    "valore_eur": 16.2298,
+    "leva": 0.166,
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+   },
+   "posizioni": [
+    {
+     "mercato": "BIGTIME_USDT",
+     "lato": "short",
+     "figura": "Viagra al rialzo",
+     "timeframe": "5m",
+     "entrata_utc": "2026-12-27 02:25",
+     "entrata_roma": "2026-12-27 03:25",
+     "prezzo_entrata": 0.005366,
+     "stop": 0.005922,
+     "obiettivo": 0.005041354612452246,
+     "prezzo_adesso": 0.005326,
+     "guadagno_eur": 0.0709,
+     "guadagno_pct_del_valore": 0.4367,
+     "valore_eur": 16.2298,
+     "leva": 0.166,
+     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+    }
+   ],
+   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,07 €",
+   "ultima_operazione": {
+    "entrata_roma": "2026-12-27 03:00",
+    "uscita_roma": "2026-12-27 03:25",
+    "lato": "short",
+    "mercato": "BIGTIME_USDT",
+    "pct_dopo_costi": "-11.6627",
+    "conto_pct_dopo_costi": "-2.5065",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: ha toccato lo stop, a 0,005542."
+   },
    "riga_gara": {
     "id": "v_bull_rischio1",
     "nome": "Bot Scalping The Bull, rischio 1%",
@@ -105,12 +147,26 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 100.0,
-    "rendimento": 0.0,
-    "pesi": {},
-    "n_ordini": 0,
-    "ultimo_ordine": null,
-    "costi": 0,
+    "valore": 97.564449,
+    "rendimento": -0.024356,
+    "pesi": {
+     "BIGTIME_USDT": -0.1665
+    },
+    "n_ordini": 3,
+    "ultimo_ordine": {
+     "tempo": 1798338300,
+     "mercato": "BIGTIME_USDT",
+     "lato": "vendi",
+     "prezzo": 0.005366,
+     "importo_eur": 16.23,
+     "costo_eur": 0.0252,
+     "peso_prima": 0.0,
+     "peso_dopo": -0.166,
+     "conto_eur": 97.4935,
+     "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
+     "cosa": "Va short su BIGTIME (0 → 17%)"
+    },
+    "costi": 0.0968,
     "curva": [
      [
       1798240200,
@@ -125,21 +181,124 @@
       0.0
      ],
      [
-      1798336800,
-      0.0
+      1798338900,
+      -0.0244
      ]
     ],
-    "ordini_recenti": [],
-    "operazioni": [],
-    "giri": [],
+    "ordini_recenti": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 21.49,
+      "prima": 0.0,
+      "dopo": -0.215,
+      "cosa": "Va short su BIGTIME (0 → 22%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.005542,
+      "eur": 21.49,
+      "prima": -0.215,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "ha toccato lo stop, a 0,005542."
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.005366,
+      "eur": 16.23,
+      "prima": 0.0,
+      "dopo": -0.166,
+      "cosa": "Va short su BIGTIME (0 → 17%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+     }
+    ],
+    "operazioni": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 21.49,
+      "costo": 0.0358,
+      "prima": 0.0,
+      "dopo": -0.215,
+      "cosa": "Va short su BIGTIME (0 → 22%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.005542,
+      "eur": 21.49,
+      "costo": 0.0358,
+      "prima": -0.215,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "ha toccato lo stop, a 0,005542."
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.005366,
+      "eur": 16.23,
+      "costo": 0.0252,
+      "prima": 0.0,
+      "dopo": -0.166,
+      "cosa": "Va short su BIGTIME (0 → 17%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+     }
+    ],
+    "giri": [
+     {
+      "m": "BIGTIME_USDT",
+      "v": -1,
+      "te": 1798336800,
+      "pe": 0.004978,
+      "tu": 1798338300,
+      "pu": 0.005542,
+      "eur": 21.49,
+      "n": 2,
+      "lordo": -2.4349,
+      "costi": 0.0715,
+      "swap": 0.0,
+      "netto": -2.5065,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "ha toccato lo stop, a 0,005542."
+     }
+    ],
     "racconto": {
-     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798336800,
+     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,07 €",
+     "deciso_il": 1798338900,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1114,
-     "con_ordine": 0,
-     "senza_ordine": 1114,
-     "giornale": []
+     "decisioni": 1134,
+     "con_ordine": 3,
+     "senza_ordine": 1131,
+     "giornale": [
+      {
+       "t": 1798338600,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798337100,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      }
+     ]
     }
    }
   },
@@ -151,19 +310,67 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 100.0,
-   "risultato_pct": 0.0,
-   "capitale_costi_doppi_eur": 100.0,
-   "operazioni": 0,
+   "capitale_eur": 90.0,
+   "risultato_pct": -10.0,
+   "capitale_costi_doppi_eur": 90.0,
+   "operazioni": 1,
    "vinte": 0,
-   "perse": 0,
-   "liquidazioni": 0,
+   "perse": 1,
+   "liquidazioni": 1,
    "conto_azzerato": null,
-   "posizione_adesso": "fuori",
-   "posizione": null,
-   "posizioni": [],
-   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-   "ultima_operazione": null,
+   "posizione_adesso": "vendi BIGTIME",
+   "posizione": {
+    "mercato": "BIGTIME_USDT",
+    "lato": "short",
+    "figura": "Viagra al rialzo",
+    "timeframe": "5m",
+    "entrata_utc": "2026-12-27 02:25",
+    "entrata_roma": "2026-12-27 03:25",
+    "prezzo_entrata": 0.005366,
+    "stop": 0.005922,
+    "obiettivo": 0.005041354612452246,
+    "prezzo_adesso": 0.005326,
+    "guadagno_eur": 0.3931,
+    "guadagno_pct_del_valore": 0.4367,
+    "valore_eur": 90.0,
+    "leva": 10,
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
+    "margine_eur": 9.0,
+    "prezzo_liquidazione": 0.00574162,
+    "liquidata": false
+   },
+   "posizioni": [
+    {
+     "mercato": "BIGTIME_USDT",
+     "lato": "short",
+     "figura": "Viagra al rialzo",
+     "timeframe": "5m",
+     "entrata_utc": "2026-12-27 02:25",
+     "entrata_roma": "2026-12-27 03:25",
+     "prezzo_entrata": 0.005366,
+     "stop": 0.005922,
+     "obiettivo": 0.005041354612452246,
+     "prezzo_adesso": 0.005326,
+     "guadagno_eur": 0.3931,
+     "guadagno_pct_del_valore": 0.4367,
+     "valore_eur": 90.0,
+     "leva": 10,
+     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
+     "margine_eur": 9.0,
+     "prezzo_liquidazione": 0.00574162,
+     "liquidata": false
+    }
+   ],
+   "perche_adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,39 €",
+   "ultima_operazione": {
+    "entrata_roma": "2026-12-27 03:00",
+    "uscita_roma": "2026-12-27 03:25",
+    "lato": "short",
+    "mercato": "BIGTIME_USDT",
+    "pct_dopo_costi": "-10.0000",
+    "conto_pct_dopo_costi": "-10.0000",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+   },
    "riga_gara": {
     "id": "v_bull_leva10",
     "nome": "Bot Scalping The Bull, leva 10 prudente",
@@ -171,12 +378,26 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 100.0,
-    "rendimento": 0.0,
-    "pesi": {},
-    "n_ordini": 0,
-    "ultimo_ordine": null,
-    "costi": 0,
+    "valore": 90.3931,
+    "rendimento": -0.096069,
+    "pesi": {
+     "BIGTIME_USDT": -1.0
+    },
+    "n_ordini": 3,
+    "ultimo_ordine": {
+     "tempo": 1798338300,
+     "mercato": "BIGTIME_USDT",
+     "lato": "vendi",
+     "prezzo": 0.005366,
+     "importo_eur": 90.0,
+     "costo_eur": 0.1395,
+     "peso_prima": 0.0,
+     "peso_dopo": -1.0,
+     "conto_eur": 90.0,
+     "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe",
+     "cosa": "Va short su BIGTIME (0 → 100%)"
+    },
+    "costi": 3.1395,
     "curva": [
      [
       1798240200,
@@ -191,21 +412,124 @@
       0.0
      ],
      [
-      1798336800,
-      0.0
+      1798338900,
+      -0.0961
      ]
     ],
-    "ordini_recenti": [],
-    "operazioni": [],
-    "giri": [],
+    "ordini_recenti": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 100.0,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su BIGTIME (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.00532646,
+      "eur": 100.0,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.005366,
+      "eur": 90.0,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su BIGTIME (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+     }
+    ],
+    "operazioni": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 100.0,
+      "costo": 1.5,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su BIGTIME (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.00532646,
+      "eur": 100.0,
+      "costo": 1.5,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.005366,
+      "eur": 90.0,
+      "costo": 0.1395,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su BIGTIME (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,005366. Voto più alto di 99,9 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 10,4% fino allo stop, candele con ombre lunghe"
+     }
+    ],
+    "giri": [
+     {
+      "m": "BIGTIME_USDT",
+      "v": -1,
+      "te": 1798336800,
+      "pe": 0.004978,
+      "tu": 1798338300,
+      "pu": 0.00532646,
+      "eur": 100.0,
+      "n": 2,
+      "lordo": -7.0,
+      "costi": 3.0,
+      "swap": 0.0,
+      "netto": -10.0,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     }
+    ],
     "racconto": {
-     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798336800,
+     "adesso": "Tiene il short su BIGTIME dal 2026-12-27 03:25 a 0,005366, adesso 0,39 €",
+     "deciso_il": 1798338900,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1114,
-     "con_ordine": 0,
-     "senza_ordine": 1114,
-     "giornale": []
+     "decisioni": 1134,
+     "con_ordine": 3,
+     "senza_ordine": 1131,
+     "giornale": [
+      {
+       "t": 1798338600,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798337100,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      }
+     ]
     }
    }
   },
@@ -217,19 +541,27 @@
    "nome": "Bot Scalping The Bull, leva 10 con tutto il conto",
    "timeframe": "5m e 30m",
    "variante": "leva10_piena",
-   "capitale_eur": 100.0,
-   "risultato_pct": 0.0,
-   "capitale_costi_doppi_eur": 100.0,
-   "operazioni": 0,
+   "capitale_eur": 0.0,
+   "risultato_pct": -100.0,
+   "capitale_costi_doppi_eur": 0.0,
+   "operazioni": 1,
    "vinte": 0,
-   "perse": 0,
-   "liquidazioni": 0,
-   "conto_azzerato": null,
+   "perse": 1,
+   "liquidazioni": 1,
+   "conto_azzerato": "2026-12-27",
    "posizione_adesso": "fuori",
    "posizione": null,
    "posizioni": [],
-   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-   "ultima_operazione": null,
+   "perche_adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
+   "ultima_operazione": {
+    "entrata_roma": "2026-12-27 03:00",
+    "uscita_roma": "2026-12-27 03:25",
+    "lato": "short",
+    "mercato": "BIGTIME_USDT",
+    "pct_dopo_costi": "-10.0000",
+    "conto_pct_dopo_costi": "-100.0000",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+   },
    "riga_gara": {
     "id": "v_bull_leva10_piena",
     "nome": "Bot Scalping The Bull, leva 10 con tutto il conto",
@@ -237,12 +569,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 con tutto il conto a garanzia, una operazione alla volta: è la versione più vicina a come opera lui. Se il prezzo va contro del 7% il conto è finito. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) il conto è finito alla prima operazione; partendo da ognuno dei 30 mesi ha perso 30 volte su 30. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 100.0,
-    "rendimento": 0.0,
+    "valore": 0.0,
+    "rendimento": -1.0,
     "pesi": {},
-    "n_ordini": 0,
-    "ultimo_ordine": null,
-    "costi": 0,
+    "n_ordini": 2,
+    "ultimo_ordine": {
+     "tempo": 1798338300,
+     "mercato": "BIGTIME_USDT",
+     "lato": "compra",
+     "prezzo": 0.00532646,
+     "importo_eur": 1000.0,
+     "costo_eur": 15.0,
+     "peso_prima": -10.0,
+     "peso_dopo": 0.0,
+     "conto_eur": 0.0,
+     "motivo": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265.",
+     "cosa": "Chiude il short su BIGTIME"
+    },
+    "costi": 30.0,
     "curva": [
      [
       1798240200,
@@ -257,25 +601,105 @@
       0.0
      ],
      [
-      1798336800,
-      0.0
+      1798338900,
+      -1.0
      ]
     ],
-    "ordini_recenti": [],
-    "operazioni": [],
-    "giri": [],
+    "ordini_recenti": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 1000.0,
+      "prima": 0.0,
+      "dopo": -10.0,
+      "cosa": "Va short su BIGTIME (0 → 1000%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.00532646,
+      "eur": 1000.0,
+      "prima": -10.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     }
+    ],
+    "operazioni": [
+     {
+      "t": 1798336800,
+      "m": "BIGTIME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.004978,
+      "eur": 1000.0,
+      "costo": 15.0,
+      "prima": 0.0,
+      "dopo": -10.0,
+      "cosa": "Va short su BIGTIME (0 → 1000%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798338300,
+      "m": "BIGTIME_USDT",
+      "lato": "compra",
+      "prezzo": 0.00532646,
+      "eur": 1000.0,
+      "costo": 15.0,
+      "prima": -10.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su BIGTIME",
+      "motivo": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     }
+    ],
+    "giri": [
+     {
+      "m": "BIGTIME_USDT",
+      "v": -1,
+      "te": 1798336800,
+      "pe": 0.004978,
+      "tu": 1798338300,
+      "pu": 0.00532646,
+      "eur": 1000.0,
+      "n": 2,
+      "lordo": -70.0,
+      "costi": 30.0,
+      "swap": 0.0,
+      "netto": -100.0,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,004978. Voto più alto di 99,9 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, traguardo a 5,7%; contro: rischio di 11,4% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "la borsa ha chiuso la posizione: il prezzo è andato contro del 7% e la garanzia è persa, a 0,0053265."
+     }
+    ],
     "racconto": {
-     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798336800,
+     "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
+     "deciso_il": 1798338900,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 1114,
-     "con_ordine": 0,
-     "senza_ordine": 1114,
-     "giornale": []
+     "decisioni": 1134,
+     "con_ordine": 2,
+     "senza_ordine": 1132,
+     "giornale": [
+      {
+       "t": 1798338600,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798337100,
+       "ordini": [
+        "Entra su BIGTIME"
+       ],
+       "motivo": "BIGTIME, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      }
+     ]
     }
    }
   }
  ],
- "richieste": 450,
- "secondi_del_giro": 26.6
+ "richieste": 470,
+ "secondi_del_giro": 27.5
 }
