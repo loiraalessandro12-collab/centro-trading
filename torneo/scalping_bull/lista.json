@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-27 20:40",
+ "aggiornato_utc": "2026-12-27 21:10",
  "lista": [
   {
    "posto": 1,
    "moneta": "BIGTIME",
-   "in_24_ore_pct": 22.2,
-   "scambi_24_ore_usd": 31896974
+   "in_24_ore_pct": 22.32,
+   "scambi_24_ore_usd": 32162173
   },
   {
    "posto": 2,
-   "moneta": "HOME",
-   "in_24_ore_pct": 20.11,
-   "scambi_24_ore_usd": 68469254
+   "moneta": "CORE",
+   "in_24_ore_pct": 20.52,
+   "scambi_24_ore_usd": 8504566
   },
   {
    "posto": 3,
-   "moneta": "CORE",
-   "in_24_ore_pct": 16.5,
-   "scambi_24_ore_usd": 8242891
+   "moneta": "HOME",
+   "in_24_ore_pct": 20.25,
+   "scambi_24_ore_usd": 74659375
   },
   {
    "posto": 4,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 12.58,
-   "scambi_24_ore_usd": 59677192
+   "moneta": "OL",
+   "in_24_ore_pct": 14.54,
+   "scambi_24_ore_usd": 3857113
   },
   {
    "posto": 5,
    "moneta": "SAHARA",
-   "in_24_ore_pct": 11.1,
-   "scambi_24_ore_usd": 24249706
+   "in_24_ore_pct": 11.92,
+   "scambi_24_ore_usd": 24412589
   },
   {
    "posto": 6,
-   "moneta": "PIPPIN",
-   "in_24_ore_pct": 10.11,
-   "scambi_24_ore_usd": 47603051
+   "moneta": "RIVER",
+   "in_24_ore_pct": 10.55,
+   "scambi_24_ore_usd": 63504149
   },
   {
    "posto": 7,
    "moneta": "PUMP",
-   "in_24_ore_pct": 9.2,
-   "scambi_24_ore_usd": 78073708
+   "in_24_ore_pct": 10.52,
+   "scambi_24_ore_usd": 83611356
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -28.03,
-   "scambi_24_ore_usd": 72617487
+   "in_24_ore_pct": -29.02,
+   "scambi_24_ore_usd": 73625064
   }
  ]
 }
