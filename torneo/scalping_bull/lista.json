@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-27 14:55",
+ "aggiornato_utc": "2026-12-27 15:30",
  "lista": [
   {
    "posto": 1,
-   "moneta": "BIGTIME",
-   "in_24_ore_pct": 24.16,
-   "scambi_24_ore_usd": 29358180
+   "moneta": "PIPPIN",
+   "in_24_ore_pct": 26.23,
+   "scambi_24_ore_usd": 16449799
   },
   {
    "posto": 2,
-   "moneta": "SAHARA",
-   "in_24_ore_pct": 18.75,
-   "scambi_24_ore_usd": 19740639
+   "moneta": "BIGTIME",
+   "in_24_ore_pct": 23.07,
+   "scambi_24_ore_usd": 29995407
   },
   {
    "posto": 3,
-   "moneta": "PIPPIN",
-   "in_24_ore_pct": 14.73,
-   "scambi_24_ore_usd": 6834215
+   "moneta": "SAHARA",
+   "in_24_ore_pct": 20.35,
+   "scambi_24_ore_usd": 21990709
   },
   {
    "posto": 4,
    "moneta": "BEAT",
-   "in_24_ore_pct": 14.35,
-   "scambi_24_ore_usd": 14659548
+   "in_24_ore_pct": 17.93,
+   "scambi_24_ore_usd": 15854370
   },
   {
    "posto": 5,
-   "moneta": "STRN",
-   "in_24_ore_pct": 8.74,
-   "scambi_24_ore_usd": 30657457
+   "moneta": "CORE",
+   "in_24_ore_pct": 11.59,
+   "scambi_24_ore_usd": 4764909
   },
   {
    "posto": 6,
-   "moneta": "CASHCAT",
-   "in_24_ore_pct": 7.59,
-   "scambi_24_ore_usd": 8653960
+   "moneta": "STRN",
+   "in_24_ore_pct": 7.64,
+   "scambi_24_ore_usd": 31744806
   },
   {
    "posto": 7,
-   "moneta": "CORE",
-   "in_24_ore_pct": 6.05,
-   "scambi_24_ore_usd": 4132681
+   "moneta": "PIEVERSE",
+   "in_24_ore_pct": 7.21,
+   "scambi_24_ore_usd": 95412409
   },
   {
    "posto": -1,
    "moneta": "TRUTH",
-   "in_24_ore_pct": -28.7,
-   "scambi_24_ore_usd": 6835460
+   "in_24_ore_pct": -21.12,
+   "scambi_24_ore_usd": 6626312
   }
  ]
 }
