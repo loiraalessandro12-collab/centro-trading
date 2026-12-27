@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-27 04:40",
+ "aggiornato_utc": "2026-12-27 05:10",
  "lista": [
   {
    "posto": 1,
    "moneta": "BIGTIME",
-   "in_24_ore_pct": 33.83,
-   "scambi_24_ore_usd": 14567600
+   "in_24_ore_pct": 34.42,
+   "scambi_24_ore_usd": 17531418
   },
   {
    "posto": 2,
-   "moneta": "SAHARA",
-   "in_24_ore_pct": 12.5,
-   "scambi_24_ore_usd": 10658887
+   "moneta": "RLS",
+   "in_24_ore_pct": 11.58,
+   "scambi_24_ore_usd": 4397945
   },
   {
    "posto": 3,
    "moneta": "PIEVERSE",
-   "in_24_ore_pct": 12.1,
-   "scambi_24_ore_usd": 80953786
+   "in_24_ore_pct": 10.92,
+   "scambi_24_ore_usd": 83244185
   },
   {
    "posto": 4,
-   "moneta": "RLS",
-   "in_24_ore_pct": 8.25,
-   "scambi_24_ore_usd": 4284227
+   "moneta": "SAHARA",
+   "in_24_ore_pct": 8.59,
+   "scambi_24_ore_usd": 11849744
   },
   {
    "posto": 5,
-   "moneta": "CNPY",
-   "in_24_ore_pct": 6.43,
-   "scambi_24_ore_usd": 4246369
+   "moneta": "STRN",
+   "in_24_ore_pct": 8.15,
+   "scambi_24_ore_usd": 27950803
   },
   {
    "posto": 6,
-   "moneta": "STRN",
-   "in_24_ore_pct": 6.17,
-   "scambi_24_ore_usd": 27269990
+   "moneta": "CNPY",
+   "in_24_ore_pct": 5.85,
+   "scambi_24_ore_usd": 4246119
   },
   {
    "posto": 7,
    "moneta": "TAO",
-   "in_24_ore_pct": 4.9,
-   "scambi_24_ore_usd": 41678501
+   "in_24_ore_pct": 5.61,
+   "scambi_24_ore_usd": 41667392
   },
   {
    "posto": -1,
    "moneta": "TRUTH",
-   "in_24_ore_pct": -31.38,
-   "scambi_24_ore_usd": 5464048
+   "in_24_ore_pct": -28.62,
+   "scambi_24_ore_usd": 5536078
   }
  ]
 }
