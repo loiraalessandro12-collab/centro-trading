@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-28 04:55",
+ "aggiornato_utc": "2026-12-28 05:30",
  "lista": [
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 27.05,
-   "scambi_24_ore_usd": 95040891
+   "in_24_ore_pct": 27.45,
+   "scambi_24_ore_usd": 101636485
   },
   {
    "posto": 2,
    "moneta": "CORE",
-   "in_24_ore_pct": 15.21,
-   "scambi_24_ore_usd": 12391356
+   "in_24_ore_pct": 17.68,
+   "scambi_24_ore_usd": 12677973
   },
   {
    "posto": 3,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 11.66,
-   "scambi_24_ore_usd": 73158167
+   "moneta": "PIPPIN",
+   "in_24_ore_pct": 12.77,
+   "scambi_24_ore_usd": 54665335
   },
   {
    "posto": 4,
-   "moneta": "PIPPIN",
-   "in_24_ore_pct": 10.66,
-   "scambi_24_ore_usd": 53226819
+   "moneta": "ZIL",
+   "in_24_ore_pct": 10.98,
+   "scambi_24_ore_usd": 4011120
   },
   {
    "posto": 5,
-   "moneta": "BEAT",
-   "in_24_ore_pct": 10.5,
-   "scambi_24_ore_usd": 20587938
+   "moneta": "RIVER",
+   "in_24_ore_pct": 8.16,
+   "scambi_24_ore_usd": 72433286
   },
   {
    "posto": 6,
-   "moneta": "ZIL",
-   "in_24_ore_pct": 10.13,
-   "scambi_24_ore_usd": 3910087
+   "moneta": "CASHCAT",
+   "in_24_ore_pct": 7.31,
+   "scambi_24_ore_usd": 11064600
   },
   {
    "posto": 7,
-   "moneta": "AXIS",
-   "in_24_ore_pct": 9.82,
-   "scambi_24_ore_usd": 4861041
+   "moneta": "SAHARA",
+   "in_24_ore_pct": 6.56,
+   "scambi_24_ore_usd": 21616157
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -20.36,
-   "scambi_24_ore_usd": 66915996
+   "in_24_ore_pct": -23.6,
+   "scambi_24_ore_usd": 66881291
   }
  ]
 }
