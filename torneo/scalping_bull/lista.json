@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-28 21:40",
+ "aggiornato_utc": "2026-12-28 22:10",
  "lista": [
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 44.59,
-   "scambi_24_ore_usd": 374560782
+   "in_24_ore_pct": 50.9,
+   "scambi_24_ore_usd": 381695033
   },
   {
    "posto": 2,
-   "moneta": "INIT",
-   "in_24_ore_pct": 18.36,
-   "scambi_24_ore_usd": 61349859
+   "moneta": "TRUST",
+   "in_24_ore_pct": 15.22,
+   "scambi_24_ore_usd": 47647229
   },
   {
    "posto": 3,
-   "moneta": "TRUST",
-   "in_24_ore_pct": 16.63,
-   "scambi_24_ore_usd": 47513878
+   "moneta": "INIT",
+   "in_24_ore_pct": 14.72,
+   "scambi_24_ore_usd": 54112127
   },
   {
    "posto": 4,
-   "moneta": "H",
-   "in_24_ore_pct": 15.41,
-   "scambi_24_ore_usd": 18099337
+   "moneta": "VVV",
+   "in_24_ore_pct": 13.46,
+   "scambi_24_ore_usd": 41087101
   },
   {
    "posto": 5,
-   "moneta": "CORE",
-   "in_24_ore_pct": 15.41,
-   "scambi_24_ore_usd": 16643873
+   "moneta": "H",
+   "in_24_ore_pct": 11.74,
+   "scambi_24_ore_usd": 18440360
   },
   {
    "posto": 6,
-   "moneta": "VVV",
-   "in_24_ore_pct": 10.07,
-   "scambi_24_ore_usd": 39133264
+   "moneta": "BARD",
+   "in_24_ore_pct": 8.38,
+   "scambi_24_ore_usd": 3847601
   },
   {
    "posto": 7,
-   "moneta": "AXIS",
-   "in_24_ore_pct": 8.47,
-   "scambi_24_ore_usd": 6999469
+   "moneta": "CORE",
+   "in_24_ore_pct": 7.89,
+   "scambi_24_ore_usd": 16036244
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -19.99,
-   "scambi_24_ore_usd": 75962189
+   "in_24_ore_pct": -19.86,
+   "scambi_24_ore_usd": 75222086
   }
  ]
 }
