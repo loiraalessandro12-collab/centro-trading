@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-28 04:25",
- "aggiornato_roma": "2026-12-28 05:25",
+ "aggiornato_utc": "2026-12-28 04:55",
+ "aggiornato_roma": "2026-12-28 05:55",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -73,7 +73,7 @@
   "con_posizione_aperta": 0,
   "operazioni_chiuse": 7,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 2350,
+  "occasioni_guardate": 2366,
   "occasioni_buone": 4
  },
  "combinazioni": [
@@ -149,7 +149,7 @@
       -0.0255
      ],
      [
-      1798431900,
+      1798433700,
       -0.0212
      ]
     ],
@@ -347,11 +347,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798431900,
+     "deciso_il": 1798433700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2350,
+     "decisioni": 2366,
      "con_ordine": 6,
-     "senza_ordine": 2344,
+     "senza_ordine": 2360,
      "giornale": [
       {
        "t": 1798425000,
@@ -455,7 +455,7 @@
       -0.1025
      ],
      [
-      1798431900,
+      1798433700,
       -0.0862
      ]
     ],
@@ -653,11 +653,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798431900,
+     "deciso_il": 1798433700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2350,
+     "decisioni": 2366,
      "con_ordine": 6,
-     "senza_ordine": 2344,
+     "senza_ordine": 2360,
      "giornale": [
       {
        "t": 1798425000,
@@ -761,7 +761,7 @@
       -1.0
      ],
      [
-      1798431900,
+      1798433700,
       -1.0
      ]
     ],
@@ -835,11 +835,11 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798431900,
+     "deciso_il": 1798433700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2350,
+     "decisioni": 2366,
      "con_ordine": 2,
-     "senza_ordine": 2348,
+     "senza_ordine": 2364,
      "giornale": [
       {
        "t": 1798425000,
@@ -873,5 +873,5 @@
   }
  ],
  "richieste": 492,
- "secondi_del_giro": 28.7
+ "secondi_del_giro": 29.3
 }
