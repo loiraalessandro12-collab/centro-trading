@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-28 11:45",
+ "aggiornato_utc": "2026-12-28 12:15",
  "lista": [
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 32.92,
-   "scambi_24_ore_usd": 148801886
+   "in_24_ore_pct": 52.83,
+   "scambi_24_ore_usd": 191227830
   },
   {
    "posto": 2,
    "moneta": "TRUST",
-   "in_24_ore_pct": 32.7,
-   "scambi_24_ore_usd": 25002301
+   "in_24_ore_pct": 24.14,
+   "scambi_24_ore_usd": 33223732
   },
   {
    "posto": 3,
-   "moneta": "CORE",
-   "in_24_ore_pct": 13.18,
-   "scambi_24_ore_usd": 15231732
+   "moneta": "RIVER",
+   "in_24_ore_pct": 12.84,
+   "scambi_24_ore_usd": 83931260
   },
   {
    "posto": 4,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 9.74,
-   "scambi_24_ore_usd": 76445024
+   "moneta": "CORE",
+   "in_24_ore_pct": 10.34,
+   "scambi_24_ore_usd": 15709280
   },
   {
    "posto": 5,
    "moneta": "AXIS",
-   "in_24_ore_pct": 5.99,
-   "scambi_24_ore_usd": 6112075
+   "in_24_ore_pct": 5.13,
+   "scambi_24_ore_usd": 6110077
   },
   {
    "posto": 6,
    "moneta": "ZIL",
-   "in_24_ore_pct": 1.6,
-   "scambi_24_ore_usd": 5103802
+   "in_24_ore_pct": 1.95,
+   "scambi_24_ore_usd": 5162259
   },
   {
    "posto": 7,
-   "moneta": "SAHARA",
-   "in_24_ore_pct": 0.88,
-   "scambi_24_ore_usd": 18376256
+   "moneta": "OKB",
+   "in_24_ore_pct": 1.43,
+   "scambi_24_ore_usd": 17815437
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -18.94,
-   "scambi_24_ore_usd": 77149477
+   "in_24_ore_pct": -19.24,
+   "scambi_24_ore_usd": 75770898
   }
  ]
 }
