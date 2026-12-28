@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-28 12:45",
- "aggiornato_roma": "2026-12-28 13:45",
+ "aggiornato_utc": "2026-12-28 13:20",
+ "aggiornato_roma": "2026-12-28 14:20",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,64 +17,64 @@
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 52.83,
-   "scambi_24_ore_usd": 191227830
+   "in_24_ore_pct": 54.66,
+   "scambi_24_ore_usd": 209959975
   },
   {
    "posto": 2,
    "moneta": "TRUST",
-   "in_24_ore_pct": 24.14,
-   "scambi_24_ore_usd": 33223732
+   "in_24_ore_pct": 17.99,
+   "scambi_24_ore_usd": 40804782
   },
   {
    "posto": 3,
    "moneta": "RIVER",
-   "in_24_ore_pct": 12.84,
-   "scambi_24_ore_usd": 83931260
+   "in_24_ore_pct": 14.23,
+   "scambi_24_ore_usd": 87981800
   },
   {
    "posto": 4,
    "moneta": "CORE",
-   "in_24_ore_pct": 10.34,
-   "scambi_24_ore_usd": 15709280
+   "in_24_ore_pct": 10.35,
+   "scambi_24_ore_usd": 15852302
   },
   {
    "posto": 5,
    "moneta": "AXIS",
-   "in_24_ore_pct": 5.13,
-   "scambi_24_ore_usd": 6110077
+   "in_24_ore_pct": 4.48,
+   "scambi_24_ore_usd": 6267404
   },
   {
    "posto": 6,
-   "moneta": "ZIL",
-   "in_24_ore_pct": 1.95,
-   "scambi_24_ore_usd": 5162259
+   "moneta": "OKB",
+   "in_24_ore_pct": 1.8,
+   "scambi_24_ore_usd": 19493076
   },
   {
    "posto": 7,
-   "moneta": "OKB",
-   "in_24_ore_pct": 1.43,
-   "scambi_24_ore_usd": 17815437
+   "moneta": "VVV",
+   "in_24_ore_pct": 0.92,
+   "scambi_24_ore_usd": 20966909
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -19.24,
-   "scambi_24_ore_usd": 75770898
+   "in_24_ore_pct": -16.44,
+   "scambi_24_ore_usd": 76677407
   }
  ],
  "controllo_operazioni_chiuse": {
   "ok": true,
-  "operazioni_controllate": 26,
+  "operazioni_controllate": 30,
   "differenze": []
  },
  "riepilogo": {
   "combinazioni": 3,
   "con_posizione_aperta": 0,
-  "operazioni_chiuse": 13,
+  "operazioni_chiuse": 15,
   "operazioni_nuove_in_questo_giro": 4,
-  "occasioni_guardate": 2750,
-  "occasioni_buone": 7
+  "occasioni_guardate": 2771,
+  "occasioni_buone": 8
  },
  "combinazioni": [
   {
@@ -85,12 +85,12 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 97.9977,
-   "risultato_pct": -2.0023,
-   "capitale_costi_doppi_eur": 97.7027,
-   "operazioni": 6,
+   "capitale_eur": 97.5693,
+   "risultato_pct": -2.4307,
+   "capitale_costi_doppi_eur": 97.2082,
+   "operazioni": 7,
    "vinte": 3,
-   "perse": 3,
+   "perse": 4,
    "liquidazioni": 0,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -98,13 +98,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-28 13:15",
-    "uscita_roma": "2026-12-28 13:25",
+    "entrata_roma": "2026-12-28 14:00",
+    "uscita_roma": "2026-12-28 14:05",
     "lato": "long",
-    "mercato": "TRUST_USDT",
-    "pct_dopo_costi": "0.0124",
-    "conto_pct_dopo_costi": "0.0019",
-    "perche": "ENTRATA: Ombra sulla media a 5 minuti: compro a 0,10531. Voto più alto di 99,5 occasioni su 100; a favore: candele da 4,3% in media, figura che in passato è andata meglio delle altre, in lista da 4 ore; contro: rischio di 8,2% fino allo stop, traguardo a 16,3%. USCITA: era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+    "mercato": "HOME_USDT",
+    "pct_dopo_costi": "-1.9402",
+    "conto_pct_dopo_costi": "-0.4372",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore. USCITA: una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -113,24 +113,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 97.997696,
-    "rendimento": -0.020023,
+    "valore": 97.569271,
+    "rendimento": -0.024307,
     "pesi": {},
-    "n_ordini": 12,
+    "n_ordini": 14,
     "ultimo_ordine": {
-     "tempo": 1798460700,
-     "mercato": "TRUST_USDT",
+     "tempo": 1798463100,
+     "mercato": "HOME_USDT",
      "lato": "vendi",
-     "prezzo": 0.10565,
-     "importo_eur": 15.2,
-     "costo_eur": 0.0236,
-     "peso_prima": 0.155,
+     "prezzo": 0.011862,
+     "importo_eur": 22.08,
+     "costo_eur": 0.0338,
+     "peso_prima": 0.225,
      "peso_dopo": 0.0,
-     "conto_eur": 97.9977,
-     "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565.",
-     "cosa": "Chiude il long su TRUST"
+     "conto_eur": 97.5693,
+     "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862.",
+     "cosa": "Chiude il long su HOME"
     },
-    "costi": 0.2946,
+    "costi": 0.3622,
     "curva": [
      [
       1798240200,
@@ -149,8 +149,8 @@
       -0.0255
      ],
      [
-      1798461900,
-      -0.02
+      1798464000,
+      -0.0243
      ]
     ],
     "ordini_recenti": [
@@ -285,6 +285,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il long su TRUST",
       "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "t": 1798462800,
+      "m": "HOME_USDT",
+      "lato": "compra",
+      "prezzo": 0.012059,
+      "eur": 22.08,
+      "prima": 0.0,
+      "dopo": 0.225,
+      "cosa": "Va long su HOME (0 → 22%)",
+      "motivo": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore"
+     },
+     {
+      "t": 1798463100,
+      "m": "HOME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.011862,
+      "eur": 22.08,
+      "prima": 0.225,
+      "dopo": 0.0,
+      "cosa": "Chiude il long su HOME",
+      "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "operazioni": [
@@ -431,6 +453,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il long su TRUST",
       "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "t": 1798462800,
+      "m": "HOME_USDT",
+      "lato": "compra",
+      "prezzo": 0.012059,
+      "eur": 22.08,
+      "costo": 0.0338,
+      "prima": 0.0,
+      "dopo": 0.225,
+      "cosa": "Va long su HOME (0 → 22%)",
+      "motivo": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore"
+     },
+     {
+      "t": 1798463100,
+      "m": "HOME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.011862,
+      "eur": 22.08,
+      "costo": 0.0338,
+      "prima": 0.225,
+      "dopo": 0.0,
+      "cosa": "Chiude il long su HOME",
+      "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "giri": [
@@ -529,16 +575,39 @@
       "netto": 0.0019,
       "me": "Ombra sulla media a 5 minuti: compro a 0,10531. Voto più alto di 99,5 occasioni su 100; a favore: candele da 4,3% in media, figura che in passato è andata meglio delle altre, in lista da 4 ore; contro: rischio di 8,2% fino allo stop, traguardo a 16,3%",
       "mu": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "m": "HOME_USDT",
+      "v": 1,
+      "te": 1798462800,
+      "pe": 0.012059,
+      "tu": 1798463100,
+      "pu": 0.011862,
+      "eur": 22.08,
+      "n": 2,
+      "lordo": -0.3607,
+      "costi": 0.0677,
+      "swap": 0.0,
+      "netto": -0.4284,
+      "me": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore",
+      "mu": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798461900,
+     "deciso_il": 1798464000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2750,
-     "con_ordine": 12,
-     "senza_ordine": 2738,
+     "decisioni": 2771,
+     "con_ordine": 14,
+     "senza_ordine": 2757,
      "giornale": [
+      {
+       "t": 1798463100,
+       "ordini": [
+        "Entra su HOME"
+       ],
+       "motivo": "HOME, «Terzo tocco» al rialzo a 5 minuti: entra"
+      },
       {
        "t": 1798460400,
        "ordini": [
@@ -598,12 +667,12 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 91.741,
-   "risultato_pct": -8.259,
-   "capitale_costi_doppi_eur": 90.5674,
-   "operazioni": 6,
+   "capitale_eur": 89.9611,
+   "risultato_pct": -10.0389,
+   "capitale_costi_doppi_eur": 88.5329,
+   "operazioni": 7,
    "vinte": 3,
-   "perse": 3,
+   "perse": 4,
    "liquidazioni": 1,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -611,13 +680,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-28 13:15",
-    "uscita_roma": "2026-12-28 13:25",
+    "entrata_roma": "2026-12-28 14:00",
+    "uscita_roma": "2026-12-28 14:05",
     "lato": "long",
-    "mercato": "TRUST_USDT",
-    "pct_dopo_costi": "0.0124",
-    "conto_pct_dopo_costi": "0.0124",
-    "perche": "ENTRATA: Ombra sulla media a 5 minuti: compro a 0,10531. Voto più alto di 99,5 occasioni su 100; a favore: candele da 4,3% in media, figura che in passato è andata meglio delle altre, in lista da 4 ore; contro: rischio di 8,2% fino allo stop, traguardo a 16,3%. USCITA: era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+    "mercato": "HOME_USDT",
+    "pct_dopo_costi": "-1.9402",
+    "conto_pct_dopo_costi": "-1.9402",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore. USCITA: una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -626,24 +695,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 91.741028,
-    "rendimento": -0.08259,
+    "valore": 89.961095,
+    "rendimento": -0.100389,
     "pesi": {},
-    "n_ordini": 12,
+    "n_ordini": 14,
     "ultimo_ordine": {
-     "tempo": 1798460700,
-     "mercato": "TRUST_USDT",
+     "tempo": 1798463100,
+     "mercato": "HOME_USDT",
      "lato": "vendi",
-     "prezzo": 0.10565,
-     "importo_eur": 91.73,
-     "costo_eur": 0.1424,
+     "prezzo": 0.011862,
+     "importo_eur": 91.74,
+     "costo_eur": 0.1406,
      "peso_prima": 1.0,
      "peso_dopo": 0.0,
-     "conto_eur": 91.741,
-     "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565.",
-     "cosa": "Chiude il long su TRUST"
+     "conto_eur": 89.9611,
+     "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862.",
+     "cosa": "Chiude il long su HOME"
     },
-    "costi": 4.1676,
+    "costi": 4.4488,
     "curva": [
      [
       1798240200,
@@ -662,8 +731,8 @@
       -0.1025
      ],
      [
-      1798461900,
-      -0.0826
+      1798464000,
+      -0.1004
      ]
     ],
     "ordini_recenti": [
@@ -798,6 +867,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il long su TRUST",
       "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "t": 1798462800,
+      "m": "HOME_USDT",
+      "lato": "compra",
+      "prezzo": 0.012059,
+      "eur": 91.74,
+      "prima": 0.0,
+      "dopo": 1.0,
+      "cosa": "Va long su HOME (0 → 100%)",
+      "motivo": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore"
+     },
+     {
+      "t": 1798463100,
+      "m": "HOME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.011862,
+      "eur": 91.74,
+      "prima": 1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il long su HOME",
+      "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "operazioni": [
@@ -944,6 +1035,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il long su TRUST",
       "motivo": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "t": 1798462800,
+      "m": "HOME_USDT",
+      "lato": "compra",
+      "prezzo": 0.012059,
+      "eur": 91.74,
+      "costo": 0.1406,
+      "prima": 0.0,
+      "dopo": 1.0,
+      "cosa": "Va long su HOME (0 → 100%)",
+      "motivo": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore"
+     },
+     {
+      "t": 1798463100,
+      "m": "HOME_USDT",
+      "lato": "vendi",
+      "prezzo": 0.011862,
+      "eur": 91.74,
+      "costo": 0.1406,
+      "prima": 1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il long su HOME",
+      "motivo": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "giri": [
@@ -1042,16 +1157,39 @@
       "netto": 0.0114,
       "me": "Ombra sulla media a 5 minuti: compro a 0,10531. Voto più alto di 99,5 occasioni su 100; a favore: candele da 4,3% in media, figura che in passato è andata meglio delle altre, in lista da 4 ore; contro: rischio di 8,2% fino allo stop, traguardo a 16,3%",
       "mu": "era in guadagno e la candela si è fermata: la spinta è stanca, a 0,10565."
+     },
+     {
+      "m": "HOME_USDT",
+      "v": 1,
+      "te": 1798462800,
+      "pe": 0.012059,
+      "tu": 1798463100,
+      "pu": 0.011862,
+      "eur": 91.74,
+      "n": 2,
+      "lordo": -1.4987,
+      "costi": 0.2812,
+      "swap": 0.0,
+      "netto": -1.7799,
+      "me": "Terzo tocco a 5 minuti: compro a 0,012059. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, +54,7% in 24 ore; contro: figura pronta da 4 candele, Bitcoin -3,0% in 24 ore",
+      "mu": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 0,011862."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798461900,
+     "deciso_il": 1798464000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2750,
-     "con_ordine": 12,
-     "senza_ordine": 2738,
+     "decisioni": 2771,
+     "con_ordine": 14,
+     "senza_ordine": 2757,
      "giornale": [
+      {
+       "t": 1798463100,
+       "ordini": [
+        "Entra su HOME"
+       ],
+       "motivo": "HOME, «Terzo tocco» al rialzo a 5 minuti: entra"
+      },
       {
        "t": 1798460400,
        "ordini": [
@@ -1175,7 +1313,7 @@
       -1.0
      ],
      [
-      1798461900,
+      1798464000,
       -1.0
      ]
     ],
@@ -1249,12 +1387,19 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798461900,
+     "deciso_il": 1798464000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 2750,
+     "decisioni": 2771,
      "con_ordine": 2,
-     "senza_ordine": 2748,
+     "senza_ordine": 2769,
      "giornale": [
+      {
+       "t": 1798463100,
+       "ordini": [
+        "Entra su HOME"
+       ],
+       "motivo": "HOME, «Terzo tocco» al rialzo a 5 minuti: entra"
+      },
       {
        "t": 1798460400,
        "ordini": [
@@ -1307,6 +1452,6 @@
    }
   }
  ],
- "richieste": 507,
- "secondi_del_giro": 29.7
+ "richieste": 527,
+ "secondi_del_giro": 30.4
 }
