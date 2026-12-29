@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-29 18:30",
+ "aggiornato_utc": "2026-12-29 19:00",
  "lista": [
   {
    "posto": 1,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 14.44,
-   "scambi_24_ore_usd": 85640321
+   "moneta": "EDEN",
+   "in_24_ore_pct": 18.41,
+   "scambi_24_ore_usd": 24968114
   },
   {
    "posto": 2,
-   "moneta": "EDEN",
-   "in_24_ore_pct": 14.31,
-   "scambi_24_ore_usd": 24535908
+   "moneta": "BASED",
+   "in_24_ore_pct": 15.01,
+   "scambi_24_ore_usd": 9486208
   },
   {
    "posto": 3,
    "moneta": "GRASS",
-   "in_24_ore_pct": 12.44,
-   "scambi_24_ore_usd": 8934493
+   "in_24_ore_pct": 13.77,
+   "scambi_24_ore_usd": 9211711
   },
   {
    "posto": 4,
-   "moneta": "ALGO",
-   "in_24_ore_pct": 10.57,
-   "scambi_24_ore_usd": 12927364
+   "moneta": "RIVER",
+   "in_24_ore_pct": 11.38,
+   "scambi_24_ore_usd": 86267753
   },
   {
    "posto": 5,
    "moneta": "STRK",
-   "in_24_ore_pct": 10.51,
-   "scambi_24_ore_usd": 189142095
+   "in_24_ore_pct": 11.24,
+   "scambi_24_ore_usd": 195159960
   },
   {
    "posto": 6,
    "moneta": "MMT",
-   "in_24_ore_pct": 9.16,
-   "scambi_24_ore_usd": 12684117
+   "in_24_ore_pct": 9.39,
+   "scambi_24_ore_usd": 13208393
   },
   {
    "posto": 7,
-   "moneta": "ZEC",
-   "in_24_ore_pct": 8.94,
-   "scambi_24_ore_usd": 1441403932
+   "moneta": "KMNO",
+   "in_24_ore_pct": 9.24,
+   "scambi_24_ore_usd": 24737992
   },
   {
    "posto": -1,
    "moneta": "TRUST",
-   "in_24_ore_pct": -20.36,
-   "scambi_24_ore_usd": 26323689
+   "in_24_ore_pct": -19.96,
+   "scambi_24_ore_usd": 26489873
   }
  ]
 }
