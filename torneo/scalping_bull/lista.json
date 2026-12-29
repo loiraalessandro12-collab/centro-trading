@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-29 07:50",
+ "aggiornato_utc": "2026-12-29 08:25",
  "lista": [
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 42.78,
-   "scambi_24_ore_usd": 420132842
+   "in_24_ore_pct": 41.71,
+   "scambi_24_ore_usd": 417645705
   },
   {
    "posto": 2,
    "moneta": "KMNO",
-   "in_24_ore_pct": 25.5,
-   "scambi_24_ore_usd": 11166920
+   "in_24_ore_pct": 21.88,
+   "scambi_24_ore_usd": 14369037
   },
   {
    "posto": 3,
    "moneta": "AKE",
-   "in_24_ore_pct": 20.9,
-   "scambi_24_ore_usd": 11038383
+   "in_24_ore_pct": 20.37,
+   "scambi_24_ore_usd": 11324016
   },
   {
    "posto": 4,
    "moneta": "H",
-   "in_24_ore_pct": 18.97,
-   "scambi_24_ore_usd": 21428863
+   "in_24_ore_pct": 19.53,
+   "scambi_24_ore_usd": 21505842
   },
   {
    "posto": 5,
-   "moneta": "VVV",
-   "in_24_ore_pct": 16.17,
-   "scambi_24_ore_usd": 46814148
+   "moneta": "FOGO",
+   "in_24_ore_pct": 17.41,
+   "scambi_24_ore_usd": 4131427
   },
   {
    "posto": 6,
-   "moneta": "PUMP",
-   "in_24_ore_pct": 14.72,
-   "scambi_24_ore_usd": 102132983
+   "moneta": "VVV",
+   "in_24_ore_pct": 17.1,
+   "scambi_24_ore_usd": 47790442
   },
   {
    "posto": 7,
-   "moneta": "ZRX",
-   "in_24_ore_pct": 14.21,
-   "scambi_24_ore_usd": 7563250
+   "moneta": "TRUST",
+   "in_24_ore_pct": 17.08,
+   "scambi_24_ore_usd": 49732294
   },
   {
    "posto": -1,
-   "moneta": "BTW",
-   "in_24_ore_pct": -11.0,
-   "scambi_24_ore_usd": 127452029
+   "moneta": "SAHARA",
+   "in_24_ore_pct": -8.89,
+   "scambi_24_ore_usd": 4036492
   }
  ]
 }
