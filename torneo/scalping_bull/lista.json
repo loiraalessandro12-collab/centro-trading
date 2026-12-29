@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-29 17:55",
+ "aggiornato_utc": "2026-12-29 18:30",
  "lista": [
   {
    "posto": 1,
-   "moneta": "HOME",
-   "in_24_ore_pct": 19.68,
-   "scambi_24_ore_usd": 388677099
+   "moneta": "RIVER",
+   "in_24_ore_pct": 14.44,
+   "scambi_24_ore_usd": 85640321
   },
   {
    "posto": 2,
-   "moneta": "GRASS",
-   "in_24_ore_pct": 13.86,
-   "scambi_24_ore_usd": 8340844
+   "moneta": "EDEN",
+   "in_24_ore_pct": 14.31,
+   "scambi_24_ore_usd": 24535908
   },
   {
    "posto": 3,
-   "moneta": "CC",
-   "in_24_ore_pct": 13.18,
-   "scambi_24_ore_usd": 9031310
+   "moneta": "GRASS",
+   "in_24_ore_pct": 12.44,
+   "scambi_24_ore_usd": 8934493
   },
   {
    "posto": 4,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 11.55,
-   "scambi_24_ore_usd": 83937265
+   "moneta": "ALGO",
+   "in_24_ore_pct": 10.57,
+   "scambi_24_ore_usd": 12927364
   },
   {
    "posto": 5,
-   "moneta": "EDEN",
-   "in_24_ore_pct": 10.24,
-   "scambi_24_ore_usd": 24052334
+   "moneta": "STRK",
+   "in_24_ore_pct": 10.51,
+   "scambi_24_ore_usd": 189142095
   },
   {
    "posto": 6,
-   "moneta": "PIEVERSE",
-   "in_24_ore_pct": 9.52,
-   "scambi_24_ore_usd": 46648385
+   "moneta": "MMT",
+   "in_24_ore_pct": 9.16,
+   "scambi_24_ore_usd": 12684117
   },
   {
    "posto": 7,
-   "moneta": "PUMP",
-   "in_24_ore_pct": 9.31,
-   "scambi_24_ore_usd": 114456375
+   "moneta": "ZEC",
+   "in_24_ore_pct": 8.94,
+   "scambi_24_ore_usd": 1441403932
   },
   {
    "posto": -1,
    "moneta": "TRUST",
-   "in_24_ore_pct": -20.57,
-   "scambi_24_ore_usd": 24544396
+   "in_24_ore_pct": -20.36,
+   "scambi_24_ore_usd": 26323689
   }
  ]
 }
