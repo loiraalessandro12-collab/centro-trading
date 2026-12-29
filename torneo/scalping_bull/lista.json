@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-29 12:35",
+ "aggiornato_utc": "2026-12-29 13:10",
  "lista": [
   {
    "posto": 1,
-   "moneta": "HOME",
-   "in_24_ore_pct": 18.93,
-   "scambi_24_ore_usd": 373384113
+   "moneta": "FOGO",
+   "in_24_ore_pct": 20.17,
+   "scambi_24_ore_usd": 5500196
   },
   {
    "posto": 2,
-   "moneta": "VVV",
-   "in_24_ore_pct": 18.4,
-   "scambi_24_ore_usd": 58791516
+   "moneta": "HOME",
+   "in_24_ore_pct": 20.08,
+   "scambi_24_ore_usd": 364692671
   },
   {
    "posto": 3,
-   "moneta": "FOGO",
-   "in_24_ore_pct": 16.08,
-   "scambi_24_ore_usd": 4753006
+   "moneta": "VVV",
+   "in_24_ore_pct": 19.28,
+   "scambi_24_ore_usd": 61691585
   },
   {
    "posto": 4,
-   "moneta": "MEME",
-   "in_24_ore_pct": 14.67,
-   "scambi_24_ore_usd": 13575424
+   "moneta": "EDEN",
+   "in_24_ore_pct": 14.06,
+   "scambi_24_ore_usd": 14529436
   },
   {
    "posto": 5,
-   "moneta": "CORE",
-   "in_24_ore_pct": 14.3,
-   "scambi_24_ore_usd": 10810793
+   "moneta": "MEME",
+   "in_24_ore_pct": 10.7,
+   "scambi_24_ore_usd": 16915436
   },
   {
    "posto": 6,
-   "moneta": "PUMP",
-   "in_24_ore_pct": 12.6,
-   "scambi_24_ore_usd": 104997946
+   "moneta": "CC",
+   "in_24_ore_pct": 10.3,
+   "scambi_24_ore_usd": 9394970
   },
   {
    "posto": 7,
-   "moneta": "CC",
-   "in_24_ore_pct": 11.52,
-   "scambi_24_ore_usd": 8150991
+   "moneta": "CORE",
+   "in_24_ore_pct": 10.27,
+   "scambi_24_ore_usd": 10700397
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -15.81,
-   "scambi_24_ore_usd": 144821489
+   "in_24_ore_pct": -17.56,
+   "scambi_24_ore_usd": 144911392
   }
  ]
 }
