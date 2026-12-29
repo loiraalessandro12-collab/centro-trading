@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-29 09:25",
+ "aggiornato_utc": "2026-12-29 10:00",
  "lista": [
   {
    "posto": 1,
    "moneta": "HOME",
-   "in_24_ore_pct": 32.17,
-   "scambi_24_ore_usd": 413792340
+   "in_24_ore_pct": 35.8,
+   "scambi_24_ore_usd": 413908485
   },
   {
    "posto": 2,
    "moneta": "AKE",
-   "in_24_ore_pct": 21.17,
-   "scambi_24_ore_usd": 11603039
+   "in_24_ore_pct": 18.4,
+   "scambi_24_ore_usd": 12037257
   },
   {
    "posto": 3,
    "moneta": "VVV",
-   "in_24_ore_pct": 18.56,
-   "scambi_24_ore_usd": 51891588
+   "in_24_ore_pct": 18.35,
+   "scambi_24_ore_usd": 54439150
   },
   {
    "posto": 4,
-   "moneta": "H",
-   "in_24_ore_pct": 16.3,
-   "scambi_24_ore_usd": 21652740
+   "moneta": "FOGO",
+   "in_24_ore_pct": 16.77,
+   "scambi_24_ore_usd": 4521376
   },
   {
    "posto": 5,
-   "moneta": "FOGO",
-   "in_24_ore_pct": 15.13,
-   "scambi_24_ore_usd": 4228503
+   "moneta": "MEME",
+   "in_24_ore_pct": 15.67,
+   "scambi_24_ore_usd": 8778379
   },
   {
    "posto": 6,
-   "moneta": "KMNO",
-   "in_24_ore_pct": 15.04,
-   "scambi_24_ore_usd": 18171286
+   "moneta": "PUMP",
+   "in_24_ore_pct": 14.07,
+   "scambi_24_ore_usd": 100788994
   },
   {
    "posto": 7,
-   "moneta": "MEME",
-   "in_24_ore_pct": 13.36,
-   "scambi_24_ore_usd": 7758181
+   "moneta": "KMNO",
+   "in_24_ore_pct": 13.82,
+   "scambi_24_ore_usd": 19641656
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -11.06,
-   "scambi_24_ore_usd": 139103659
+   "in_24_ore_pct": -9.15,
+   "scambi_24_ore_usd": 143010269
   }
  ]
 }
