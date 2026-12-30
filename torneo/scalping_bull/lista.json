@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-30 01:55",
+ "aggiornato_utc": "2026-12-30 02:30",
  "lista": [
   {
    "posto": 1,
-   "moneta": "APR",
-   "in_24_ore_pct": 19.67,
-   "scambi_24_ore_usd": 8303886
+   "moneta": "EDEN",
+   "in_24_ore_pct": 18.58,
+   "scambi_24_ore_usd": 26272073
   },
   {
    "posto": 2,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 16.95,
-   "scambi_24_ore_usd": 95671607
+   "moneta": "HOME",
+   "in_24_ore_pct": 17.6,
+   "scambi_24_ore_usd": 263243551
   },
   {
    "posto": 3,
-   "moneta": "EDEN",
-   "in_24_ore_pct": 16.21,
-   "scambi_24_ore_usd": 26020016
+   "moneta": "RIVER",
+   "in_24_ore_pct": 13.93,
+   "scambi_24_ore_usd": 96752401
   },
   {
    "posto": 4,
-   "moneta": "GRASS",
-   "in_24_ore_pct": 14.63,
-   "scambi_24_ore_usd": 10073595
+   "moneta": "ZAMA",
+   "in_24_ore_pct": 13.02,
+   "scambi_24_ore_usd": 4275214
   },
   {
    "posto": 5,
-   "moneta": "BARD",
-   "in_24_ore_pct": 13.62,
-   "scambi_24_ore_usd": 9162340
+   "moneta": "GRASS",
+   "in_24_ore_pct": 12.21,
+   "scambi_24_ore_usd": 10145522
   },
   {
    "posto": 6,
-   "moneta": "STRK",
-   "in_24_ore_pct": 9.54,
-   "scambi_24_ore_usd": 198124328
+   "moneta": "APR",
+   "in_24_ore_pct": 11.68,
+   "scambi_24_ore_usd": 10336434
   },
   {
    "posto": 7,
-   "moneta": "MEME",
-   "in_24_ore_pct": 9.28,
-   "scambi_24_ore_usd": 16311453
+   "moneta": "STRK",
+   "in_24_ore_pct": 11.41,
+   "scambi_24_ore_usd": 201585403
   },
   {
    "posto": -1,
-   "moneta": "TRUST",
-   "in_24_ore_pct": -24.21,
-   "scambi_24_ore_usd": 27317475
+   "moneta": "BTW",
+   "in_24_ore_pct": -29.73,
+   "scambi_24_ore_usd": 133895698
   }
  ]
 }
