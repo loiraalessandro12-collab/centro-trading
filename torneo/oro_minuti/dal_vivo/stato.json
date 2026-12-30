@@ -1,12 +1,12 @@
 {
  "nota": "SOLDI FINTI. Simulazione della gara al minuto sull'oro: nessuna strategia garantisce un guadagno.",
- "aggiornato_utc": "2026-12-30 21:18",
- "aggiornato_roma": "2026-12-30 22:18",
- "ultima_candela_utc": "2026-12-30 21:17",
- "ultima_candela_roma": "2026-12-30 22:17",
+ "aggiornato_utc": "2026-12-30 21:50",
+ "aggiornato_roma": "2026-12-30 22:50",
+ "ultima_candela_utc": "2026-12-30 21:41",
+ "ultima_candela_roma": "2026-12-30 22:41",
  "ultima_candela_fonte": "kraken",
- "ultimo_prezzo": 3506.92,
- "ultimo_minuto_visto_utc": "2026-12-30 21:17",
+ "ultimo_prezzo": 3507.99,
+ "ultimo_minuto_visto_utc": "2026-12-30 21:49",
  "partenza": {
   "giorno_di_borsa": "2026-12-15",
   "dal_utc": "2026-12-14 22:00",
@@ -19,7 +19,7 @@
   "storico_iniziale": "Binance PAXG/USDT, candele da 1 minuto (solo per far partire gli indicatori)",
   "minuti_salvati": {
    "binance": 42887,
-   "kraken": 6981
+   "kraken": 6991
   },
   "differenza_binance_kraken": {
    "minuti_in_comune": 283,
@@ -36,16 +36,16 @@
   }
  },
  "kraken": {
-  "richiesta_utc": "2026-12-30 21:18",
+  "richiesta_utc": "2026-12-30 21:50",
   "esito": "ok",
   "candele_ricevute": 33,
-  "senza_scambi": 16,
-  "minuti_nuovi_salvati": 17
+  "senza_scambi": 22,
+  "minuti_nuovi_salvati": 10
  },
  "buchi": [],
  "controllo_operazioni_chiuse": {
   "ok": true,
-  "operazioni_controllate": 375,
+  "operazioni_controllate": 376,
   "differenze": [],
   "tolte_perche_combinazione_non_piu_in_gara": 0
  },
@@ -68,7 +68,7 @@
   "combinazioni": 58,
   "con_posizione_aperta": 6,
   "operazioni_chiuse": 376,
-  "operazioni_nuove_in_questo_giro": 1,
+  "operazioni_nuove_in_questo_giro": 0,
   "in_attesa_di_storico": [],
   "per_gruppo": {
    "servono_minuti": {
@@ -95,8 +95,8 @@
    }
   }
  },
- "secondi_di_calcolo": 0.87,
- "secondi_del_giro": 1.69,
+ "secondi_di_calcolo": 1.04,
+ "secondi_del_giro": 2.14,
  "combinazioni": [
   {
    "id": "ttfm_1m_V1+BP",
@@ -167,7 +167,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -30,8% l'anno dopo i costi su 690 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.038
+   "secondi_di_calcolo": 0.043
   },
   {
    "id": "ttfm_5m_V1+BP",
@@ -238,7 +238,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -1,3% l'anno dopo i costi su 188 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.009
+   "secondi_di_calcolo": 0.011
   },
   {
    "id": "ttfm_15m_V1+BP",
@@ -309,7 +309,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,6% l'anno dopo i costi su 541 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.014
   },
   {
    "id": "volume_profile_5m_V1+BP",
@@ -380,7 +380,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -10,3% l'anno dopo i costi su 305 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.015
+   "secondi_di_calcolo": 0.018
   },
   {
    "id": "volume_profile_15m_V1+BP",
@@ -451,7 +451,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -6,2% l'anno dopo i costi su 295 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.008
+   "secondi_di_calcolo": 0.01
   },
   {
    "id": "orb_new_york_1m_V3",
@@ -589,7 +589,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -12,8% l'anno dopo i costi su 758 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.005
+   "secondi_di_calcolo": 0.006
   },
   {
    "id": "orb_new_york_15m_V3",
@@ -1072,7 +1072,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -27,6% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.013
   },
   {
    "id": "ict_finestre_5m_V1+BP",
@@ -1141,7 +1141,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -21,0% l'anno dopo i costi su 722 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.014
   },
   {
    "id": "ict_finestre_15m_V1+BP",
@@ -1210,7 +1210,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -13,2% l'anno dopo i costi su 712 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.011
+   "secondi_di_calcolo": 0.013
   },
   {
    "id": "banda_rumore_1m_V1+BP",
@@ -1281,7 +1281,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -33,4% l'anno dopo i costi su 549 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.035
+   "secondi_di_calcolo": 0.04
   },
   {
    "id": "banda_rumore_5m_V1+BP",
@@ -1352,7 +1352,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,4% l'anno dopo i costi su 314 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.017
+   "secondi_di_calcolo": 0.019
   },
   {
    "id": "banda_rumore_15m_V1+BP",
@@ -1423,7 +1423,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -3,2% l'anno dopo i costi su 176 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.013
+   "secondi_di_calcolo": 0.015
   },
   {
    "id": "struttura_1m_V1+BP",
@@ -1444,7 +1444,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 1m",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 102.1898,
    "risultato_pct": 2.1898,
@@ -1494,7 +1494,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -31,9% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.018
+   "secondi_di_calcolo": 0.021
   },
   {
    "id": "struttura_5m_V1+BP",
@@ -1515,7 +1515,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 5m",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 95.1845,
    "risultato_pct": -4.8155,
@@ -1565,7 +1565,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -22,2% l'anno dopo i costi su 699 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.01
+   "secondi_di_calcolo": 0.012
   },
   {
    "id": "struttura_15m_V3",
@@ -1586,7 +1586,7 @@
     "che_cosa_serve": "due massimi e due minimi di swing confermati sulle candele da 15m",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": null,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 99.0727,
    "risultato_pct": -0.9273,
@@ -1604,11 +1604,11 @@
     "stop_adesso": 3539.0,
     "stop_che_segue": false,
     "obiettivo": 3431.0,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": -3.92,
-    "guadagno_usd_oz_dopo_costi": -4.22,
-    "guadagno_conto_pct_dopo_costi": -0.1172,
-    "guadagno_eur_dopo_costi": -0.1161,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": -4.99,
+    "guadagno_usd_oz_dopo_costi": -5.29,
+    "guadagno_conto_pct_dopo_costi": -0.1469,
+    "guadagno_eur_dopo_costi": -0.1456,
     "rischio_usd_oz": 36.0,
     "leva": 0.97,
     "perche": "a 15 minuti massimi e minimi decrescenti e chiusura sotto l'ultimo minimo di swing 3.504,40: vendo, stop sull'ultimo massimo di swing 3.539,00, obiettivo 2R"
@@ -1654,7 +1654,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -14,2% l'anno dopo i costi su 716 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.006
+   "secondi_di_calcolo": 0.007
   },
   {
    "id": "donchian_1m_V1+BP",
@@ -1675,7 +1675,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 93.1348,
    "risultato_pct": -6.8652,
@@ -1725,7 +1725,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -44,7% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.028
+   "secondi_di_calcolo": 0.034
   },
   {
    "id": "donchian_5m_V1+BP",
@@ -1746,7 +1746,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 108.364,
    "risultato_pct": 8.364,
@@ -1796,7 +1796,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,4% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.013
+   "secondi_di_calcolo": 0.015
   },
   {
    "id": "donchian_15m_V1+BP",
@@ -1817,7 +1817,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 92.8815,
    "risultato_pct": -7.1185,
@@ -1867,7 +1867,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -0,3% l'anno dopo i costi su 662 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.01
+   "secondi_di_calcolo": 0.012
   },
   {
    "id": "candele_atr_1m_V1+BP",
@@ -1888,7 +1888,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 97.5233,
    "risultato_pct": -2.4767,
@@ -1938,7 +1938,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -39,3% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.042
+   "secondi_di_calcolo": 0.052
   },
   {
    "id": "candele_atr_5m_V1+BP",
@@ -1959,7 +1959,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 97.1281,
    "risultato_pct": -2.8719,
@@ -2009,7 +2009,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -21,8% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.016
+   "secondi_di_calcolo": 0.02
   },
   {
    "id": "candele_atr_15m_V1+BP",
@@ -2030,7 +2030,7 @@
     "che_cosa_serve": "ATR 14 della candela prima",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 15,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 104.4667,
    "risultato_pct": 4.4667,
@@ -2080,7 +2080,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -4,9% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.011
+   "secondi_di_calcolo": 0.013
   },
   {
    "id": "tartarughe_1m_V1+BP",
@@ -2101,7 +2101,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 92.7906,
    "risultato_pct": -7.2094,
@@ -2151,7 +2151,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -17,1% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.198
+   "secondi_di_calcolo": 0.246
   },
   {
    "id": "tartarughe_5m_V1+BP",
@@ -2172,7 +2172,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 92.2093,
    "risultato_pct": -7.7907,
@@ -2222,7 +2222,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -8,8% l'anno dopo i costi su 721 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.062
+   "secondi_di_calcolo": 0.077
   },
   {
    "id": "tartarughe_15m_V1+BP",
@@ -2243,7 +2243,7 @@
     "che_cosa_serve": "massimo e minimo delle 20 candele prima e ATR 20",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 20,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 93.0387,
    "risultato_pct": -6.9613,
@@ -2293,7 +2293,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +30,3% l'anno dopo i costi su 617 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.027
+   "secondi_di_calcolo": 0.033
   },
   {
    "id": "ema_incrocio_1m_V1+BP",
@@ -2314,7 +2314,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 99.2347,
    "risultato_pct": -0.7653,
@@ -2364,7 +2364,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -14,8% l'anno dopo i costi su 727 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.013
+   "secondi_di_calcolo": 0.014
   },
   {
    "id": "ema_incrocio_5m_V1+BP",
@@ -2385,7 +2385,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 102.7404,
    "risultato_pct": 2.7404,
@@ -2435,7 +2435,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -38,1% l'anno dopo i costi su 691 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.009
+   "secondi_di_calcolo": 0.011
   },
   {
    "id": "ema_incrocio_15m_V1+BP",
@@ -2456,7 +2456,7 @@
     "che_cosa_serve": "EMA 200: servono 200 candele del suo timeframe",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 200,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 103.281,
    "risultato_pct": 3.281,
@@ -2506,7 +2506,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -4,6% l'anno dopo i costi su 447 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.008
+   "secondi_di_calcolo": 0.009
   },
   {
    "id": "vwap_ema9_1m_V1+BP",
@@ -2527,7 +2527,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "1m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 49868
+    "candele_chiuse_nello_storico": 49878
    },
    "capitale_eur": 120.7248,
    "risultato_pct": 20.7248,
@@ -2577,7 +2577,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -37,1% l'anno dopo i costi su 563 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.017
+   "secondi_di_calcolo": 0.019
   },
   {
    "id": "vwap_ema9_3m_V1+BP",
@@ -2598,7 +2598,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "3m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 18546
+    "candele_chiuse_nello_storico": 18553
    },
    "capitale_eur": 107.357,
    "risultato_pct": 7.357,
@@ -2648,7 +2648,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -38,0% l'anno dopo i costi su 528 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.017
+   "secondi_di_calcolo": 0.019
   },
   {
    "id": "vwap_ema9_5m_V1+BP",
@@ -2669,7 +2669,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "5m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 11500
+    "candele_chiuse_nello_storico": 11506
    },
    "capitale_eur": 92.0294,
    "risultato_pct": -7.9706,
@@ -2719,7 +2719,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -30,2% l'anno dopo i costi su 508 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.01
+   "secondi_di_calcolo": 0.011
   },
   {
    "id": "vwap_ema9_15m_V1+BP",
@@ -2740,7 +2740,7 @@
     "che_cosa_serve": "ATR 14",
     "timeframe_delle_candele": "15m",
     "candele_che_servono": 14,
-    "candele_chiuse_nello_storico": 3912
+    "candele_chiuse_nello_storico": 3914
    },
    "capitale_eur": 100.6525,
    "risultato_pct": 0.6525,
@@ -2790,7 +2790,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -7,6% l'anno dopo i costi su 426 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.009
+   "secondi_di_calcolo": 0.01
   },
   {
    "id": "salto_lunedi_5m_V1",
@@ -2916,7 +2916,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +8,0% l'anno dopo i costi su 556 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.007
+   "secondi_di_calcolo": 0.008
   },
   {
    "id": "fascia_asiatica_5m_V1",
@@ -2978,7 +2978,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +4,1% l'anno dopo i costi su 525 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.002
+   "secondi_di_calcolo": 0.003
   },
   {
    "id": "fascia_asiatica_15m_V1",
@@ -3040,7 +3040,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +6,8% l'anno dopo i costi su 482 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.001
+   "secondi_di_calcolo": 0.002
   },
   {
    "id": "ttfm_1h_V2",
@@ -3182,7 +3182,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -1,7% l'anno dopo i costi su 252 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.008
+   "secondi_di_calcolo": 0.009
   },
   {
    "id": "volume_profile_4h_V1",
@@ -3253,7 +3253,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +18,3% l'anno dopo i costi su 372 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.005
+   "secondi_di_calcolo": 0.006
   },
   {
    "id": "struttura_1h_V2",
@@ -3292,11 +3292,11 @@
     "stop_adesso": 3551.02,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": 3.72,
-    "guadagno_usd_oz_dopo_costi": 3.42,
-    "guadagno_conto_pct_dopo_costi": 0.0847,
-    "guadagno_eur_dopo_costi": 0.0812,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": 2.65,
+    "guadagno_usd_oz_dopo_costi": 2.35,
+    "guadagno_conto_pct_dopo_costi": 0.0582,
+    "guadagno_eur_dopo_costi": 0.0558,
     "rischio_usd_oz": 40.38,
     "leva": 0.87,
     "perche": "a 1 ora massimi e minimi decrescenti e chiusura sotto l'ultimo minimo di swing 3.511,71: vendo, stop sull'ultimo massimo di swing 3.551,02, fuori quando la struttura si rompe"
@@ -3381,11 +3381,11 @@
     "stop_adesso": 3663.82,
     "stop_che_segue": false,
     "obiettivo": 3490.48,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": 99.12,
-    "guadagno_usd_oz_dopo_costi": 98.019,
-    "guadagno_conto_pct_dopo_costi": 1.6964,
-    "guadagno_eur_dopo_costi": 1.6964,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": 98.05,
+    "guadagno_usd_oz_dopo_costi": 96.949,
+    "guadagno_conto_pct_dopo_costi": 1.6779,
+    "guadagno_eur_dopo_costi": 1.6779,
     "rischio_usd_oz": 57.78,
     "leva": 0.62,
     "perche": "a 4 ore massimi e minimi decrescenti e chiusura sotto l'ultimo minimo di swing 3.608,77: vendo, stop sull'ultimo massimo di swing 3.663,82, obiettivo 2R"
@@ -3463,11 +3463,11 @@
     "stop_adesso": 3570.909,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": 47.12,
-    "guadagno_usd_oz_dopo_costi": 46.721,
-    "guadagno_conto_pct_dopo_costi": 2.7697,
-    "guadagno_eur_dopo_costi": 2.7827,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": 46.05,
+    "guadagno_usd_oz_dopo_costi": 45.651,
+    "guadagno_conto_pct_dopo_costi": 2.7063,
+    "guadagno_eur_dopo_costi": 2.7189,
     "rischio_usd_oz": 16.869,
     "leva": 2.11,
     "perche": "a 1 ora chiusura sotto il minimo delle 20 candele (3.562,56) e sotto la EMA 200 (3.611,48): vendo, stop a 1,5 ATR (16,87 $), fuori sul lato opposto del canale (filtri di Biz Pov)"
@@ -3513,7 +3513,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +24,3% l'anno dopo i costi su 301 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.012
+   "secondi_di_calcolo": 0.014
   },
   {
    "id": "donchian_4h_V1",
@@ -3552,11 +3552,11 @@
     "stop_adesso": 3561.841,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": 22.95,
-    "guadagno_usd_oz_dopo_costi": 22.552,
-    "guadagno_conto_pct_dopo_costi": 0.7054,
-    "guadagno_eur_dopo_costi": 0.6909,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": 21.88,
+    "guadagno_usd_oz_dopo_costi": 21.482,
+    "guadagno_conto_pct_dopo_costi": 0.6719,
+    "guadagno_eur_dopo_costi": 0.6581,
     "rischio_usd_oz": 31.971,
     "leva": 1.1,
     "perche": "a 4 ore chiusura sotto il minimo delle 20 candele (3.548,85) e sotto la EMA 200 (3.701,11): vendo, stop a 1,5 ATR (31,97 $), fuori sul lato opposto del canale"
@@ -3602,7 +3602,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +17,1% l'anno dopo i costi su 93 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.005
+   "secondi_di_calcolo": 0.006
   },
   {
    "id": "candele_atr_1h_V2",
@@ -3673,7 +3673,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -2,4% l'anno dopo i costi su 831 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.005
+   "secondi_di_calcolo": 0.006
   },
   {
    "id": "candele_atr_4h_V2",
@@ -3744,7 +3744,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): -3,0% l'anno dopo i costi su 180 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.004
+   "secondi_di_calcolo": 0.005
   },
   {
    "id": "tartarughe_1h_V1",
@@ -3815,7 +3815,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +48,0% l'anno dopo i costi su 416 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.009
+   "secondi_di_calcolo": 0.011
   },
   {
    "id": "tartarughe_4h_V1",
@@ -3918,11 +3918,11 @@
     "stop_adesso": 3583.596,
     "stop_che_segue": false,
     "obiettivo": null,
-    "prezzo_adesso": 3506.92,
-    "guadagno_usd_oz_prima_costi": 60.75,
-    "guadagno_usd_oz_dopo_costi": 60.351,
-    "guadagno_conto_pct_dopo_costi": 3.7895,
-    "guadagno_eur_dopo_costi": 3.8428,
+    "prezzo_adesso": 3507.99,
+    "guadagno_usd_oz_prima_costi": 59.68,
+    "guadagno_usd_oz_dopo_costi": 59.281,
+    "guadagno_conto_pct_dopo_costi": 3.7223,
+    "guadagno_eur_dopo_costi": 3.7746,
     "rischio_usd_oz": 15.926,
     "leva": 2.24,
     "perche": "a 1 ora la EMA 9 incrocia sotto la EMA 21 con il prezzo sotto la EMA 200 (3.612,98): vendo, stop a 1,5 ATR, fuori all'incrocio opposto"
@@ -3968,7 +3968,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +23,0% l'anno dopo i costi su 396 operazioni; NON passa l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.005
+   "secondi_di_calcolo": 0.006
   },
   {
    "id": "ema_incrocio_4h_V2",
@@ -4039,7 +4039,7 @@
     "testo": "anni mai visti (2024-01-01 → 2026-12-14): +9,4% l'anno dopo i costi su 80 operazioni; PASSA l'esame"
    },
    "errore": null,
-   "secondi_di_calcolo": 0.004
+   "secondi_di_calcolo": 0.005
   },
   {
    "id": "salto_lunedi_1h_V1",
