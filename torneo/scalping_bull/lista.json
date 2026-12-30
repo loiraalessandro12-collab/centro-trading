@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-30 13:45",
+ "aggiornato_utc": "2026-12-30 14:15",
  "lista": [
   {
    "posto": 1,
    "moneta": "ACU",
-   "in_24_ore_pct": 75.44,
-   "scambi_24_ore_usd": 50933829
+   "in_24_ore_pct": 45.7,
+   "scambi_24_ore_usd": 66927861
   },
   {
    "posto": 2,
    "moneta": "STRK",
-   "in_24_ore_pct": 26.23,
-   "scambi_24_ore_usd": 337394470
+   "in_24_ore_pct": 26.71,
+   "scambi_24_ore_usd": 341142916
   },
   {
    "posto": 3,
-   "moneta": "BEAT",
-   "in_24_ore_pct": 20.85,
-   "scambi_24_ore_usd": 6303500
+   "moneta": "ZAMA",
+   "in_24_ore_pct": 18.08,
+   "scambi_24_ore_usd": 24031053
   },
   {
    "posto": 4,
-   "moneta": "ZAMA",
-   "in_24_ore_pct": 17.27,
-   "scambi_24_ore_usd": 22997453
+   "moneta": "BEAT",
+   "in_24_ore_pct": 16.96,
+   "scambi_24_ore_usd": 6643376
   },
   {
    "posto": 5,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 17.2,
-   "scambi_24_ore_usd": 113858809
+   "moneta": "YB",
+   "in_24_ore_pct": 16.56,
+   "scambi_24_ore_usd": 23881129
   },
   {
    "posto": 6,
    "moneta": "ZEC",
-   "in_24_ore_pct": 16.23,
-   "scambi_24_ore_usd": 2631632171
+   "in_24_ore_pct": 16.38,
+   "scambi_24_ore_usd": 2651325912
   },
   {
    "posto": 7,
-   "moneta": "YB",
-   "in_24_ore_pct": 14.06,
-   "scambi_24_ore_usd": 23509540
+   "moneta": "APR",
+   "in_24_ore_pct": 16.13,
+   "scambi_24_ore_usd": 14183473
   },
   {
    "posto": -1,
    "moneta": "TRUST",
-   "in_24_ore_pct": -30.09,
-   "scambi_24_ore_usd": 17625373
+   "in_24_ore_pct": -33.58,
+   "scambi_24_ore_usd": 17711437
   }
  ]
 }
