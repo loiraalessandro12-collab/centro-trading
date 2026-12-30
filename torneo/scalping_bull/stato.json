@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-30 08:50",
- "aggiornato_roma": "2026-12-30 09:50",
+ "aggiornato_utc": "2026-12-30 09:25",
+ "aggiornato_roma": "2026-12-30 10:25",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,55 +17,55 @@
   {
    "posto": 1,
    "moneta": "YB",
-   "in_24_ore_pct": 39.88,
-   "scambi_24_ore_usd": 16169878
+   "in_24_ore_pct": 30.64,
+   "scambi_24_ore_usd": 19361233
   },
   {
    "posto": 2,
-   "moneta": "RIVER",
-   "in_24_ore_pct": 19.26,
-   "scambi_24_ore_usd": 103001715
+   "moneta": "HOME",
+   "in_24_ore_pct": 24.73,
+   "scambi_24_ore_usd": 335706695
   },
   {
    "posto": 3,
-   "moneta": "STRK",
-   "in_24_ore_pct": 17.58,
-   "scambi_24_ore_usd": 268944803
+   "moneta": "RIVER",
+   "in_24_ore_pct": 23.09,
+   "scambi_24_ore_usd": 104655105
   },
   {
    "posto": 4,
-   "moneta": "ZEC",
-   "in_24_ore_pct": 16.49,
-   "scambi_24_ore_usd": 2185273617
+   "moneta": "STRK",
+   "in_24_ore_pct": 19.51,
+   "scambi_24_ore_usd": 275595446
   },
   {
    "posto": 5,
-   "moneta": "HOME",
-   "in_24_ore_pct": 15.93,
-   "scambi_24_ore_usd": 334075817
+   "moneta": "ZEC",
+   "in_24_ore_pct": 17.02,
+   "scambi_24_ore_usd": 2277245074
   },
   {
    "posto": 6,
-   "moneta": "PENGU",
-   "in_24_ore_pct": 13.73,
-   "scambi_24_ore_usd": 32292012
+   "moneta": "ZAMA",
+   "in_24_ore_pct": 16.67,
+   "scambi_24_ore_usd": 12906970
   },
   {
    "posto": 7,
-   "moneta": "WIF",
-   "in_24_ore_pct": 13.39,
-   "scambi_24_ore_usd": 11131602
+   "moneta": "DASH",
+   "in_24_ore_pct": 14.5,
+   "scambi_24_ore_usd": 8259275
   },
   {
    "posto": -1,
    "moneta": "TRUST",
-   "in_24_ore_pct": -27.3,
-   "scambi_24_ore_usd": 19604467
+   "in_24_ore_pct": -18.73,
+   "scambi_24_ore_usd": 18685739
   }
  ],
  "controllo_operazioni_chiuse": {
   "ok": false,
-  "operazioni_controllate": 78,
+  "operazioni_controllate": 82,
   "differenze": [
    {
     "id": "v_bull_rischio1",
@@ -255,11 +255,11 @@
  },
  "riepilogo": {
   "combinazioni": 3,
-  "con_posizione_aperta": 2,
-  "operazioni_chiuse": 41,
+  "con_posizione_aperta": 0,
+  "operazioni_chiuse": 43,
   "operazioni_nuove_in_questo_giro": 4,
-  "occasioni_guardate": 4716,
-  "occasioni_buone": 27
+  "occasioni_guardate": 4740,
+  "occasioni_buone": 28
  },
  "combinazioni": [
   {
@@ -270,60 +270,26 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 95.9069,
-   "risultato_pct": -4.0931,
-   "capitale_costi_doppi_eur": 94.9362,
-   "operazioni": 20,
-   "vinte": 9,
+   "capitale_eur": 96.2646,
+   "risultato_pct": -3.7354,
+   "capitale_costi_doppi_eur": 95.2567,
+   "operazioni": 21,
+   "vinte": 10,
    "perse": 11,
    "liquidazioni": 0,
    "conto_azzerato": null,
-   "posizione_adesso": "vendi YB",
-   "posizione": {
-    "mercato": "YB_USDT",
-    "lato": "short",
-    "figura": "Terzo tocco",
-    "timeframe": "5m",
-    "entrata_utc": "2026-12-30 08:45",
-    "entrata_roma": "2026-12-30 09:45",
-    "prezzo_entrata": 0.06744,
-    "stop": 0.06744,
-    "obiettivo": 0.0660912,
-    "prezzo_adesso": 0.06661,
-    "guadagno_eur": 0.1807,
-    "guadagno_pct_del_valore": 0.923,
-    "valore_eur": 19.5803,
-    "leva": 0.204,
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
-   },
-   "posizioni": [
-    {
-     "mercato": "YB_USDT",
-     "lato": "short",
-     "figura": "Terzo tocco",
-     "timeframe": "5m",
-     "entrata_utc": "2026-12-30 08:45",
-     "entrata_roma": "2026-12-30 09:45",
-     "prezzo_entrata": 0.06744,
-     "stop": 0.06744,
-     "obiettivo": 0.0660912,
-     "prezzo_adesso": 0.06661,
-     "guadagno_eur": 0.1807,
-     "guadagno_pct_del_valore": 0.923,
-     "valore_eur": 19.5803,
-     "leva": 0.204,
-     "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
-    }
-   ],
-   "perche_adesso": "Tiene il short su YB dal 2026-12-30 09:45 a 0,06744, adesso 0,18 €",
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "posizioni": [],
+   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-30 09:00",
-    "uscita_roma": "2026-12-30 09:30",
-    "lato": "long",
-    "mercato": "RIVER_USDT",
-    "pct_dopo_costi": "-0.4507",
-    "conto_pct_dopo_costi": "-0.1124",
-    "perche": "ENTRATA: Terzo tocco plus a 30 minuti: compro a 1,6999. Voto più alto di 99,2 occasioni su 100; a favore: candele da 2,7% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: +19,3% in 24 ore, nessuna media sulla strada. USCITA: una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 1,6975."
+    "entrata_roma": "2026-12-30 09:45",
+    "uscita_roma": "2026-12-30 10:00",
+    "lato": "short",
+    "mercato": "YB_USDT",
+    "pct_dopo_costi": "1.8269",
+    "conto_pct_dopo_costi": "0.3730",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60. USCITA: è arrivato al traguardo, a 0,066091."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -332,26 +298,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 96.087615,
-    "rendimento": -0.039124,
-    "pesi": {
-     "YB_USDT": -0.2042
-    },
-    "n_ordini": 41,
+    "valore": 96.264628,
+    "rendimento": -0.037354,
+    "pesi": {},
+    "n_ordini": 42,
     "ultimo_ordine": {
-     "tempo": 1798620300,
+     "tempo": 1798621200,
      "mercato": "YB_USDT",
-     "lato": "vendi",
-     "prezzo": 0.06744,
+     "lato": "compra",
+     "prezzo": 0.0660912,
      "importo_eur": 19.58,
-     "costo_eur": 0.0303,
-     "peso_prima": 0.0,
-     "peso_dopo": -0.204,
-     "conto_eur": 95.9069,
-     "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
-     "cosa": "Va short su YB (0 → 20%)"
+     "costo_eur": 0.0169,
+     "peso_prima": -0.204,
+     "peso_dopo": 0.0,
+     "conto_eur": 96.2646,
+     "motivo": "è arrivato al traguardo, a 0,066091.",
+     "cosa": "Chiude il short su YB"
     },
-    "costi": 1.0603,
+    "costi": 1.0638,
     "curva": [
      [
       1798240200,
@@ -378,22 +342,11 @@
       -0.0332
      ],
      [
-      1798620600,
-      -0.0391
+      1798622700,
+      -0.0374
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798479000,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.0131274,
-      "eur": 14.62,
-      "prima": 0.15,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su HOME",
-      "motivo": "è arrivato al traguardo, a 0,013127."
-     },
      {
       "t": 1798510800,
       "m": "HOME_USDT",
@@ -602,6 +555,17 @@
       "dopo": -0.204,
       "cosa": "Va short su YB (0 → 20%)",
       "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798621200,
+      "m": "YB_USDT",
+      "lato": "compra",
+      "prezzo": 0.0660912,
+      "eur": 19.58,
+      "prima": -0.204,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su YB",
+      "motivo": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "operazioni": [
@@ -1091,11 +1055,23 @@
       "lato": "vendi",
       "prezzo": 0.06744,
       "eur": 19.58,
-      "costo": 0.0303,
+      "costo": 0.0169,
       "prima": 0.0,
       "dopo": -0.204,
       "cosa": "Va short su YB (0 → 20%)",
       "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798621200,
+      "m": "YB_USDT",
+      "lato": "compra",
+      "prezzo": 0.0660912,
+      "eur": 19.58,
+      "costo": 0.0169,
+      "prima": -0.204,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su YB",
+      "motivo": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "giri": [
@@ -1418,16 +1394,37 @@
       "netto": -0.1079,
       "me": "Terzo tocco plus a 30 minuti: compro a 1,6999. Voto più alto di 99,2 occasioni su 100; a favore: candele da 2,7% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: +19,3% in 24 ore, nessuna media sulla strada",
       "mu": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 1,6975."
+     },
+     {
+      "m": "YB_USDT",
+      "v": -1,
+      "te": 1798620300,
+      "pe": 0.06744,
+      "tu": 1798621200,
+      "pu": 0.0660912,
+      "eur": 19.58,
+      "n": 2,
+      "lordo": 0.3916,
+      "costi": 0.0339,
+      "swap": 0.0,
+      "netto": 0.3577,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
+      "mu": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su YB dal 2026-12-30 09:45 a 0,06744, adesso 0,18 €",
-     "deciso_il": 1798620600,
+     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+     "deciso_il": 1798622700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 4716,
-     "con_ordine": 41,
-     "senza_ordine": 4675,
+     "decisioni": 4740,
+     "con_ordine": 42,
+     "senza_ordine": 4698,
      "giornale": [
+      {
+       "t": 1798621200,
+       "ordini": [],
+       "motivo": "YB, «Terzo tocco» al ribasso a 30 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798620600,
        "ordini": [
@@ -1615,66 +1612,26 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 85.4803,
-   "risultato_pct": -14.5197,
-   "capitale_costi_doppi_eur": 81.5731,
-   "operazioni": 20,
-   "vinte": 9,
+   "capitale_eur": 87.0419,
+   "risultato_pct": -12.9581,
+   "capitale_costi_doppi_eur": 82.922,
+   "operazioni": 21,
+   "vinte": 10,
    "perse": 11,
    "liquidazioni": 1,
    "conto_azzerato": null,
-   "posizione_adesso": "vendi YB",
-   "posizione": {
-    "mercato": "YB_USDT",
-    "lato": "short",
-    "figura": "Terzo tocco",
-    "timeframe": "5m",
-    "entrata_utc": "2026-12-30 08:45",
-    "entrata_roma": "2026-12-30 09:45",
-    "prezzo_entrata": 0.06744,
-    "stop": 0.06744,
-    "obiettivo": 0.0660912,
-    "prezzo_adesso": 0.06661,
-    "guadagno_eur": 0.789,
-    "guadagno_pct_del_valore": 0.923,
-    "valore_eur": 85.4803,
-    "leva": 10,
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
-    "margine_eur": 8.548,
-    "prezzo_liquidazione": 0.0721608,
-    "liquidata": false
-   },
-   "posizioni": [
-    {
-     "mercato": "YB_USDT",
-     "lato": "short",
-     "figura": "Terzo tocco",
-     "timeframe": "5m",
-     "entrata_utc": "2026-12-30 08:45",
-     "entrata_roma": "2026-12-30 09:45",
-     "prezzo_entrata": 0.06744,
-     "stop": 0.06744,
-     "obiettivo": 0.0660912,
-     "prezzo_adesso": 0.06661,
-     "guadagno_eur": 0.789,
-     "guadagno_pct_del_valore": 0.923,
-     "valore_eur": 85.4803,
-     "leva": 10,
-     "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
-     "margine_eur": 8.548,
-     "prezzo_liquidazione": 0.0721608,
-     "liquidata": false
-    }
-   ],
-   "perche_adesso": "Tiene il short su YB dal 2026-12-30 09:45 a 0,06744, adesso 0,79 €",
+   "posizione_adesso": "fuori",
+   "posizione": null,
+   "posizioni": [],
+   "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-30 09:00",
-    "uscita_roma": "2026-12-30 09:30",
-    "lato": "long",
-    "mercato": "RIVER_USDT",
-    "pct_dopo_costi": "-0.4507",
-    "conto_pct_dopo_costi": "-0.4507",
-    "perche": "ENTRATA: Terzo tocco plus a 30 minuti: compro a 1,6999. Voto più alto di 99,2 occasioni su 100; a favore: candele da 2,7% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: +19,3% in 24 ore, nessuna media sulla strada. USCITA: una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 1,6975."
+    "entrata_roma": "2026-12-30 09:45",
+    "uscita_roma": "2026-12-30 10:00",
+    "lato": "short",
+    "mercato": "YB_USDT",
+    "pct_dopo_costi": "1.8269",
+    "conto_pct_dopo_costi": "1.8269",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60. USCITA: è arrivato al traguardo, a 0,066091."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -1683,26 +1640,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 86.269297,
-    "rendimento": -0.137307,
-    "pesi": {
-     "YB_USDT": -1.0
-    },
-    "n_ordini": 41,
+    "valore": 87.041938,
+    "rendimento": -0.129581,
+    "pesi": {},
+    "n_ordini": 42,
     "ultimo_ordine": {
-     "tempo": 1798620300,
+     "tempo": 1798621200,
      "mercato": "YB_USDT",
-     "lato": "vendi",
-     "prezzo": 0.06744,
+     "lato": "compra",
+     "prezzo": 0.0660912,
      "importo_eur": 85.48,
-     "costo_eur": 0.1325,
-     "peso_prima": 0.0,
-     "peso_dopo": -1.0,
-     "conto_eur": 85.4803,
-     "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
-     "cosa": "Va short su YB (0 → 100%)"
+     "costo_eur": 0.074,
+     "peso_prima": -1.0,
+     "peso_dopo": 0.0,
+     "conto_eur": 87.0419,
+     "motivo": "è arrivato al traguardo, a 0,066091.",
+     "cosa": "Chiude il short su YB"
     },
-    "costi": 7.4461,
+    "costi": 7.4616,
     "curva": [
      [
       1798240200,
@@ -1729,22 +1684,11 @@
       -0.1132
      ],
      [
-      1798620600,
-      -0.1373
+      1798622700,
+      -0.1296
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798479000,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.0131274,
-      "eur": 90.56,
-      "prima": 1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su HOME",
-      "motivo": "è arrivato al traguardo, a 0,013127."
-     },
      {
       "t": 1798510800,
       "m": "HOME_USDT",
@@ -1953,6 +1897,17 @@
       "dopo": -1.0,
       "cosa": "Va short su YB (0 → 100%)",
       "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798621200,
+      "m": "YB_USDT",
+      "lato": "compra",
+      "prezzo": 0.0660912,
+      "eur": 85.48,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su YB",
+      "motivo": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "operazioni": [
@@ -2442,11 +2397,23 @@
       "lato": "vendi",
       "prezzo": 0.06744,
       "eur": 85.48,
-      "costo": 0.1325,
+      "costo": 0.074,
       "prima": 0.0,
       "dopo": -1.0,
       "cosa": "Va short su YB (0 → 100%)",
       "motivo": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798621200,
+      "m": "YB_USDT",
+      "lato": "compra",
+      "prezzo": 0.0660912,
+      "eur": 85.48,
+      "costo": 0.074,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su YB",
+      "motivo": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "giri": [
@@ -2769,16 +2736,37 @@
       "netto": -0.387,
       "me": "Terzo tocco plus a 30 minuti: compro a 1,6999. Voto più alto di 99,2 occasioni su 100; a favore: candele da 2,7% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: +19,3% in 24 ore, nessuna media sulla strada",
       "mu": "una candela ha chiuso di nuovo sotto il livello: la figura non vale più, a 1,6975."
+     },
+     {
+      "m": "YB_USDT",
+      "v": -1,
+      "te": 1798620300,
+      "pe": 0.06744,
+      "tu": 1798621200,
+      "pu": 0.0660912,
+      "eur": 85.48,
+      "n": 2,
+      "lordo": 1.7096,
+      "costi": 0.148,
+      "swap": 0.0,
+      "netto": 1.5616,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
+      "mu": "è arrivato al traguardo, a 0,066091."
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su YB dal 2026-12-30 09:45 a 0,06744, adesso 0,79 €",
-     "deciso_il": 1798620600,
+     "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
+     "deciso_il": 1798622700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 4716,
-     "con_ordine": 41,
-     "senza_ordine": 4675,
+     "decisioni": 4740,
+     "con_ordine": 42,
+     "senza_ordine": 4698,
      "giornale": [
+      {
+       "t": 1798621200,
+       "ordini": [],
+       "motivo": "YB, «Terzo tocco» al ribasso a 30 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798620600,
        "ordini": [
@@ -3038,7 +3026,7 @@
       -1.0
      ],
      [
-      1798620600,
+      1798622700,
       -1.0
      ]
     ],
@@ -3112,12 +3100,17 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798620600,
+     "deciso_il": 1798622700,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 4716,
+     "decisioni": 4740,
      "con_ordine": 2,
-     "senza_ordine": 4714,
+     "senza_ordine": 4738,
      "giornale": [
+      {
+       "t": 1798621200,
+       "ordini": [],
+       "motivo": "YB, «Terzo tocco» al ribasso a 30 minuti: non entra, è già dentro su questa moneta"
+      },
       {
        "t": 1798620600,
        "ordini": [
@@ -3298,6 +3291,6 @@
    }
   }
  ],
- "richieste": 1413,
- "secondi_del_giro": 85.4
+ "richieste": 1453,
+ "secondi_del_giro": 87.2
 }
