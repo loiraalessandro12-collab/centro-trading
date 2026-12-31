@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-31 06:30",
- "aggiornato_roma": "2026-12-31 07:30",
+ "aggiornato_utc": "2026-12-31 06:55",
+ "aggiornato_roma": "2026-12-31 07:55",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -65,7 +65,7 @@
  ],
  "controllo_operazioni_chiuse": {
   "ok": false,
-  "operazioni_controllate": 86,
+  "operazioni_controllate": 94,
   "differenze": [
    {
     "id": "v_bull_rischio1",
@@ -256,10 +256,10 @@
  "riepilogo": {
   "combinazioni": 3,
   "con_posizione_aperta": 0,
-  "operazioni_chiuse": 45,
-  "operazioni_nuove_in_questo_giro": 4,
-  "occasioni_guardate": 5570,
-  "occasioni_buone": 29
+  "operazioni_chiuse": 49,
+  "operazioni_nuove_in_questo_giro": 8,
+  "occasioni_guardate": 5595,
+  "occasioni_buone": 32
  },
  "combinazioni": [
   {
@@ -270,12 +270,12 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 95.5351,
-   "risultato_pct": -4.4649,
-   "capitale_costi_doppi_eur": 94.4806,
-   "operazioni": 22,
-   "vinte": 10,
-   "perse": 12,
+   "capitale_eur": 96.4,
+   "risultato_pct": -3.6,
+   "capitale_costi_doppi_eur": 95.2418,
+   "operazioni": 24,
+   "vinte": 11,
+   "perse": 13,
    "liquidazioni": 0,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -283,13 +283,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 07:25",
-    "uscita_roma": "2026-12-31 07:30",
+    "entrata_roma": "2026-12-31 07:50",
+    "uscita_roma": "2026-12-31 07:55",
     "lato": "short",
-    "mercato": "ENJ_USDT",
-    "pct_dopo_costi": "-4.2396",
-    "conto_pct_dopo_costi": "-0.7579",
-    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: ha toccato lo stop, a 0,0265."
+    "mercato": "CNPY_USDT",
+    "pct_dopo_costi": "-0.6643",
+    "conto_pct_dopo_costi": "-0.1483",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -298,24 +298,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 95.53507,
-    "rendimento": -0.044649,
+    "valore": 96.399958,
+    "rendimento": -0.036,
     "pesi": {},
-    "n_ordini": 44,
+    "n_ordini": 48,
     "ultimo_ordine": {
-     "tempo": 1798698600,
-     "mercato": "ENJ_USDT",
+     "tempo": 1798700100,
+     "mercato": "CNPY_USDT",
      "lato": "compra",
-     "prezzo": 0.0265,
-     "importo_eur": 17.21,
-     "costo_eur": 0.0274,
-     "peso_prima": -0.179,
+     "prezzo": 0.0568,
+     "importo_eur": 21.55,
+     "costo_eur": 0.0335,
+     "peso_prima": -0.223,
      "peso_dopo": 0.0,
-     "conto_eur": 95.5351,
-     "motivo": "ha toccato lo stop, a 0,0265.",
-     "cosa": "Chiude il short su ENJ"
+     "conto_eur": 96.4,
+     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568.",
+     "cosa": "Chiude il short su CNPY"
     },
-    "costi": 1.1186,
+    "costi": 1.2136,
     "curva": [
      [
       1798240200,
@@ -346,55 +346,11 @@
       -0.0374
      ],
      [
-      1798698600,
-      -0.0446
+      1798700100,
+      -0.036
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798515000,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.01324,
-      "eur": 12.24,
-      "prima": 0.0,
-      "dopo": -0.126,
-      "cosa": "Va short su HOME (0 → 13%)",
-      "motivo": "Terzo tocco a 30 minuti: vendo a 0,01324. Voto più alto di 99,0 occasioni su 100; a favore: candele da 5,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, scambi sotto la media"
-     },
-     {
-      "t": 1798516800,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013765,
-      "eur": 12.24,
-      "prima": -0.126,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013765."
-     },
-     {
-      "t": 1798520700,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.013183,
-      "eur": 34.72,
-      "prima": 0.0,
-      "dopo": -0.359,
-      "cosa": "Va short su HOME (0 → 36%)",
-      "motivo": "Terzo tocco a 5 minuti: vendo a 0,013183. Voto più alto di 98,3 occasioni su 100; a favore: candele da 1,9% in media, esce subito se richiude oltre il livello, 4 condizioni in più dalla sua; contro: sul giornaliero sta sopra la EMA 60, EMA 10 che scende"
-     },
-     {
-      "t": 1798521000,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013442,
-      "eur": 34.72,
-      "prima": -0.359,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013442."
-     },
      {
       "t": 1798525200,
       "m": "INIT_USDT",
@@ -570,6 +526,50 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su ENJ",
       "motivo": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "t": 1798698900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0261,
+      "eur": 16.58,
+      "prima": 0.0,
+      "dopo": -0.173,
+      "cosa": "Va short su ENJ (0 → 17%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798699800,
+      "m": "CNPY_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0566,
+      "eur": 21.55,
+      "prima": 0.0,
+      "dopo": -0.223,
+      "cosa": "Va short su CNPY (0 → 22%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua"
+     },
+     {
+      "t": 1798700100,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.02446861,
+      "eur": 16.58,
+      "prima": -0.173,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "t": 1798700100,
+      "m": "CNPY_USDT",
+      "lato": "compra",
+      "prezzo": 0.0568,
+      "eur": 21.55,
+      "prima": -0.223,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su CNPY",
+      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "operazioni": [
@@ -1100,6 +1100,54 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su ENJ",
       "motivo": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "t": 1798698900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0261,
+      "eur": 16.58,
+      "costo": 0.014,
+      "prima": 0.0,
+      "dopo": -0.173,
+      "cosa": "Va short su ENJ (0 → 17%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798699800,
+      "m": "CNPY_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0566,
+      "eur": 21.55,
+      "costo": 0.0335,
+      "prima": 0.0,
+      "dopo": -0.223,
+      "cosa": "Va short su CNPY (0 → 22%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua"
+     },
+     {
+      "t": 1798700100,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.02446861,
+      "eur": 16.58,
+      "costo": 0.014,
+      "prima": -0.173,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "t": 1798700100,
+      "m": "CNPY_USDT",
+      "lato": "compra",
+      "prezzo": 0.0568,
+      "eur": 21.55,
+      "costo": 0.0335,
+      "prima": -0.223,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su CNPY",
+      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "giri": [
@@ -1454,16 +1502,67 @@
       "netto": -0.7296,
       "me": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60",
       "mu": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798698900,
+      "pe": 0.0261,
+      "tu": 1798700100,
+      "pu": 0.02446861,
+      "eur": 16.58,
+      "n": 2,
+      "lordo": 1.036,
+      "costi": 0.028,
+      "swap": 0.0,
+      "netto": 1.0081,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "m": "CNPY_USDT",
+      "v": -1,
+      "te": 1798699800,
+      "pe": 0.0566,
+      "tu": 1798700100,
+      "pu": 0.0568,
+      "eur": 21.55,
+      "n": 2,
+      "lordo": -0.0762,
+      "costi": 0.067,
+      "swap": 0.0,
+      "netto": -0.1432,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua",
+      "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798698600,
+     "deciso_il": 1798700100,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5570,
-     "con_ordine": 44,
-     "senza_ordine": 5526,
+     "decisioni": 5595,
+     "con_ordine": 48,
+     "senza_ordine": 5547,
      "giornale": [
+      {
+       "t": 1798700100,
+       "ordini": [
+        "Entra su CNPY"
+       ],
+       "motivo": "CNPY, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798699800,
+       "ordini": [],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
+      {
+       "t": 1798699200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798698600,
        "ordini": [
@@ -1663,12 +1762,12 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 83.3517,
-   "risultato_pct": -16.6483,
-   "capitale_costi_doppi_eur": 79.1424,
-   "operazioni": 22,
-   "vinte": 10,
-   "perse": 12,
+   "capitale_eur": 87.8672,
+   "risultato_pct": -12.1328,
+   "capitale_costi_doppi_eur": 83.0497,
+   "operazioni": 24,
+   "vinte": 11,
+   "perse": 13,
    "liquidazioni": 1,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -1676,13 +1775,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 07:25",
-    "uscita_roma": "2026-12-31 07:30",
+    "entrata_roma": "2026-12-31 07:50",
+    "uscita_roma": "2026-12-31 07:55",
     "lato": "short",
-    "mercato": "ENJ_USDT",
-    "pct_dopo_costi": "-4.2396",
-    "conto_pct_dopo_costi": "-4.2396",
-    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: ha toccato lo stop, a 0,0265."
+    "mercato": "CNPY_USDT",
+    "pct_dopo_costi": "-0.6643",
+    "conto_pct_dopo_costi": "-0.6262",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -1691,24 +1790,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 83.351691,
-    "rendimento": -0.166483,
+    "valore": 87.867208,
+    "rendimento": -0.121328,
     "pesi": {},
-    "n_ordini": 44,
+    "n_ordini": 48,
     "ultimo_ordine": {
-     "tempo": 1798698600,
-     "mercato": "ENJ_USDT",
+     "tempo": 1798700100,
+     "mercato": "CNPY_USDT",
      "lato": "compra",
-     "prezzo": 0.0265,
-     "importo_eur": 87.04,
-     "costo_eur": 0.1384,
-     "peso_prima": -1.0,
+     "prezzo": 0.0568,
+     "importo_eur": 83.35,
+     "costo_eur": 0.1296,
+     "peso_prima": -0.943,
      "peso_dopo": 0.0,
-     "conto_eur": 83.3517,
-     "motivo": "ha toccato lo stop, a 0,0265.",
-     "cosa": "Chiude il short su ENJ"
+     "conto_eur": 87.8672,
+     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568.",
+     "cosa": "Chiude il short su CNPY"
     },
-    "costi": 7.7384,
+    "costi": 8.1384,
     "curva": [
      [
       1798240200,
@@ -1739,55 +1838,11 @@
       -0.1296
      ],
      [
-      1798698600,
-      -0.1665
+      1798700100,
+      -0.1213
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798515000,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.01324,
-      "eur": 91.63,
-      "prima": 0.0,
-      "dopo": -1.0,
-      "cosa": "Va short su HOME (0 → 100%)",
-      "motivo": "Terzo tocco a 30 minuti: vendo a 0,01324. Voto più alto di 99,0 occasioni su 100; a favore: candele da 5,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, scambi sotto la media"
-     },
-     {
-      "t": 1798516800,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013765,
-      "eur": 91.63,
-      "prima": -1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013765."
-     },
-     {
-      "t": 1798520700,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.013183,
-      "eur": 87.71,
-      "prima": 0.0,
-      "dopo": -1.0,
-      "cosa": "Va short su HOME (0 → 100%)",
-      "motivo": "Terzo tocco a 5 minuti: vendo a 0,013183. Voto più alto di 98,3 occasioni su 100; a favore: candele da 1,9% in media, esce subito se richiude oltre il livello, 4 condizioni in più dalla sua; contro: sul giornaliero sta sopra la EMA 60, EMA 10 che scende"
-     },
-     {
-      "t": 1798521000,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013442,
-      "eur": 87.71,
-      "prima": -1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013442."
-     },
      {
       "t": 1798525200,
       "m": "INIT_USDT",
@@ -1963,6 +2018,50 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su ENJ",
       "motivo": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "t": 1798698900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0261,
+      "eur": 83.35,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798699800,
+      "m": "CNPY_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0566,
+      "eur": 83.35,
+      "prima": 0.0,
+      "dopo": -0.943,
+      "cosa": "Va short su CNPY (0 → 94%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua"
+     },
+     {
+      "t": 1798700100,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.02446861,
+      "eur": 83.35,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "t": 1798700100,
+      "m": "CNPY_USDT",
+      "lato": "compra",
+      "prezzo": 0.0568,
+      "eur": 83.35,
+      "prima": -0.943,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su CNPY",
+      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "operazioni": [
@@ -2493,6 +2592,54 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su ENJ",
       "motivo": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "t": 1798698900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0261,
+      "eur": 83.35,
+      "costo": 0.0704,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798699800,
+      "m": "CNPY_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0566,
+      "eur": 83.35,
+      "costo": 0.1296,
+      "prima": 0.0,
+      "dopo": -0.943,
+      "cosa": "Va short su CNPY (0 → 94%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua"
+     },
+     {
+      "t": 1798700100,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.02446861,
+      "eur": 83.35,
+      "costo": 0.0704,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "t": 1798700100,
+      "m": "CNPY_USDT",
+      "lato": "compra",
+      "prezzo": 0.0568,
+      "eur": 83.35,
+      "costo": 0.1296,
+      "prima": -0.943,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su CNPY",
+      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "giri": [
@@ -2847,16 +2994,67 @@
       "netto": -3.6902,
       "me": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60",
       "mu": "ha toccato lo stop, a 0,0265."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798698900,
+      "pe": 0.0261,
+      "tu": 1798700100,
+      "pu": 0.02446861,
+      "eur": 83.35,
+      "n": 2,
+      "lordo": 5.2099,
+      "costi": 0.1407,
+      "swap": 0.0,
+      "netto": 5.0692,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,0261. Voto più alto di 99,6 occasioni su 100; a favore: candele da 3,8% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,8% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "è arrivato al traguardo, a 0,024469."
+     },
+     {
+      "m": "CNPY_USDT",
+      "v": -1,
+      "te": 1798699800,
+      "pe": 0.0566,
+      "tu": 1798700100,
+      "pu": 0.0568,
+      "eur": 83.35,
+      "n": 2,
+      "lordo": -0.2946,
+      "costi": 0.2591,
+      "swap": 0.0,
+      "netto": -0.5537,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua",
+      "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798698600,
+     "deciso_il": 1798700100,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5570,
-     "con_ordine": 44,
-     "senza_ordine": 5526,
+     "decisioni": 5595,
+     "con_ordine": 48,
+     "senza_ordine": 5547,
      "giornale": [
+      {
+       "t": 1798700100,
+       "ordini": [
+        "Entra su CNPY"
+       ],
+       "motivo": "CNPY, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798699800,
+       "ordini": [],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
+      {
+       "t": 1798699200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798698600,
        "ordini": [
@@ -3132,7 +3330,7 @@
       -1.0
      ],
      [
-      1798698600,
+      1798700100,
       -1.0
      ]
     ],
@@ -3206,12 +3404,31 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798698600,
+     "deciso_il": 1798700100,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5570,
+     "decisioni": 5595,
      "con_ordine": 2,
-     "senza_ordine": 5568,
+     "senza_ordine": 5593,
      "giornale": [
+      {
+       "t": 1798700100,
+       "ordini": [
+        "Entra su CNPY"
+       ],
+       "motivo": "CNPY, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
+      {
+       "t": 1798699800,
+       "ordini": [],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: non entra, è già dentro su questa moneta"
+      },
+      {
+       "t": 1798699200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798698600,
        "ordini": [
@@ -3404,6 +3621,6 @@
    }
   }
  ],
- "richieste": 1650,
- "secondi_del_giro": 97.8
+ "richieste": 1653,
+ "secondi_del_giro": 99.5
 }
