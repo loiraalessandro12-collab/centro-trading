@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-31 09:05",
- "aggiornato_roma": "2026-12-31 10:05",
+ "aggiornato_utc": "2026-12-31 09:40",
+ "aggiornato_roma": "2026-12-31 10:40",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -65,7 +65,7 @@
  ],
  "controllo_operazioni_chiuse": {
   "ok": false,
-  "operazioni_controllate": 106,
+  "operazioni_controllate": 110,
   "differenze": [
    {
     "id": "v_bull_rischio1",
@@ -256,10 +256,10 @@
  "riepilogo": {
   "combinazioni": 3,
   "con_posizione_aperta": 0,
-  "operazioni_chiuse": 55,
-  "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 5667,
-  "occasioni_buone": 35
+  "operazioni_chiuse": 57,
+  "operazioni_nuove_in_questo_giro": 4,
+  "occasioni_guardate": 5683,
+  "occasioni_buone": 36
  },
  "combinazioni": [
   {
@@ -270,11 +270,11 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 95.2451,
-   "risultato_pct": -4.7549,
-   "capitale_costi_doppi_eur": 93.9257,
-   "operazioni": 27,
-   "vinte": 11,
+   "capitale_eur": 95.5913,
+   "risultato_pct": -4.4087,
+   "capitale_costi_doppi_eur": 94.2347,
+   "operazioni": 28,
+   "vinte": 12,
    "perse": 16,
    "liquidazioni": 0,
    "conto_azzerato": null,
@@ -283,13 +283,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 09:00",
-    "uscita_roma": "2026-12-31 09:30",
+    "entrata_roma": "2026-12-31 10:05",
+    "uscita_roma": "2026-12-31 10:10",
     "lato": "short",
-    "mercato": "STRK_USDT",
-    "pct_dopo_costi": "-0.9973",
-    "conto_pct_dopo_costi": "-0.1982",
-    "perche": "ENTRATA: Terzo tocco a 30 minuti: vendo a 0,08021. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, sul giornaliero sta sopra la EMA 60. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+    "mercato": "ENJ_USDT",
+    "pct_dopo_costi": "1.8269",
+    "conto_pct_dopo_costi": "0.3635",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse. USCITA: è arrivato al traguardo, a 0,021981."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -298,24 +298,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 95.245079,
-    "rendimento": -0.047549,
+    "valore": 95.591285,
+    "rendimento": -0.044087,
     "pesi": {},
-    "n_ordini": 54,
+    "n_ordini": 56,
     "ultimo_ordine": {
-     "tempo": 1798705800,
-     "mercato": "STRK_USDT",
+     "tempo": 1798708200,
+     "mercato": "ENJ_USDT",
      "lato": "compra",
-     "prezzo": 0.08076,
-     "importo_eur": 18.97,
-     "costo_eur": 0.0295,
+     "prezzo": 0.0219814,
+     "importo_eur": 18.95,
+     "costo_eur": 0.0164,
      "peso_prima": -0.199,
      "peso_dopo": 0.0,
-     "conto_eur": 95.2451,
-     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076.",
-     "cosa": "Chiude il short su STRK"
+     "conto_eur": 95.5913,
+     "motivo": "è arrivato al traguardo, a 0,021981.",
+     "cosa": "Chiude il short su ENJ"
     },
-    "costi": 1.3908,
+    "costi": 1.4236,
     "curva": [
      [
       1798240200,
@@ -346,33 +346,11 @@
       -0.0374
      ],
      [
-      1798707900,
-      -0.0475
+      1798710000,
+      -0.0441
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798552800,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.014529,
-      "eur": 14.35,
-      "prima": 0.0,
-      "dopo": 0.149,
-      "cosa": "Va long su HOME (0 → 15%)",
-      "motivo": "Terzo tocco a 30 minuti: compro a 0,014529. Voto più alto di 98,5 occasioni su 100; a favore: candele da 4,5% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: 2 condizioni in più dalla sua, +20,1% in 24 ore"
-     },
-     {
-      "t": 1798554600,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.01481958,
-      "eur": 14.35,
-      "prima": 0.149,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su HOME",
-      "motivo": "è arrivato al traguardo, a 0,01482."
-     },
      {
       "t": 1798601400,
       "m": "HOME_USDT",
@@ -570,6 +548,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su STRK",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "t": 1798707900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.02243,
+      "eur": 18.95,
+      "prima": 0.0,
+      "dopo": -0.199,
+      "cosa": "Va short su ENJ (0 → 20%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
+     },
+     {
+      "t": 1798708200,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0219814,
+      "eur": 18.95,
+      "prima": -0.199,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "operazioni": [
@@ -1220,6 +1220,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su STRK",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "t": 1798707900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.02243,
+      "eur": 18.95,
+      "costo": 0.0164,
+      "prima": 0.0,
+      "dopo": -0.199,
+      "cosa": "Va short su ENJ (0 → 20%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
+     },
+     {
+      "t": 1798708200,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0219814,
+      "eur": 18.95,
+      "costo": 0.0164,
+      "prima": -0.199,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "giri": [
@@ -1654,16 +1678,39 @@
       "netto": -0.1892,
       "me": "Terzo tocco a 30 minuti: vendo a 0,08021. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, sul giornaliero sta sopra la EMA 60",
       "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798707900,
+      "pe": 0.02243,
+      "tu": 1798708200,
+      "pu": 0.0219814,
+      "eur": 18.95,
+      "n": 2,
+      "lordo": 0.379,
+      "costi": 0.0328,
+      "swap": 0.0,
+      "netto": 0.3462,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse",
+      "mu": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798707900,
+     "deciso_il": 1798710000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5667,
-     "con_ordine": 54,
-     "senza_ordine": 5613,
+     "decisioni": 5683,
+     "con_ordine": 56,
+     "senza_ordine": 5627,
      "giornale": [
+      {
+       "t": 1798708200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798705800,
        "ordini": [
@@ -1903,11 +1950,11 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 82.8541,
-   "risultato_pct": -17.1459,
-   "capitale_costi_doppi_eur": 77.5578,
-   "operazioni": 27,
-   "vinte": 11,
+   "capitale_eur": 84.3678,
+   "risultato_pct": -15.6322,
+   "capitale_costi_doppi_eur": 78.8403,
+   "operazioni": 28,
+   "vinte": 12,
    "perse": 16,
    "liquidazioni": 1,
    "conto_azzerato": null,
@@ -1916,13 +1963,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 09:00",
-    "uscita_roma": "2026-12-31 09:30",
+    "entrata_roma": "2026-12-31 10:05",
+    "uscita_roma": "2026-12-31 10:10",
     "lato": "short",
-    "mercato": "STRK_USDT",
-    "pct_dopo_costi": "-0.9973",
-    "conto_pct_dopo_costi": "-1.0001",
-    "perche": "ENTRATA: Terzo tocco a 30 minuti: vendo a 0,08021. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, sul giornaliero sta sopra la EMA 60. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+    "mercato": "ENJ_USDT",
+    "pct_dopo_costi": "1.8269",
+    "conto_pct_dopo_costi": "1.8269",
+    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse. USCITA: è arrivato al traguardo, a 0,021981."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -1931,24 +1978,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 82.854097,
-    "rendimento": -0.171459,
+    "valore": 84.36776,
+    "rendimento": -0.156322,
     "pesi": {},
-    "n_ordini": 54,
+    "n_ordini": 56,
     "ultimo_ordine": {
-     "tempo": 1798705800,
-     "mercato": "STRK_USDT",
+     "tempo": 1798708200,
+     "mercato": "ENJ_USDT",
      "lato": "compra",
-     "prezzo": 0.08076,
-     "importo_eur": 83.93,
-     "costo_eur": 0.1307,
-     "peso_prima": -1.003,
+     "prezzo": 0.0219814,
+     "importo_eur": 82.85,
+     "costo_eur": 0.0717,
+     "peso_prima": -1.0,
      "peso_dopo": 0.0,
-     "conto_eur": 82.8541,
-     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076.",
-     "cosa": "Chiude il short su STRK"
+     "conto_eur": 84.3678,
+     "motivo": "è arrivato al traguardo, a 0,021981.",
+     "cosa": "Chiude il short su ENJ"
     },
-    "costi": 8.9398,
+    "costi": 9.0832,
     "curva": [
      [
       1798240200,
@@ -1979,33 +2026,11 @@
       -0.1296
      ],
      [
-      1798707900,
-      -0.1715
+      1798710000,
+      -0.1563
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798552800,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.014529,
-      "eur": 87.1,
-      "prima": 0.0,
-      "dopo": 1.0,
-      "cosa": "Va long su HOME (0 → 100%)",
-      "motivo": "Terzo tocco a 30 minuti: compro a 0,014529. Voto più alto di 98,5 occasioni su 100; a favore: candele da 4,5% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: 2 condizioni in più dalla sua, +20,1% in 24 ore"
-     },
-     {
-      "t": 1798554600,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.01481958,
-      "eur": 87.1,
-      "prima": 1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su HOME",
-      "motivo": "è arrivato al traguardo, a 0,01482."
-     },
      {
       "t": 1798601400,
       "m": "HOME_USDT",
@@ -2203,6 +2228,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su STRK",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "t": 1798707900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.02243,
+      "eur": 82.85,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
+     },
+     {
+      "t": 1798708200,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0219814,
+      "eur": 82.85,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "operazioni": [
@@ -2853,6 +2900,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su STRK",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "t": 1798707900,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.02243,
+      "eur": 82.85,
+      "costo": 0.0717,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
+     },
+     {
+      "t": 1798708200,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0219814,
+      "eur": 82.85,
+      "costo": 0.0717,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "giri": [
@@ -3287,16 +3358,39 @@
       "netto": -0.837,
       "me": "Terzo tocco a 30 minuti: vendo a 0,08021. Voto più alto di 98,4 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: figura appena fatta, sul giornaliero sta sopra la EMA 60",
       "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,08076."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798707900,
+      "pe": 0.02243,
+      "tu": 1798708200,
+      "pu": 0.0219814,
+      "eur": 82.85,
+      "n": 2,
+      "lordo": 1.6571,
+      "costi": 0.1434,
+      "swap": 0.0,
+      "netto": 1.5137,
+      "me": "Terzo tocco a 5 minuti: vendo a 0,02243. Voto più alto di 99,5 occasioni su 100; a favore: candele da 3,4% in media, esce subito se richiude oltre il livello, +54,3% in 24 ore; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse",
+      "mu": "è arrivato al traguardo, a 0,021981."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798707900,
+     "deciso_il": 1798710000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5667,
-     "con_ordine": 54,
-     "senza_ordine": 5613,
+     "decisioni": 5683,
+     "con_ordine": 56,
+     "senza_ordine": 5627,
      "giornale": [
+      {
+       "t": 1798708200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798705800,
        "ordini": [
@@ -3612,7 +3706,7 @@
       -1.0
      ],
      [
-      1798707900,
+      1798710000,
       -1.0
      ]
     ],
@@ -3686,12 +3780,19 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798707900,
+     "deciso_il": 1798710000,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5667,
+     "decisioni": 5683,
      "con_ordine": 2,
-     "senza_ordine": 5665,
+     "senza_ordine": 5681,
      "giornale": [
+      {
+       "t": 1798708200,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Terzo tocco» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798705800,
        "ordini": [
@@ -3924,6 +4025,6 @@
    }
   }
  ],
- "richieste": 1690,
- "secondi_del_giro": 100.1
+ "richieste": 1691,
+ "secondi_del_giro": 102.7
 }
