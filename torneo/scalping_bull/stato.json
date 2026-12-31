@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-31 06:55",
- "aggiornato_roma": "2026-12-31 07:55",
+ "aggiornato_utc": "2026-12-31 07:30",
+ "aggiornato_roma": "2026-12-31 08:30",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,55 +17,55 @@
   {
    "posto": 1,
    "moneta": "ENJ",
-   "in_24_ore_pct": 54.81,
-   "scambi_24_ore_usd": 34727088
+   "in_24_ore_pct": 51.64,
+   "scambi_24_ore_usd": 44578062
   },
   {
    "posto": 2,
    "moneta": "CNPY",
-   "in_24_ore_pct": 49.69,
-   "scambi_24_ore_usd": 11565659
+   "in_24_ore_pct": 51.19,
+   "scambi_24_ore_usd": 13510488
   },
   {
    "posto": 3,
-   "moneta": "ZAMA",
-   "in_24_ore_pct": 35.65,
-   "scambi_24_ore_usd": 30507715
+   "moneta": "STRK",
+   "in_24_ore_pct": 31.01,
+   "scambi_24_ore_usd": 546467554
   },
   {
    "posto": 4,
-   "moneta": "PROVE",
-   "in_24_ore_pct": 29.77,
-   "scambi_24_ore_usd": 25808116
+   "moneta": "ZAMA",
+   "in_24_ore_pct": 28.08,
+   "scambi_24_ore_usd": 35434150
   },
   {
    "posto": 5,
-   "moneta": "STRK",
-   "in_24_ore_pct": 29.56,
-   "scambi_24_ore_usd": 535857419
+   "moneta": "MINA",
+   "in_24_ore_pct": 27.5,
+   "scambi_24_ore_usd": 5603601
   },
   {
    "posto": 6,
-   "moneta": "ACU",
-   "in_24_ore_pct": 26.8,
-   "scambi_24_ore_usd": 116754122
+   "moneta": "PROVE",
+   "in_24_ore_pct": 21.71,
+   "scambi_24_ore_usd": 28365978
   },
   {
    "posto": 7,
    "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 23.82,
-   "scambi_24_ore_usd": 3931566
+   "in_24_ore_pct": 18.98,
+   "scambi_24_ore_usd": 4212640
   },
   {
    "posto": -1,
    "moneta": "HOME",
-   "in_24_ore_pct": -19.15,
-   "scambi_24_ore_usd": 171360517
+   "in_24_ore_pct": -22.86,
+   "scambi_24_ore_usd": 168259206
   }
  ],
  "controllo_operazioni_chiuse": {
   "ok": false,
-  "operazioni_controllate": 94,
+  "operazioni_controllate": 98,
   "differenze": [
    {
     "id": "v_bull_rischio1",
@@ -256,10 +256,10 @@
  "riepilogo": {
   "combinazioni": 3,
   "con_posizione_aperta": 0,
-  "operazioni_chiuse": 49,
-  "operazioni_nuove_in_questo_giro": 8,
-  "occasioni_guardate": 5595,
-  "occasioni_buone": 32
+  "operazioni_chiuse": 51,
+  "operazioni_nuove_in_questo_giro": 4,
+  "occasioni_guardate": 5606,
+  "occasioni_buone": 33
  },
  "combinazioni": [
   {
@@ -270,12 +270,12 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 96.4,
-   "risultato_pct": -3.6,
-   "capitale_costi_doppi_eur": 95.2418,
-   "operazioni": 24,
+   "capitale_eur": 95.4821,
+   "risultato_pct": -4.5179,
+   "capitale_costi_doppi_eur": 94.2705,
+   "operazioni": 25,
    "vinte": 11,
-   "perse": 13,
+   "perse": 14,
    "liquidazioni": 0,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -283,13 +283,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 07:50",
-    "uscita_roma": "2026-12-31 07:55",
+    "entrata_roma": "2026-12-31 08:20",
+    "uscita_roma": "2026-12-31 08:30",
     "lato": "short",
-    "mercato": "CNPY_USDT",
-    "pct_dopo_costi": "-0.6643",
-    "conto_pct_dopo_costi": "-0.1483",
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+    "mercato": "MINA_USDT",
+    "pct_dopo_costi": "-4.4852",
+    "conto_pct_dopo_costi": "-0.9521",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore. USCITA: ha toccato lo stop, a 0,0455."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -298,24 +298,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 96.399958,
-    "rendimento": -0.036,
+    "valore": 95.482099,
+    "rendimento": -0.045179,
     "pesi": {},
-    "n_ordini": 48,
+    "n_ordini": 50,
     "ultimo_ordine": {
-     "tempo": 1798700100,
-     "mercato": "CNPY_USDT",
+     "tempo": 1798702200,
+     "mercato": "MINA_USDT",
      "lato": "compra",
-     "prezzo": 0.0568,
-     "importo_eur": 21.55,
-     "costo_eur": 0.0335,
-     "peso_prima": -0.223,
+     "prezzo": 0.0455,
+     "importo_eur": 20.46,
+     "costo_eur": 0.0326,
+     "peso_prima": -0.212,
      "peso_dopo": 0.0,
-     "conto_eur": 96.4,
-     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568.",
-     "cosa": "Chiude il short su CNPY"
+     "conto_eur": 95.4821,
+     "motivo": "ha toccato lo stop, a 0,0455.",
+     "cosa": "Chiude il short su MINA"
     },
-    "costi": 1.2136,
+    "costi": 1.2788,
     "curva": [
      [
       1798240200,
@@ -346,33 +346,11 @@
       -0.0374
      ],
      [
-      1798700100,
-      -0.036
+      1798702200,
+      -0.0452
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798525200,
-      "m": "INIT_USDT",
-      "lato": "compra",
-      "prezzo": 0.20642,
-      "eur": 24.5,
-      "prima": 0.0,
-      "dopo": 0.255,
-      "cosa": "Va long su INIT (0 → 26%)",
-      "motivo": "Terzo tocco a 5 minuti: compro a 0,20642. Voto più alto di 98,4 occasioni su 100; a favore: candele da 2,6% in media, esce subito se richiude oltre il livello, in lista da 6 ore; contro: -20,9% in 24 ore, ultime candele verdi"
-     },
-     {
-      "t": 1798525500,
-      "m": "INIT_USDT",
-      "lato": "vendi",
-      "prezzo": 0.2105484,
-      "eur": 24.5,
-      "prima": 0.255,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su INIT",
-      "motivo": "è arrivato al traguardo, a 0,21055."
-     },
      {
       "t": 1798538400,
       "m": "HOME_USDT",
@@ -570,6 +548,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su CNPY",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "t": 1798701600,
+      "m": "MINA_USDT",
+      "lato": "vendi",
+      "prezzo": 0.04368,
+      "eur": 20.46,
+      "prima": 0.0,
+      "dopo": -0.212,
+      "cosa": "Va short su MINA (0 → 21%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore"
+     },
+     {
+      "t": 1798702200,
+      "m": "MINA_USDT",
+      "lato": "compra",
+      "prezzo": 0.0455,
+      "eur": 20.46,
+      "prima": -0.212,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su MINA",
+      "motivo": "ha toccato lo stop, a 0,0455."
      }
     ],
     "operazioni": [
@@ -1148,6 +1148,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su CNPY",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "t": 1798701600,
+      "m": "MINA_USDT",
+      "lato": "vendi",
+      "prezzo": 0.04368,
+      "eur": 20.46,
+      "costo": 0.0326,
+      "prima": 0.0,
+      "dopo": -0.212,
+      "cosa": "Va short su MINA (0 → 21%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore"
+     },
+     {
+      "t": 1798702200,
+      "m": "MINA_USDT",
+      "lato": "compra",
+      "prezzo": 0.0455,
+      "eur": 20.46,
+      "costo": 0.0326,
+      "prima": -0.212,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su MINA",
+      "motivo": "ha toccato lo stop, a 0,0455."
      }
     ],
     "giri": [
@@ -1534,16 +1558,39 @@
       "netto": -0.1432,
       "me": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua",
       "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "m": "MINA_USDT",
+      "v": -1,
+      "te": 1798701600,
+      "pe": 0.04368,
+      "tu": 1798702200,
+      "pu": 0.0455,
+      "eur": 20.46,
+      "n": 2,
+      "lordo": -0.8527,
+      "costi": 0.0652,
+      "swap": 0.0,
+      "netto": -0.9179,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore",
+      "mu": "ha toccato lo stop, a 0,0455."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798700100,
+     "deciso_il": 1798702200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5595,
-     "con_ordine": 48,
-     "senza_ordine": 5547,
+     "decisioni": 5606,
+     "con_ordine": 50,
+     "senza_ordine": 5556,
      "giornale": [
+      {
+       "t": 1798701900,
+       "ordini": [
+        "Entra su MINA"
+       ],
+       "motivo": "MINA, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798700100,
        "ordini": [
@@ -1762,12 +1809,12 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 87.8672,
-   "risultato_pct": -12.1328,
-   "capitale_costi_doppi_eur": 83.0497,
-   "operazioni": 24,
+   "capitale_eur": 83.9262,
+   "risultato_pct": -16.0738,
+   "capitale_costi_doppi_eur": 79.0598,
+   "operazioni": 25,
    "vinte": 11,
-   "perse": 13,
+   "perse": 14,
    "liquidazioni": 1,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -1775,13 +1822,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-31 07:50",
-    "uscita_roma": "2026-12-31 07:55",
+    "entrata_roma": "2026-12-31 08:20",
+    "uscita_roma": "2026-12-31 08:30",
     "lato": "short",
-    "mercato": "CNPY_USDT",
-    "pct_dopo_costi": "-0.6643",
-    "conto_pct_dopo_costi": "-0.6262",
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua. USCITA: una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+    "mercato": "MINA_USDT",
+    "pct_dopo_costi": "-4.4852",
+    "conto_pct_dopo_costi": "-4.4852",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore. USCITA: ha toccato lo stop, a 0,0455."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -1790,24 +1837,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 87.867208,
-    "rendimento": -0.121328,
+    "valore": 83.926181,
+    "rendimento": -0.160738,
     "pesi": {},
-    "n_ordini": 48,
+    "n_ordini": 50,
     "ultimo_ordine": {
-     "tempo": 1798700100,
-     "mercato": "CNPY_USDT",
+     "tempo": 1798702200,
+     "mercato": "MINA_USDT",
      "lato": "compra",
-     "prezzo": 0.0568,
-     "importo_eur": 83.35,
-     "costo_eur": 0.1296,
-     "peso_prima": -0.943,
+     "prezzo": 0.0455,
+     "importo_eur": 87.87,
+     "costo_eur": 0.1399,
+     "peso_prima": -1.0,
      "peso_dopo": 0.0,
-     "conto_eur": 87.8672,
-     "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568.",
-     "cosa": "Chiude il short su CNPY"
+     "conto_eur": 83.9262,
+     "motivo": "ha toccato lo stop, a 0,0455.",
+     "cosa": "Chiude il short su MINA"
     },
-    "costi": 8.1384,
+    "costi": 8.4182,
     "curva": [
      [
       1798240200,
@@ -1838,33 +1885,11 @@
       -0.1296
      ],
      [
-      1798700100,
-      -0.1213
+      1798702200,
+      -0.1607
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798525200,
-      "m": "INIT_USDT",
-      "lato": "compra",
-      "prezzo": 0.20642,
-      "eur": 85.71,
-      "prima": 0.0,
-      "dopo": 1.0,
-      "cosa": "Va long su INIT (0 → 100%)",
-      "motivo": "Terzo tocco a 5 minuti: compro a 0,20642. Voto più alto di 98,4 occasioni su 100; a favore: candele da 2,6% in media, esce subito se richiude oltre il livello, in lista da 6 ore; contro: -20,9% in 24 ore, ultime candele verdi"
-     },
-     {
-      "t": 1798525500,
-      "m": "INIT_USDT",
-      "lato": "vendi",
-      "prezzo": 0.2105484,
-      "eur": 85.71,
-      "prima": 1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il long su INIT",
-      "motivo": "è arrivato al traguardo, a 0,21055."
-     },
      {
       "t": 1798538400,
       "m": "HOME_USDT",
@@ -2062,6 +2087,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su CNPY",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "t": 1798701600,
+      "m": "MINA_USDT",
+      "lato": "vendi",
+      "prezzo": 0.04368,
+      "eur": 87.87,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su MINA (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore"
+     },
+     {
+      "t": 1798702200,
+      "m": "MINA_USDT",
+      "lato": "compra",
+      "prezzo": 0.0455,
+      "eur": 87.87,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su MINA",
+      "motivo": "ha toccato lo stop, a 0,0455."
      }
     ],
     "operazioni": [
@@ -2640,6 +2687,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su CNPY",
       "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "t": 1798701600,
+      "m": "MINA_USDT",
+      "lato": "vendi",
+      "prezzo": 0.04368,
+      "eur": 87.87,
+      "costo": 0.1399,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su MINA (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore"
+     },
+     {
+      "t": 1798702200,
+      "m": "MINA_USDT",
+      "lato": "compra",
+      "prezzo": 0.0455,
+      "eur": 87.87,
+      "costo": 0.1399,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su MINA",
+      "motivo": "ha toccato lo stop, a 0,0455."
      }
     ],
     "giri": [
@@ -3026,16 +3097,39 @@
       "netto": -0.5537,
       "me": "Terzo tocco a 5 minuti: vendo a 0,0566. Voto più alto di 98,6 occasioni su 100; a favore: candele da 3,0% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: Bitcoin +5,0% in 24 ore, 2 condizioni in più dalla sua",
       "mu": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,0568."
+     },
+     {
+      "m": "MINA_USDT",
+      "v": -1,
+      "te": 1798701600,
+      "pe": 0.04368,
+      "tu": 1798702200,
+      "pu": 0.0455,
+      "eur": 87.87,
+      "n": 2,
+      "lordo": -3.6612,
+      "costi": 0.2799,
+      "swap": 0.0,
+      "netto": -3.941,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,04368. Voto più alto di 98,7 occasioni su 100; a favore: candele da 3,1% in media, figura che in passato è andata meglio delle altre, in lista da 1 ora; contro: rischio di 4,2% fino allo stop, Bitcoin +5,0% in 24 ore",
+      "mu": "ha toccato lo stop, a 0,0455."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798700100,
+     "deciso_il": 1798702200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5595,
-     "con_ordine": 48,
-     "senza_ordine": 5547,
+     "decisioni": 5606,
+     "con_ordine": 50,
+     "senza_ordine": 5556,
      "giornale": [
+      {
+       "t": 1798701900,
+       "ordini": [
+        "Entra su MINA"
+       ],
+       "motivo": "MINA, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798700100,
        "ordini": [
@@ -3330,7 +3424,7 @@
       -1.0
      ],
      [
-      1798700100,
+      1798702200,
       -1.0
      ]
     ],
@@ -3404,12 +3498,19 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798700100,
+     "deciso_il": 1798702200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5595,
+     "decisioni": 5606,
      "con_ordine": 2,
-     "senza_ordine": 5593,
+     "senza_ordine": 5604,
      "giornale": [
+      {
+       "t": 1798701900,
+       "ordini": [
+        "Entra su MINA"
+       ],
+       "motivo": "MINA, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798700100,
        "ordini": [
@@ -3621,6 +3722,6 @@
    }
   }
  ],
- "richieste": 1653,
- "secondi_del_giro": 99.5
+ "richieste": 1673,
+ "secondi_del_giro": 104.4
 }
