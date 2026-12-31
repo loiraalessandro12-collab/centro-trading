@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-31 11:50",
+ "aggiornato_utc": "2026-12-31 12:20",
  "lista": [
   {
    "posto": 1,
-   "moneta": "CNPY",
-   "in_24_ore_pct": 43.28,
-   "scambi_24_ore_usd": 21468319
+   "moneta": "ENJ",
+   "in_24_ore_pct": 42.22,
+   "scambi_24_ore_usd": 60653982
   },
   {
    "posto": 2,
-   "moneta": "ENJ",
-   "in_24_ore_pct": 39.11,
-   "scambi_24_ore_usd": 58938546
+   "moneta": "CNPY",
+   "in_24_ore_pct": 40.78,
+   "scambi_24_ore_usd": 23340957
   },
   {
    "posto": 3,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 23.52,
-   "scambi_24_ore_usd": 16693339
+   "moneta": "STRK",
+   "in_24_ore_pct": 23.63,
+   "scambi_24_ore_usd": 587384158
   },
   {
    "posto": 4,
-   "moneta": "MINA",
-   "in_24_ore_pct": 22.83,
-   "scambi_24_ore_usd": 31855546
+   "moneta": "PROVE",
+   "in_24_ore_pct": 23.35,
+   "scambi_24_ore_usd": 31979862
   },
   {
    "posto": 5,
-   "moneta": "STRK",
-   "in_24_ore_pct": 22.4,
-   "scambi_24_ore_usd": 578958033
+   "moneta": "TRIA",
+   "in_24_ore_pct": 19.03,
+   "scambi_24_ore_usd": 4324995
   },
   {
    "posto": 6,
-   "moneta": "ZAMA",
-   "in_24_ore_pct": 19.85,
-   "scambi_24_ore_usd": 37855471
+   "moneta": "MINA",
+   "in_24_ore_pct": 17.88,
+   "scambi_24_ore_usd": 34091345
   },
   {
    "posto": 7,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 18.68,
-   "scambi_24_ore_usd": 4728664
+   "moneta": "KGEN",
+   "in_24_ore_pct": 16.44,
+   "scambi_24_ore_usd": 7467612
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -38.31,
-   "scambi_24_ore_usd": 63819607
+   "in_24_ore_pct": -45.06,
+   "scambi_24_ore_usd": 61667882
   }
  ]
 }
