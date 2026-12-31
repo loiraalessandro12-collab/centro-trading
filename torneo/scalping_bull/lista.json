@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-31 10:45",
+ "aggiornato_utc": "2026-12-31 11:15",
  "lista": [
   {
    "posto": 1,
    "moneta": "CNPY",
-   "in_24_ore_pct": 44.25,
-   "scambi_24_ore_usd": 19922493
+   "in_24_ore_pct": 43.28,
+   "scambi_24_ore_usd": 21468319
   },
   {
    "posto": 2,
    "moneta": "ENJ",
-   "in_24_ore_pct": 41.72,
-   "scambi_24_ore_usd": 55333634
+   "in_24_ore_pct": 39.11,
+   "scambi_24_ore_usd": 58938546
   },
   {
    "posto": 3,
    "moneta": "TURBO",
-   "in_24_ore_pct": 30.11,
-   "scambi_24_ore_usd": 13237773
+   "in_24_ore_pct": 23.52,
+   "scambi_24_ore_usd": 16693339
   },
   {
    "posto": 4,
    "moneta": "MINA",
-   "in_24_ore_pct": 22.88,
-   "scambi_24_ore_usd": 29054079
+   "in_24_ore_pct": 22.83,
+   "scambi_24_ore_usd": 31855546
   },
   {
    "posto": 5,
    "moneta": "STRK",
-   "in_24_ore_pct": 22.37,
-   "scambi_24_ore_usd": 578137511
+   "in_24_ore_pct": 22.4,
+   "scambi_24_ore_usd": 578958033
   },
   {
    "posto": 6,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 21.0,
-   "scambi_24_ore_usd": 4668998
+   "moneta": "ZAMA",
+   "in_24_ore_pct": 19.85,
+   "scambi_24_ore_usd": 37855471
   },
   {
    "posto": 7,
-   "moneta": "ZAMA",
-   "in_24_ore_pct": 19.98,
-   "scambi_24_ore_usd": 38169604
+   "moneta": "JELLYJELLY",
+   "in_24_ore_pct": 18.68,
+   "scambi_24_ore_usd": 4728664
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -32.29,
-   "scambi_24_ore_usd": 62951461
+   "in_24_ore_pct": -38.31,
+   "scambi_24_ore_usd": 63819607
   }
  ]
 }
