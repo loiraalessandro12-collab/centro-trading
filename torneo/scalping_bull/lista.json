@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2026-12-31 20:25",
+ "aggiornato_utc": "2026-12-31 21:00",
  "lista": [
   {
    "posto": 1,
    "moneta": "TRIA",
-   "in_24_ore_pct": 49.52,
-   "scambi_24_ore_usd": 42353560
+   "in_24_ore_pct": 45.32,
+   "scambi_24_ore_usd": 43354394
   },
   {
    "posto": 2,
    "moneta": "CNPY",
-   "in_24_ore_pct": 35.49,
-   "scambi_24_ore_usd": 31740693
+   "in_24_ore_pct": 44.93,
+   "scambi_24_ore_usd": 32587847
   },
   {
    "posto": 3,
    "moneta": "TURBO",
-   "in_24_ore_pct": 24.81,
-   "scambi_24_ore_usd": 31255242
+   "in_24_ore_pct": 21.75,
+   "scambi_24_ore_usd": 32336782
   },
   {
    "posto": 4,
    "moneta": "MINA",
-   "in_24_ore_pct": 20.66,
-   "scambi_24_ore_usd": 44723694
+   "in_24_ore_pct": 21.15,
+   "scambi_24_ore_usd": 45439212
   },
   {
    "posto": 5,
    "moneta": "TRUST",
-   "in_24_ore_pct": 10.64,
-   "scambi_24_ore_usd": 7003325
+   "in_24_ore_pct": 11.51,
+   "scambi_24_ore_usd": 7050121
   },
   {
    "posto": 6,
    "moneta": "PROVE",
-   "in_24_ore_pct": 10.56,
-   "scambi_24_ore_usd": 36255336
+   "in_24_ore_pct": 10.44,
+   "scambi_24_ore_usd": 36373144
   },
   {
    "posto": 7,
    "moneta": "HYPE",
-   "in_24_ore_pct": 9.12,
-   "scambi_24_ore_usd": 254787801
+   "in_24_ore_pct": 10.1,
+   "scambi_24_ore_usd": 258090620
   },
   {
    "posto": -1,
    "moneta": "HOME",
-   "in_24_ore_pct": -25.09,
-   "scambi_24_ore_usd": 237260260
+   "in_24_ore_pct": -26.51,
+   "scambi_24_ore_usd": 238488446
   }
  ]
 }
