@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2026-12-31 06:25",
- "aggiornato_roma": "2026-12-31 07:25",
+ "aggiornato_utc": "2026-12-31 06:30",
+ "aggiornato_roma": "2026-12-31 07:30",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -65,7 +65,7 @@
  ],
  "controllo_operazioni_chiuse": {
   "ok": false,
-  "operazioni_controllate": 82,
+  "operazioni_controllate": 86,
   "differenze": [
    {
     "id": "v_bull_rischio1",
@@ -256,10 +256,10 @@
  "riepilogo": {
   "combinazioni": 3,
   "con_posizione_aperta": 0,
-  "operazioni_chiuse": 43,
-  "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 5564,
-  "occasioni_buone": 28
+  "operazioni_chiuse": 45,
+  "operazioni_nuove_in_questo_giro": 4,
+  "occasioni_guardate": 5570,
+  "occasioni_buone": 29
  },
  "combinazioni": [
   {
@@ -270,12 +270,12 @@
    "nome": "Bot Scalping The Bull, rischio 1%",
    "timeframe": "5m e 30m",
    "variante": "rischio1",
-   "capitale_eur": 96.2646,
-   "risultato_pct": -3.7354,
-   "capitale_costi_doppi_eur": 95.2567,
-   "operazioni": 21,
+   "capitale_eur": 95.5351,
+   "risultato_pct": -4.4649,
+   "capitale_costi_doppi_eur": 94.4806,
+   "operazioni": 22,
    "vinte": 10,
-   "perse": 11,
+   "perse": 12,
    "liquidazioni": 0,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -283,13 +283,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-30 09:45",
-    "uscita_roma": "2026-12-30 10:00",
+    "entrata_roma": "2026-12-31 07:25",
+    "uscita_roma": "2026-12-31 07:30",
     "lato": "short",
-    "mercato": "YB_USDT",
-    "pct_dopo_costi": "1.8269",
-    "conto_pct_dopo_costi": "0.3730",
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60. USCITA: è arrivato al traguardo, a 0,066091."
+    "mercato": "ENJ_USDT",
+    "pct_dopo_costi": "-4.2396",
+    "conto_pct_dopo_costi": "-0.7579",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: ha toccato lo stop, a 0,0265."
    },
    "riga_gara": {
     "id": "v_bull_rischio1",
@@ -298,24 +298,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 96.264628,
-    "rendimento": -0.037354,
+    "valore": 95.53507,
+    "rendimento": -0.044649,
     "pesi": {},
-    "n_ordini": 42,
+    "n_ordini": 44,
     "ultimo_ordine": {
-     "tempo": 1798621200,
-     "mercato": "YB_USDT",
+     "tempo": 1798698600,
+     "mercato": "ENJ_USDT",
      "lato": "compra",
-     "prezzo": 0.0660912,
-     "importo_eur": 19.58,
-     "costo_eur": 0.0169,
-     "peso_prima": -0.204,
+     "prezzo": 0.0265,
+     "importo_eur": 17.21,
+     "costo_eur": 0.0274,
+     "peso_prima": -0.179,
      "peso_dopo": 0.0,
-     "conto_eur": 96.2646,
-     "motivo": "è arrivato al traguardo, a 0,066091.",
-     "cosa": "Chiude il short su YB"
+     "conto_eur": 95.5351,
+     "motivo": "ha toccato lo stop, a 0,0265.",
+     "cosa": "Chiude il short su ENJ"
     },
-    "costi": 1.0638,
+    "costi": 1.1186,
     "curva": [
      [
       1798240200,
@@ -346,33 +346,11 @@
       -0.0374
      ],
      [
-      1798698300,
-      -0.0374
+      1798698600,
+      -0.0446
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798510800,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.013401,
-      "eur": 30.44,
-      "prima": 0.0,
-      "dopo": -0.312,
-      "cosa": "Va short su HOME (0 → 31%)",
-      "motivo": "Terzo tocco a 5 minuti: vendo a 0,013401. Voto più alto di 99,5 occasioni su 100; a favore: candele da 2,1% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
-     },
-     {
-      "t": 1798511400,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013443,
-      "eur": 30.44,
-      "prima": -0.312,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013443."
-     },
      {
       "t": 1798515000,
       "m": "HOME_USDT",
@@ -570,6 +548,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su YB",
       "motivo": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "t": 1798698300,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0255,
+      "eur": 17.21,
+      "prima": 0.0,
+      "dopo": -0.179,
+      "cosa": "Va short su ENJ (0 → 18%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798698600,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0265,
+      "eur": 17.21,
+      "prima": -0.179,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "ha toccato lo stop, a 0,0265."
      }
     ],
     "operazioni": [
@@ -1076,6 +1076,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su YB",
       "motivo": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "t": 1798698300,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0255,
+      "eur": 17.21,
+      "costo": 0.0274,
+      "prima": 0.0,
+      "dopo": -0.179,
+      "cosa": "Va short su ENJ (0 → 18%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798698600,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0265,
+      "eur": 17.21,
+      "costo": 0.0274,
+      "prima": -0.179,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "ha toccato lo stop, a 0,0265."
      }
     ],
     "giri": [
@@ -1414,16 +1438,39 @@
       "netto": 0.3577,
       "me": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
       "mu": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798698300,
+      "pe": 0.0255,
+      "tu": 1798698600,
+      "pu": 0.0265,
+      "eur": 17.21,
+      "n": 2,
+      "lordo": -0.6748,
+      "costi": 0.0547,
+      "swap": 0.0,
+      "netto": -0.7296,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "ha toccato lo stop, a 0,0265."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798698300,
+     "deciso_il": 1798698600,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5564,
-     "con_ordine": 42,
-     "senza_ordine": 5522,
+     "decisioni": 5570,
+     "con_ordine": 44,
+     "senza_ordine": 5526,
      "giornale": [
+      {
+       "t": 1798698600,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798621200,
        "ordini": [],
@@ -1616,12 +1663,12 @@
    "nome": "Bot Scalping The Bull, leva 10 prudente",
    "timeframe": "5m e 30m",
    "variante": "leva10",
-   "capitale_eur": 87.0419,
-   "risultato_pct": -12.9581,
-   "capitale_costi_doppi_eur": 82.922,
-   "operazioni": 21,
+   "capitale_eur": 83.3517,
+   "risultato_pct": -16.6483,
+   "capitale_costi_doppi_eur": 79.1424,
+   "operazioni": 22,
    "vinte": 10,
-   "perse": 11,
+   "perse": 12,
    "liquidazioni": 1,
    "conto_azzerato": null,
    "posizione_adesso": "fuori",
@@ -1629,13 +1676,13 @@
    "posizioni": [],
    "perche_adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
    "ultima_operazione": {
-    "entrata_roma": "2026-12-30 09:45",
-    "uscita_roma": "2026-12-30 10:00",
+    "entrata_roma": "2026-12-31 07:25",
+    "uscita_roma": "2026-12-31 07:30",
     "lato": "short",
-    "mercato": "YB_USDT",
-    "pct_dopo_costi": "1.8269",
-    "conto_pct_dopo_costi": "1.8269",
-    "perche": "ENTRATA: Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60. USCITA: è arrivato al traguardo, a 0,066091."
+    "mercato": "ENJ_USDT",
+    "pct_dopo_costi": "-4.2396",
+    "conto_pct_dopo_costi": "-4.2396",
+    "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60. USCITA: ha toccato lo stop, a 0,0265."
    },
    "riga_gara": {
     "id": "v_bull_leva10",
@@ -1644,24 +1691,24 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 87.041938,
-    "rendimento": -0.129581,
+    "valore": 83.351691,
+    "rendimento": -0.166483,
     "pesi": {},
-    "n_ordini": 42,
+    "n_ordini": 44,
     "ultimo_ordine": {
-     "tempo": 1798621200,
-     "mercato": "YB_USDT",
+     "tempo": 1798698600,
+     "mercato": "ENJ_USDT",
      "lato": "compra",
-     "prezzo": 0.0660912,
-     "importo_eur": 85.48,
-     "costo_eur": 0.074,
+     "prezzo": 0.0265,
+     "importo_eur": 87.04,
+     "costo_eur": 0.1384,
      "peso_prima": -1.0,
      "peso_dopo": 0.0,
-     "conto_eur": 87.0419,
-     "motivo": "è arrivato al traguardo, a 0,066091.",
-     "cosa": "Chiude il short su YB"
+     "conto_eur": 83.3517,
+     "motivo": "ha toccato lo stop, a 0,0265.",
+     "cosa": "Chiude il short su ENJ"
     },
-    "costi": 7.4616,
+    "costi": 7.7384,
     "curva": [
      [
       1798240200,
@@ -1692,33 +1739,11 @@
       -0.1296
      ],
      [
-      1798698300,
-      -0.1296
+      1798698600,
+      -0.1665
      ]
     ],
     "ordini_recenti": [
-     {
-      "t": 1798510800,
-      "m": "HOME_USDT",
-      "lato": "vendi",
-      "prezzo": 0.013401,
-      "eur": 92.21,
-      "prima": 0.0,
-      "dopo": -1.0,
-      "cosa": "Va short su HOME (0 → 100%)",
-      "motivo": "Terzo tocco a 5 minuti: vendo a 0,013401. Voto più alto di 99,5 occasioni su 100; a favore: candele da 2,1% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: sul giornaliero sta sopra la EMA 60, ultime candele rosse"
-     },
-     {
-      "t": 1798511400,
-      "m": "HOME_USDT",
-      "lato": "compra",
-      "prezzo": 0.013443,
-      "eur": 92.21,
-      "prima": -1.0,
-      "dopo": 0.0,
-      "cosa": "Chiude il short su HOME",
-      "motivo": "una candela ha chiuso di nuovo sopra il livello: la figura non vale più, a 0,013443."
-     },
      {
       "t": 1798515000,
       "m": "HOME_USDT",
@@ -1916,6 +1941,28 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su YB",
       "motivo": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "t": 1798698300,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0255,
+      "eur": 87.04,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798698600,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0265,
+      "eur": 87.04,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "ha toccato lo stop, a 0,0265."
      }
     ],
     "operazioni": [
@@ -2422,6 +2469,30 @@
       "dopo": 0.0,
       "cosa": "Chiude il short su YB",
       "motivo": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "t": 1798698300,
+      "m": "ENJ_USDT",
+      "lato": "vendi",
+      "prezzo": 0.0255,
+      "eur": 87.04,
+      "costo": 0.1384,
+      "prima": 0.0,
+      "dopo": -1.0,
+      "cosa": "Va short su ENJ (0 → 100%)",
+      "motivo": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60"
+     },
+     {
+      "t": 1798698600,
+      "m": "ENJ_USDT",
+      "lato": "compra",
+      "prezzo": 0.0265,
+      "eur": 87.04,
+      "costo": 0.1384,
+      "prima": -1.0,
+      "dopo": 0.0,
+      "cosa": "Chiude il short su ENJ",
+      "motivo": "ha toccato lo stop, a 0,0265."
      }
     ],
     "giri": [
@@ -2760,16 +2831,39 @@
       "netto": 1.5616,
       "me": "Terzo tocco a 5 minuti: vendo a 0,06744. Voto più alto di 98,8 occasioni su 100; a favore: candele da 3,3% in media, esce subito se richiude oltre il livello, traguardo a 2,0%; contro: scambi sotto la media, sul giornaliero sta sopra la EMA 60",
       "mu": "è arrivato al traguardo, a 0,066091."
+     },
+     {
+      "m": "ENJ_USDT",
+      "v": -1,
+      "te": 1798698300,
+      "pe": 0.0255,
+      "tu": 1798698600,
+      "pu": 0.0265,
+      "eur": 87.04,
+      "n": 2,
+      "lordo": -3.4134,
+      "costi": 0.2768,
+      "swap": 0.0,
+      "netto": -3.6902,
+      "me": "Viagra al rialzo a 5 minuti: vendo a 0,0255. Voto più alto di 99,7 occasioni su 100; a favore: candele da 3,7% in media, figura che in passato è andata meglio delle altre, +54,8% in 24 ore; contro: rischio di 4,0% fino allo stop, sul giornaliero sta sopra la EMA 60",
+      "mu": "ha toccato lo stop, a 0,0265."
      }
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798698300,
+     "deciso_il": 1798698600,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5564,
-     "con_ordine": 42,
-     "senza_ordine": 5522,
+     "decisioni": 5570,
+     "con_ordine": 44,
+     "senza_ordine": 5526,
      "giornale": [
+      {
+       "t": 1798698600,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798621200,
        "ordini": [],
@@ -3038,7 +3132,7 @@
       -1.0
      ],
      [
-      1798698300,
+      1798698600,
       -1.0
      ]
     ],
@@ -3112,12 +3206,19 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798698300,
+     "deciso_il": 1798698600,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 5564,
+     "decisioni": 5570,
      "con_ordine": 2,
-     "senza_ordine": 5562,
+     "senza_ordine": 5568,
      "giornale": [
+      {
+       "t": 1798698600,
+       "ordini": [
+        "Entra su ENJ"
+       ],
+       "motivo": "ENJ, «Viagra al rialzo» al ribasso a 5 minuti: entra"
+      },
       {
        "t": 1798621200,
        "ordini": [],
@@ -3303,6 +3404,6 @@
    }
   }
  ],
- "richieste": 1649,
- "secondi_del_giro": 100.9
+ "richieste": 1650,
+ "secondi_del_giro": 97.8
 }
