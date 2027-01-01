@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-01 02:50",
+ "aggiornato_utc": "2027-01-01 03:25",
  "lista": [
   {
    "posto": 1,
    "moneta": "TRIA",
-   "in_24_ore_pct": 40.53,
-   "scambi_24_ore_usd": 48392620
+   "in_24_ore_pct": 28.4,
+   "scambi_24_ore_usd": 49959612
   },
   {
    "posto": 2,
    "moneta": "TRUST",
-   "in_24_ore_pct": 13.11,
-   "scambi_24_ore_usd": 5539502
+   "in_24_ore_pct": 13.22,
+   "scambi_24_ore_usd": 5442679
   },
   {
    "posto": 3,
-   "moneta": "KMNO",
-   "in_24_ore_pct": 12.49,
-   "scambi_24_ore_usd": 4267840
+   "moneta": "TURBO",
+   "in_24_ore_pct": 12.71,
+   "scambi_24_ore_usd": 35252255
   },
   {
    "posto": 4,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 11.78,
-   "scambi_24_ore_usd": 35043305
+   "moneta": "MINA",
+   "in_24_ore_pct": 12.15,
+   "scambi_24_ore_usd": 47491341
   },
   {
    "posto": 5,
-   "moneta": "MINA",
-   "in_24_ore_pct": 11.08,
-   "scambi_24_ore_usd": 47227210
+   "moneta": "KMNO",
+   "in_24_ore_pct": 6.06,
+   "scambi_24_ore_usd": 4872571
   },
   {
    "posto": 6,
    "moneta": "CNPY",
-   "in_24_ore_pct": 5.97,
-   "scambi_24_ore_usd": 36098472
+   "in_24_ore_pct": 4.35,
+   "scambi_24_ore_usd": 36204555
   },
   {
    "posto": 7,
    "moneta": "ZAMA",
-   "in_24_ore_pct": 5.47,
-   "scambi_24_ore_usd": 36795337
+   "in_24_ore_pct": 3.44,
+   "scambi_24_ore_usd": 36408155
   },
   {
    "posto": -1,
-   "moneta": "HOME",
-   "in_24_ore_pct": -26.77,
-   "scambi_24_ore_usd": 246458208
+   "moneta": "RIVER",
+   "in_24_ore_pct": -25.47,
+   "scambi_24_ore_usd": 89513075
   }
  ]
 }
