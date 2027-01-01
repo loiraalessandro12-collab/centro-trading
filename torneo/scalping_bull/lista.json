@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-01 22:40",
+ "aggiornato_utc": "2027-01-01 23:15",
  "lista": [
   {
    "posto": 1,
    "moneta": "BICO",
-   "in_24_ore_pct": 33.03,
-   "scambi_24_ore_usd": 134010694
+   "in_24_ore_pct": 31.46,
+   "scambi_24_ore_usd": 134866804
   },
   {
    "posto": 2,
    "moneta": "POPCAT",
-   "in_24_ore_pct": 18.47,
-   "scambi_24_ore_usd": 19433406
+   "in_24_ore_pct": 17.8,
+   "scambi_24_ore_usd": 19597181
   },
   {
    "posto": 3,
    "moneta": "FARTCOIN",
-   "in_24_ore_pct": 14.31,
-   "scambi_24_ore_usd": 27753825
+   "in_24_ore_pct": 11.62,
+   "scambi_24_ore_usd": 28438679
   },
   {
    "posto": 4,
    "moneta": "UB",
-   "in_24_ore_pct": 12.18,
-   "scambi_24_ore_usd": 5029308
+   "in_24_ore_pct": 9.9,
+   "scambi_24_ore_usd": 5260292
   },
   {
    "posto": 5,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 9.47,
-   "scambi_24_ore_usd": 26179957
+   "moneta": "CASHCAT",
+   "in_24_ore_pct": 7.15,
+   "scambi_24_ore_usd": 7201303
   },
   {
    "posto": 6,
-   "moneta": "CNPY",
-   "in_24_ore_pct": 9.01,
-   "scambi_24_ore_usd": 19082269
+   "moneta": "VVV",
+   "in_24_ore_pct": 6.07,
+   "scambi_24_ore_usd": 32834865
   },
   {
    "posto": 7,
-   "moneta": "QUANT",
-   "in_24_ore_pct": 8.66,
-   "scambi_24_ore_usd": 7830403
+   "moneta": "TURBO",
+   "in_24_ore_pct": 5.98,
+   "scambi_24_ore_usd": 26426211
   },
   {
    "posto": -1,
    "moneta": "TRIA",
-   "in_24_ore_pct": -15.63,
-   "scambi_24_ore_usd": 19891989
+   "in_24_ore_pct": -19.37,
+   "scambi_24_ore_usd": 18742205
   }
  ]
 }
