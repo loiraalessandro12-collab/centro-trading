@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2027-01-01 21:40",
- "aggiornato_roma": "2027-01-01 22:40",
+ "aggiornato_utc": "2027-01-01 22:10",
+ "aggiornato_roma": "2027-01-01 23:10",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,50 +17,50 @@
   {
    "posto": 1,
    "moneta": "BICO",
-   "in_24_ore_pct": 39.37,
-   "scambi_24_ore_usd": 130807273
+   "in_24_ore_pct": 33.03,
+   "scambi_24_ore_usd": 134010694
   },
   {
    "posto": 2,
    "moneta": "POPCAT",
-   "in_24_ore_pct": 19.19,
-   "scambi_24_ore_usd": 18372872
+   "in_24_ore_pct": 18.47,
+   "scambi_24_ore_usd": 19433406
   },
   {
    "posto": 3,
    "moneta": "FARTCOIN",
-   "in_24_ore_pct": 18.02,
-   "scambi_24_ore_usd": 26288296
+   "in_24_ore_pct": 14.31,
+   "scambi_24_ore_usd": 27753825
   },
   {
    "posto": 4,
-   "moneta": "QUANT",
-   "in_24_ore_pct": 14.35,
-   "scambi_24_ore_usd": 6124664
+   "moneta": "UB",
+   "in_24_ore_pct": 12.18,
+   "scambi_24_ore_usd": 5029308
   },
   {
    "posto": 5,
-   "moneta": "UB",
-   "in_24_ore_pct": 13.77,
-   "scambi_24_ore_usd": 4790731
+   "moneta": "TURBO",
+   "in_24_ore_pct": 9.47,
+   "scambi_24_ore_usd": 26179957
   },
   {
    "posto": 6,
-   "moneta": "CASHCAT",
-   "in_24_ore_pct": 11.57,
-   "scambi_24_ore_usd": 6636392
+   "moneta": "CNPY",
+   "in_24_ore_pct": 9.01,
+   "scambi_24_ore_usd": 19082269
   },
   {
    "posto": 7,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 8.98,
-   "scambi_24_ore_usd": 26028619
+   "moneta": "QUANT",
+   "in_24_ore_pct": 8.66,
+   "scambi_24_ore_usd": 7830403
   },
   {
    "posto": -1,
-   "moneta": "HOME",
-   "in_24_ore_pct": -12.59,
-   "scambi_24_ore_usd": 147891589
+   "moneta": "TRIA",
+   "in_24_ore_pct": -15.63,
+   "scambi_24_ore_usd": 19891989
   }
  ],
  "controllo_operazioni_chiuse": {
@@ -73,7 +73,7 @@
   "con_posizione_aperta": 0,
   "operazioni_chiuse": 59,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 7196,
+  "occasioni_guardate": 7213,
   "occasioni_buone": 38
  },
  "combinazioni": [
@@ -165,7 +165,7 @@
       -0.0441
      ],
      [
-      1798839600,
+      1798841400,
       -0.0453
      ]
     ],
@@ -1557,11 +1557,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798839600,
+     "deciso_il": 1798841400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7196,
+     "decisioni": 7213,
      "con_ordine": 58,
-     "senza_ordine": 7138,
+     "senza_ordine": 7155,
      "giornale": [
       {
        "t": 1798800000,
@@ -1901,7 +1901,7 @@
       -0.1563
      ],
      [
-      1798839600,
+      1798841400,
       -0.1627
      ]
     ],
@@ -3293,11 +3293,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798839600,
+     "deciso_il": 1798841400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7196,
+     "decisioni": 7213,
      "con_ordine": 58,
-     "senza_ordine": 7138,
+     "senza_ordine": 7155,
      "giornale": [
       {
        "t": 1798800000,
@@ -3637,7 +3637,7 @@
       -1.0
      ],
      [
-      1798839600,
+      1798841400,
       -1.0
      ]
     ],
@@ -3711,11 +3711,11 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798839600,
+     "deciso_il": 1798841400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7196,
+     "decisioni": 7213,
      "con_ordine": 2,
-     "senza_ordine": 7194,
+     "senza_ordine": 7211,
      "giornale": [
       {
        "t": 1798800000,
@@ -3968,6 +3968,6 @@
    }
   }
  ],
- "richieste": 523,
- "secondi_del_giro": 29.9
+ "richieste": 504,
+ "secondi_del_giro": 29.4
 }
