@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2027-01-01 11:05",
- "aggiornato_roma": "2027-01-01 12:05",
+ "aggiornato_utc": "2027-01-01 11:35",
+ "aggiornato_roma": "2027-01-01 12:35",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -73,7 +73,7 @@
   "con_posizione_aperta": 2,
   "operazioni_chiuse": 57,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 6745,
+  "occasioni_guardate": 6757,
   "occasioni_buone": 38
  },
  "combinazioni": [
@@ -104,9 +104,9 @@
     "prezzo_entrata": 0.010902,
     "stop": 0.01168,
     "obiettivo": 0.010259812417577044,
-    "prezzo_adesso": 0.011245,
-    "guadagno_eur": -0.545,
-    "guadagno_pct_del_valore": -3.4627,
+    "prezzo_adesso": 0.011307,
+    "guadagno_eur": -0.6347,
+    "guadagno_pct_del_valore": -4.0326,
     "valore_eur": 15.7402,
     "leva": 0.165,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60"
@@ -122,15 +122,15 @@
      "prezzo_entrata": 0.010902,
      "stop": 0.01168,
      "obiettivo": 0.010259812417577044,
-     "prezzo_adesso": 0.011245,
-     "guadagno_eur": -0.545,
-     "guadagno_pct_del_valore": -3.4627,
+     "prezzo_adesso": 0.011307,
+     "guadagno_eur": -0.6347,
+     "guadagno_pct_del_valore": -4.0326,
      "valore_eur": 15.7402,
      "leva": 0.165,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60"
     }
    ],
-   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,55 €",
+   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,63 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-31 10:05",
     "uscita_roma": "2026-12-31 10:10",
@@ -147,8 +147,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 95.046285,
-    "rendimento": -0.049537,
+    "valore": 94.956585,
+    "rendimento": -0.050434,
     "pesi": {
      "BICO_USDT": -0.1647
     },
@@ -201,8 +201,8 @@
       -0.0441
      ],
      [
-      1798801500,
-      -0.0495
+      1798803300,
+      -0.0504
      ]
     ],
     "ordini_recenti": [
@@ -1564,12 +1564,12 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,55 €",
-     "deciso_il": 1798801500,
+     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,63 €",
+     "deciso_il": 1798803300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6745,
+     "decisioni": 6757,
      "con_ordine": 57,
-     "senza_ordine": 6688,
+     "senza_ordine": 6700,
      "giornale": [
       {
        "t": 1798800000,
@@ -1848,9 +1848,9 @@
     "prezzo_entrata": 0.010902,
     "stop": 0.01168,
     "obiettivo": 0.010259812417577044,
-    "prezzo_adesso": 0.011245,
-    "guadagno_eur": -2.9214,
-    "guadagno_pct_del_valore": -3.4627,
+    "prezzo_adesso": 0.011307,
+    "guadagno_eur": -3.4022,
+    "guadagno_pct_del_valore": -4.0326,
     "valore_eur": 84.3678,
     "leva": 10,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60",
@@ -1869,9 +1869,9 @@
      "prezzo_entrata": 0.010902,
      "stop": 0.01168,
      "obiettivo": 0.010259812417577044,
-     "prezzo_adesso": 0.011245,
-     "guadagno_eur": -2.9214,
-     "guadagno_pct_del_valore": -3.4627,
+     "prezzo_adesso": 0.011307,
+     "guadagno_eur": -3.4022,
+     "guadagno_pct_del_valore": -4.0326,
      "valore_eur": 84.3678,
      "leva": 10,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60",
@@ -1880,7 +1880,7 @@
      "liquidata": false
     }
    ],
-   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -2,92 €",
+   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -3,40 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-31 10:05",
     "uscita_roma": "2026-12-31 10:10",
@@ -1897,8 +1897,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 81.44636,
-    "rendimento": -0.185536,
+    "valore": 80.96556,
+    "rendimento": -0.190344,
     "pesi": {
      "BICO_USDT": -1.0
     },
@@ -1951,8 +1951,8 @@
       -0.1563
      ],
      [
-      1798801500,
-      -0.1855
+      1798803300,
+      -0.1903
      ]
     ],
     "ordini_recenti": [
@@ -3314,12 +3314,12 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -2,92 €",
-     "deciso_il": 1798801500,
+     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -3,40 €",
+     "deciso_il": 1798803300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6745,
+     "decisioni": 6757,
      "con_ordine": 57,
-     "senza_ordine": 6688,
+     "senza_ordine": 6700,
      "giornale": [
       {
        "t": 1798800000,
@@ -3659,7 +3659,7 @@
       -1.0
      ],
      [
-      1798801500,
+      1798803300,
       -1.0
      ]
     ],
@@ -3733,11 +3733,11 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798801500,
+     "deciso_il": 1798803300,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6745,
+     "decisioni": 6757,
      "con_ordine": 2,
-     "senza_ordine": 6743,
+     "senza_ordine": 6755,
      "giornale": [
       {
        "t": 1798800000,
@@ -3990,6 +3990,6 @@
    }
   }
  ],
- "richieste": 527,
- "secondi_del_giro": 30.8
+ "richieste": 526,
+ "secondi_del_giro": 30.5
 }
