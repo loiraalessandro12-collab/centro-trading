@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-01 07:50",
+ "aggiornato_utc": "2027-01-01 08:25",
  "lista": [
   {
    "posto": 1,
-   "moneta": "ACU",
-   "in_24_ore_pct": 28.75,
-   "scambi_24_ore_usd": 11883862
+   "moneta": "TRIA",
+   "in_24_ore_pct": 28.38,
+   "scambi_24_ore_usd": 55236529
   },
   {
    "posto": 2,
-   "moneta": "TRIA",
-   "in_24_ore_pct": 26.88,
-   "scambi_24_ore_usd": 54594021
+   "moneta": "ACU",
+   "in_24_ore_pct": 20.2,
+   "scambi_24_ore_usd": 13351451
   },
   {
    "posto": 3,
    "moneta": "BICO",
-   "in_24_ore_pct": 21.78,
-   "scambi_24_ore_usd": 14131662
+   "in_24_ore_pct": 19.52,
+   "scambi_24_ore_usd": 19882792
   },
   {
    "posto": 4,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 9.68,
-   "scambi_24_ore_usd": 32245593
+   "moneta": "O",
+   "in_24_ore_pct": 13.63,
+   "scambi_24_ore_usd": 8184338
   },
   {
    "posto": 5,
-   "moneta": "KMNO",
-   "in_24_ore_pct": 7.12,
-   "scambi_24_ore_usd": 5232066
+   "moneta": "TURBO",
+   "in_24_ore_pct": 9.39,
+   "scambi_24_ore_usd": 32184620
   },
   {
    "posto": 6,
    "moneta": "TRUST",
-   "in_24_ore_pct": 5.58,
-   "scambi_24_ore_usd": 5416174
+   "in_24_ore_pct": 6.07,
+   "scambi_24_ore_usd": 5389569
   },
   {
    "posto": 7,
-   "moneta": "O",
-   "in_24_ore_pct": 5.39,
-   "scambi_24_ore_usd": 8602136
+   "moneta": "KMNO",
+   "in_24_ore_pct": 4.9,
+   "scambi_24_ore_usd": 5248302
   },
   {
    "posto": -1,
    "moneta": "RIVER",
-   "in_24_ore_pct": -21.04,
-   "scambi_24_ore_usd": 86742829
+   "in_24_ore_pct": -22.71,
+   "scambi_24_ore_usd": 86256465
   }
  ]
 }
