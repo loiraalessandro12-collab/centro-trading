@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-01 09:30",
+ "aggiornato_utc": "2027-01-01 10:00",
  "lista": [
   {
    "posto": 1,
    "moneta": "BICO",
-   "in_24_ore_pct": 22.61,
-   "scambi_24_ore_usd": 23679652
+   "in_24_ore_pct": 54.14,
+   "scambi_24_ore_usd": 37439398
   },
   {
    "posto": 2,
    "moneta": "TRIA",
-   "in_24_ore_pct": 18.07,
-   "scambi_24_ore_usd": 56765988
+   "in_24_ore_pct": 11.73,
+   "scambi_24_ore_usd": 57661360
   },
   {
    "posto": 3,
    "moneta": "O",
-   "in_24_ore_pct": 11.61,
-   "scambi_24_ore_usd": 8064222
+   "in_24_ore_pct": 9.75,
+   "scambi_24_ore_usd": 8107505
   },
   {
    "posto": 4,
    "moneta": "ACU",
-   "in_24_ore_pct": 9.74,
-   "scambi_24_ore_usd": 14187820
+   "in_24_ore_pct": 5.86,
+   "scambi_24_ore_usd": 13856713
   },
   {
    "posto": 5,
-   "moneta": "KMNO",
-   "in_24_ore_pct": 4.73,
-   "scambi_24_ore_usd": 5193270
+   "moneta": "BTW",
+   "in_24_ore_pct": 2.21,
+   "scambi_24_ore_usd": 94275478
   },
   {
    "posto": 6,
-   "moneta": "TURBO",
-   "in_24_ore_pct": 3.6,
-   "scambi_24_ore_usd": 31508756
+   "moneta": "MMT",
+   "in_24_ore_pct": 2.13,
+   "scambi_24_ore_usd": 5558580
   },
   {
    "posto": 7,
-   "moneta": "MMT",
-   "in_24_ore_pct": 1.92,
-   "scambi_24_ore_usd": 6355972
+   "moneta": "HYPE",
+   "in_24_ore_pct": 1.77,
+   "scambi_24_ore_usd": 175266024
   },
   {
    "posto": -1,
-   "moneta": "ENJ",
-   "in_24_ore_pct": -24.12,
-   "scambi_24_ore_usd": 21448547
+   "moneta": "RIVER",
+   "in_24_ore_pct": -25.07,
+   "scambi_24_ore_usd": 85689503
   }
  ]
 }
