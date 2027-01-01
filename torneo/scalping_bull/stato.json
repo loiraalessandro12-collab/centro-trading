@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2027-01-01 11:35",
- "aggiornato_roma": "2027-01-01 12:35",
+ "aggiornato_utc": "2027-01-01 12:10",
+ "aggiornato_roma": "2027-01-01 13:10",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -17,50 +17,50 @@
   {
    "posto": 1,
    "moneta": "BICO",
-   "in_24_ore_pct": 64.52,
-   "scambi_24_ore_usd": 55939722
+   "in_24_ore_pct": 62.3,
+   "scambi_24_ore_usd": 68079724
   },
   {
    "posto": 2,
-   "moneta": "O",
-   "in_24_ore_pct": 7.33,
-   "scambi_24_ore_usd": 8097862
+   "moneta": "TRIA",
+   "in_24_ore_pct": 13.99,
+   "scambi_24_ore_usd": 56467782
   },
   {
    "posto": 3,
-   "moneta": "TRIA",
-   "in_24_ore_pct": 6.39,
-   "scambi_24_ore_usd": 57569838
+   "moneta": "BTW",
+   "in_24_ore_pct": 11.84,
+   "scambi_24_ore_usd": 90712073
   },
   {
    "posto": 4,
-   "moneta": "PIEVERSE",
-   "in_24_ore_pct": 5.34,
-   "scambi_24_ore_usd": 35368401
+   "moneta": "O",
+   "in_24_ore_pct": 6.76,
+   "scambi_24_ore_usd": 7984090
   },
   {
    "posto": 5,
-   "moneta": "BTW",
-   "in_24_ore_pct": 4.67,
-   "scambi_24_ore_usd": 93911917
+   "moneta": "FARTCOIN",
+   "in_24_ore_pct": 6.47,
+   "scambi_24_ore_usd": 7820925
   },
   {
    "posto": 6,
-   "moneta": "TIA",
-   "in_24_ore_pct": 4.06,
-   "scambi_24_ore_usd": 4668480
+   "moneta": "PIEVERSE",
+   "in_24_ore_pct": 6.45,
+   "scambi_24_ore_usd": 34326047
   },
   {
    "posto": 7,
    "moneta": "WLFI",
-   "in_24_ore_pct": 4.05,
-   "scambi_24_ore_usd": 5974705
+   "in_24_ore_pct": 3.73,
+   "scambi_24_ore_usd": 5709223
   },
   {
    "posto": -1,
    "moneta": "RIVER",
-   "in_24_ore_pct": -24.68,
-   "scambi_24_ore_usd": 85670484
+   "in_24_ore_pct": -26.18,
+   "scambi_24_ore_usd": 85227508
   }
  ],
  "controllo_operazioni_chiuse": {
@@ -73,7 +73,7 @@
   "con_posizione_aperta": 2,
   "operazioni_chiuse": 57,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 6757,
+  "occasioni_guardate": 6782,
   "occasioni_buone": 38
  },
  "combinazioni": [
@@ -104,9 +104,9 @@
     "prezzo_entrata": 0.010902,
     "stop": 0.01168,
     "obiettivo": 0.010259812417577044,
-    "prezzo_adesso": 0.011307,
-    "guadagno_eur": -0.6347,
-    "guadagno_pct_del_valore": -4.0326,
+    "prezzo_adesso": 0.010692,
+    "guadagno_eur": 0.1795,
+    "guadagno_pct_del_valore": 1.1405,
     "valore_eur": 15.7402,
     "leva": 0.165,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60"
@@ -122,15 +122,15 @@
      "prezzo_entrata": 0.010902,
      "stop": 0.01168,
      "obiettivo": 0.010259812417577044,
-     "prezzo_adesso": 0.011307,
-     "guadagno_eur": -0.6347,
-     "guadagno_pct_del_valore": -4.0326,
+     "prezzo_adesso": 0.010692,
+     "guadagno_eur": 0.1795,
+     "guadagno_pct_del_valore": 1.1405,
      "valore_eur": 15.7402,
      "leva": 0.165,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60"
     }
    ],
-   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,63 €",
+   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso 0,18 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-31 10:05",
     "uscita_roma": "2026-12-31 10:10",
@@ -147,8 +147,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Ogni operazione rischia l'1% del conto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 12, dopo i costi. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 94.956585,
-    "rendimento": -0.050434,
+    "valore": 95.770785,
+    "rendimento": -0.042292,
     "pesi": {
      "BICO_USDT": -0.1647
     },
@@ -201,8 +201,8 @@
       -0.0441
      ],
      [
-      1798803300,
-      -0.0504
+      1798805400,
+      -0.0423
      ]
     ],
     "ordini_recenti": [
@@ -1564,12 +1564,12 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -0,63 €",
-     "deciso_il": 1798803300,
+     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso 0,18 €",
+     "deciso_il": 1798805400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6757,
+     "decisioni": 6782,
      "con_ordine": 57,
-     "senza_ordine": 6700,
+     "senza_ordine": 6725,
      "giornale": [
       {
        "t": 1798800000,
@@ -1848,9 +1848,9 @@
     "prezzo_entrata": 0.010902,
     "stop": 0.01168,
     "obiettivo": 0.010259812417577044,
-    "prezzo_adesso": 0.011307,
-    "guadagno_eur": -3.4022,
-    "guadagno_pct_del_valore": -4.0326,
+    "prezzo_adesso": 0.010692,
+    "guadagno_eur": 0.9622,
+    "guadagno_pct_del_valore": 1.1405,
     "valore_eur": 84.3678,
     "leva": 10,
     "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60",
@@ -1869,9 +1869,9 @@
      "prezzo_entrata": 0.010902,
      "stop": 0.01168,
      "obiettivo": 0.010259812417577044,
-     "prezzo_adesso": 0.011307,
-     "guadagno_eur": -3.4022,
-     "guadagno_pct_del_valore": -4.0326,
+     "prezzo_adesso": 0.010692,
+     "guadagno_eur": 0.9622,
+     "guadagno_pct_del_valore": 1.1405,
      "valore_eur": 84.3678,
      "leva": 10,
      "perche": "ENTRATA: Viagra al rialzo a 5 minuti: vendo a 0,010902. Voto più alto di 98,6 occasioni su 100; a favore: candele da 4,0% in media, figura che in passato è andata meglio delle altre, +54,1% in 24 ore; contro: rischio di 7,2% fino allo stop, sul giornaliero sta sopra la EMA 60",
@@ -1880,7 +1880,7 @@
      "liquidata": false
     }
    ],
-   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -3,40 €",
+   "perche_adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso 0,96 €",
    "ultima_operazione": {
     "entrata_roma": "2026-12-31 10:05",
     "uscita_roma": "2026-12-31 10:10",
@@ -1897,8 +1897,8 @@
     "tf": "5m",
     "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
     "descrizione": "Leva 10 prudente, come consiglia a chi inizia: a ogni operazione mette a garanzia solo il 10% del conto e muove dieci volte tanto. Guarda le sette cripto salite di più e l'ultima in classifica, riconosce le figure a 5 e 30 minuti e prende solo le migliori due su cento secondo un modello. Sul passato perde: all'esame su mesi mai guardati prima (gennaio 2023 – giugno 2025) 100 € sono diventati 5 entro luglio 2023, e lì si è fermata. Da luglio 2025 in poi i mesi erano già stati guardati: fino a marzo 2026 per scegliere la regola, da aprile 2026 con le figure una per una. Non valgono come esame.",
-    "valore": 80.96556,
-    "rendimento": -0.190344,
+    "valore": 85.32996,
+    "rendimento": -0.1467,
     "pesi": {
      "BICO_USDT": -1.0
     },
@@ -1951,8 +1951,8 @@
       -0.1563
      ],
      [
-      1798803300,
-      -0.1903
+      1798805400,
+      -0.1467
      ]
     ],
     "ordini_recenti": [
@@ -3314,12 +3314,12 @@
      }
     ],
     "racconto": {
-     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso -3,40 €",
-     "deciso_il": 1798803300,
+     "adesso": "Tiene il short su BICO dal 2027-01-01 11:35 a 0,010902, adesso 0,96 €",
+     "deciso_il": 1798805400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6757,
+     "decisioni": 6782,
      "con_ordine": 57,
-     "senza_ordine": 6700,
+     "senza_ordine": 6725,
      "giornale": [
       {
        "t": 1798800000,
@@ -3659,7 +3659,7 @@
       -1.0
      ],
      [
-      1798803300,
+      1798805400,
       -1.0
      ]
     ],
@@ -3733,11 +3733,11 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798803300,
+     "deciso_il": 1798805400,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 6757,
+     "decisioni": 6782,
      "con_ordine": 2,
-     "senza_ordine": 6755,
+     "senza_ordine": 6780,
      "giornale": [
       {
        "t": 1798800000,
@@ -3990,6 +3990,6 @@
    }
   }
  ],
- "richieste": 526,
- "secondi_del_giro": 30.5
+ "richieste": 486,
+ "secondi_del_giro": 27.7
 }
