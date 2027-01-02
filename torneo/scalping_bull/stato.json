@@ -12,57 +12,10 @@
  "fonti": {
   "dal_vivo": "OKX, futures senza scadenza in USDT, dati pubblici"
  },
- "avvisi": [],
- "lista": [
-  {
-   "posto": 1,
-   "moneta": "AVNT",
-   "in_24_ore_pct": 17.18,
-   "scambi_24_ore_usd": 80943807
-  },
-  {
-   "posto": 2,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 14.08,
-   "scambi_24_ore_usd": 14302225
-  },
-  {
-   "posto": 3,
-   "moneta": "PIEVERSE",
-   "in_24_ore_pct": 10.81,
-   "scambi_24_ore_usd": 45491379
-  },
-  {
-   "posto": 4,
-   "moneta": "LIGHT",
-   "in_24_ore_pct": 8.47,
-   "scambi_24_ore_usd": 5958968
-  },
-  {
-   "posto": 5,
-   "moneta": "ENJ",
-   "in_24_ore_pct": 4.14,
-   "scambi_24_ore_usd": 9656714
-  },
-  {
-   "posto": 6,
-   "moneta": "VVV",
-   "in_24_ore_pct": 2.41,
-   "scambi_24_ore_usd": 43382007
-  },
-  {
-   "posto": 7,
-   "moneta": "GRASS",
-   "in_24_ore_pct": 1.3,
-   "scambi_24_ore_usd": 4671119
-  },
-  {
-   "posto": -1,
-   "moneta": "ZAMA",
-   "in_24_ore_pct": -16.65,
-   "scambi_24_ore_usd": 13602574
-  }
+ "avvisi": [
+  "OKX non ha risposto (public/instruments : HTTP Error 403: Forbidden): niente decisioni in questo giro, il prossimo recupera"
  ],
+ "lista": [],
  "controllo_operazioni_chiuse": {
   "ok": true,
   "operazioni_controllate": 4,
@@ -3980,6 +3933,6 @@
    }
   }
  ],
- "richieste": 507,
- "secondi_del_giro": 29.4
+ "richieste": 6,
+ "secondi_del_giro": 31.7
 }
