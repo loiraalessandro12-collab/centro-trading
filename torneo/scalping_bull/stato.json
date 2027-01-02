@@ -1,8 +1,8 @@
 {
  "nota": "SOLDI FINTI. Bot nostro, che applica da solo una versione semplificata delle tecniche di Scalping The Bull: nella prova sul passato perde, dopo i costi. Non dice quanto guadagna chi le usa a mano. Nessuna strategia garantisce un guadagno.",
  "origine": "Bot nostro, non del canale: tecniche spiegate nei video YouTube di Scalping The Bull, riscritte come regole e scelte da un modello",
- "aggiornato_utc": "2027-01-02 13:25",
- "aggiornato_roma": "2027-01-02 14:25",
+ "aggiornato_utc": "2027-01-02 14:30",
+ "aggiornato_roma": "2027-01-02 15:30",
  "partenza": {
   "dal_utc": "2026-12-25 23:10",
   "dal_roma": "2026-12-26 00:10"
@@ -12,10 +12,57 @@
  "fonti": {
   "dal_vivo": "OKX, futures senza scadenza in USDT, dati pubblici"
  },
- "avvisi": [
-  "OKX non ha risposto (public/instruments : HTTP Error 403: Forbidden): niente decisioni in questo giro, il prossimo recupera"
+ "avvisi": [],
+ "lista": [
+  {
+   "posto": 1,
+   "moneta": "AVNT",
+   "in_24_ore_pct": 18.24,
+   "scambi_24_ore_usd": 87794179
+  },
+  {
+   "posto": 2,
+   "moneta": "LIGHT",
+   "in_24_ore_pct": 14.41,
+   "scambi_24_ore_usd": 7831024
+  },
+  {
+   "posto": 3,
+   "moneta": "PIEVERSE",
+   "in_24_ore_pct": 9.62,
+   "scambi_24_ore_usd": 46414311
+  },
+  {
+   "posto": 4,
+   "moneta": "JELLYJELLY",
+   "in_24_ore_pct": 8.36,
+   "scambi_24_ore_usd": 14981584
+  },
+  {
+   "posto": 5,
+   "moneta": "ENJ",
+   "in_24_ore_pct": 6.04,
+   "scambi_24_ore_usd": 10053283
+  },
+  {
+   "posto": 6,
+   "moneta": "GRASS",
+   "in_24_ore_pct": 2.84,
+   "scambi_24_ore_usd": 4734434
+  },
+  {
+   "posto": 7,
+   "moneta": "CAP",
+   "in_24_ore_pct": 0.44,
+   "scambi_24_ore_usd": 5431415
+  },
+  {
+   "posto": -1,
+   "moneta": "ZAMA",
+   "in_24_ore_pct": -17.39,
+   "scambi_24_ore_usd": 13270328
+  }
  ],
- "lista": [],
  "controllo_operazioni_chiuse": {
   "ok": true,
   "operazioni_controllate": 4,
@@ -26,7 +73,7 @@
   "con_posizione_aperta": 0,
   "operazioni_chiuse": 59,
   "operazioni_nuove_in_questo_giro": 0,
-  "occasioni_guardate": 7842,
+  "occasioni_guardate": 7907,
   "occasioni_buone": 38
  },
  "combinazioni": [
@@ -122,7 +169,7 @@
       -0.0453
      ],
      [
-      1798896300,
+      1798900200,
       -0.0453
      ]
     ],
@@ -1514,11 +1561,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798896300,
+     "deciso_il": 1798900200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7842,
+     "decisioni": 7907,
      "con_ordine": 58,
-     "senza_ordine": 7784,
+     "senza_ordine": 7849,
      "giornale": [
       {
        "t": 1798800000,
@@ -1862,7 +1909,7 @@
       -0.1627
      ],
      [
-      1798896300,
+      1798900200,
       -0.1627
      ]
     ],
@@ -3254,11 +3301,11 @@
     ],
     "racconto": {
      "adesso": "Fuori dal mercato: aspetta una figura con un voto abbastanza alto",
-     "deciso_il": 1798896300,
+     "deciso_il": 1798900200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7842,
+     "decisioni": 7907,
      "con_ordine": 58,
-     "senza_ordine": 7784,
+     "senza_ordine": 7849,
      "giornale": [
       {
        "t": 1798800000,
@@ -3602,7 +3649,7 @@
       -1.0
      ],
      [
-      1798896300,
+      1798900200,
       -1.0
      ]
     ],
@@ -3676,11 +3723,11 @@
     ],
     "racconto": {
      "adesso": "Conto azzerato il 2026-12-27: quello che resta non basta per aprire un'operazione",
-     "deciso_il": 1798896300,
+     "deciso_il": 1798900200,
      "serve": "Entra quando una moneta della lista tocca il livello di una figura e il voto del modello è fra i migliori due su cento; esce allo stop, al traguardo, se la candela si ferma mentre è in guadagno o se la figura non vale più",
-     "decisioni": 7842,
+     "decisioni": 7907,
      "con_ordine": 2,
-     "senza_ordine": 7840,
+     "senza_ordine": 7905,
      "giornale": [
       {
        "t": 1798800000,
@@ -3933,6 +3980,6 @@
    }
   }
  ],
- "richieste": 6,
- "secondi_del_giro": 31.7
+ "richieste": 507,
+ "secondi_del_giro": 28.6
 }

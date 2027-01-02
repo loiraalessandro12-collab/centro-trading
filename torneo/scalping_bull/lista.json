@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-02 13:25",
+ "aggiornato_utc": "2027-01-02 14:30",
  "lista": [
   {
    "posto": 1,
    "moneta": "AVNT",
-   "in_24_ore_pct": 17.18,
-   "scambi_24_ore_usd": 80943807
+   "in_24_ore_pct": 18.24,
+   "scambi_24_ore_usd": 87794179
   },
   {
    "posto": 2,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 14.08,
-   "scambi_24_ore_usd": 14302225
+   "moneta": "LIGHT",
+   "in_24_ore_pct": 14.41,
+   "scambi_24_ore_usd": 7831024
   },
   {
    "posto": 3,
    "moneta": "PIEVERSE",
-   "in_24_ore_pct": 10.81,
-   "scambi_24_ore_usd": 45491379
+   "in_24_ore_pct": 9.62,
+   "scambi_24_ore_usd": 46414311
   },
   {
    "posto": 4,
-   "moneta": "LIGHT",
-   "in_24_ore_pct": 8.47,
-   "scambi_24_ore_usd": 5958968
+   "moneta": "JELLYJELLY",
+   "in_24_ore_pct": 8.36,
+   "scambi_24_ore_usd": 14981584
   },
   {
    "posto": 5,
    "moneta": "ENJ",
-   "in_24_ore_pct": 4.14,
-   "scambi_24_ore_usd": 9656714
+   "in_24_ore_pct": 6.04,
+   "scambi_24_ore_usd": 10053283
   },
   {
    "posto": 6,
-   "moneta": "VVV",
-   "in_24_ore_pct": 2.41,
-   "scambi_24_ore_usd": 43382007
+   "moneta": "GRASS",
+   "in_24_ore_pct": 2.84,
+   "scambi_24_ore_usd": 4734434
   },
   {
    "posto": 7,
-   "moneta": "GRASS",
-   "in_24_ore_pct": 1.3,
-   "scambi_24_ore_usd": 4671119
+   "moneta": "CAP",
+   "in_24_ore_pct": 0.44,
+   "scambi_24_ore_usd": 5431415
   },
   {
    "posto": -1,
    "moneta": "ZAMA",
-   "in_24_ore_pct": -16.65,
-   "scambi_24_ore_usd": 13602574
+   "in_24_ore_pct": -17.39,
+   "scambi_24_ore_usd": 13270328
   }
  ]
 }
