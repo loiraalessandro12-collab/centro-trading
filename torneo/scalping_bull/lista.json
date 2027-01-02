@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-02 17:40",
+ "aggiornato_utc": "2027-01-02 18:10",
  "lista": [
   {
    "posto": 1,
    "moneta": "AVNT",
-   "in_24_ore_pct": 22.4,
-   "scambi_24_ore_usd": 102517919
+   "in_24_ore_pct": 21.15,
+   "scambi_24_ore_usd": 105867106
   },
   {
    "posto": 2,
    "moneta": "TRUST",
-   "in_24_ore_pct": 9.33,
-   "scambi_24_ore_usd": 4553029
+   "in_24_ore_pct": 10.87,
+   "scambi_24_ore_usd": 4785704
   },
   {
    "posto": 3,
-   "moneta": "ENJ",
-   "in_24_ore_pct": 6.97,
-   "scambi_24_ore_usd": 10995597
+   "moneta": "BICO",
+   "in_24_ore_pct": 10.78,
+   "scambi_24_ore_usd": 46634408
   },
   {
    "posto": 4,
    "moneta": "PIEVERSE",
-   "in_24_ore_pct": 6.42,
-   "scambi_24_ore_usd": 47115082
+   "in_24_ore_pct": 6.38,
+   "scambi_24_ore_usd": 48248116
   },
   {
    "posto": 5,
-   "moneta": "BICO",
-   "in_24_ore_pct": 5.61,
-   "scambi_24_ore_usd": 45519180
+   "moneta": "DASH",
+   "in_24_ore_pct": 4.87,
+   "scambi_24_ore_usd": 16808421
   },
   {
    "posto": 6,
-   "moneta": "HOME",
-   "in_24_ore_pct": 4.46,
-   "scambi_24_ore_usd": 64713583
+   "moneta": "ENJ",
+   "in_24_ore_pct": 3.83,
+   "scambi_24_ore_usd": 11094036
   },
   {
    "posto": 7,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 2.3,
-   "scambi_24_ore_usd": 17021383
+   "moneta": "HOME",
+   "in_24_ore_pct": 3.42,
+   "scambi_24_ore_usd": 65811619
   },
   {
    "posto": -1,
    "moneta": "CNPY",
-   "in_24_ore_pct": -28.74,
-   "scambi_24_ore_usd": 17541675
+   "in_24_ore_pct": -35.48,
+   "scambi_24_ore_usd": 15574268
   }
  ]
 }
