@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-02 06:35",
+ "aggiornato_utc": "2027-01-02 07:05",
  "lista": [
   {
    "posto": 1,
    "moneta": "AVNT",
-   "in_24_ore_pct": 16.38,
-   "scambi_24_ore_usd": 16690853
+   "in_24_ore_pct": 37.01,
+   "scambi_24_ore_usd": 30092871
   },
   {
    "posto": 2,
-   "moneta": "POPCAT",
-   "in_24_ore_pct": 13.24,
-   "scambi_24_ore_usd": 21498095
+   "moneta": "JELLYJELLY",
+   "in_24_ore_pct": 18.84,
+   "scambi_24_ore_usd": 9099577
   },
   {
    "posto": 3,
-   "moneta": "BICO",
-   "in_24_ore_pct": 12.39,
-   "scambi_24_ore_usd": 140715037
+   "moneta": "POPCAT",
+   "in_24_ore_pct": 11.89,
+   "scambi_24_ore_usd": 21582257
   },
   {
    "posto": 4,
    "moneta": "FARTCOIN",
-   "in_24_ore_pct": 8.85,
-   "scambi_24_ore_usd": 31599874
+   "in_24_ore_pct": 5.99,
+   "scambi_24_ore_usd": 31692148
   },
   {
    "posto": 5,
-   "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 8.78,
-   "scambi_24_ore_usd": 7957759
+   "moneta": "BICO",
+   "in_24_ore_pct": 5.12,
+   "scambi_24_ore_usd": 133216375
   },
   {
    "posto": 6,
-   "moneta": "CASHCAT",
-   "in_24_ore_pct": 6.6,
-   "scambi_24_ore_usd": 8127427
+   "moneta": "DGAI",
+   "in_24_ore_pct": 3.28,
+   "scambi_24_ore_usd": 4023199
   },
   {
    "posto": 7,
-   "moneta": "QUANT",
-   "in_24_ore_pct": 2.83,
-   "scambi_24_ore_usd": 11276613
+   "moneta": "CASHCAT",
+   "in_24_ore_pct": 2.29,
+   "scambi_24_ore_usd": 8354618
   },
   {
    "posto": -1,
    "moneta": "BTW",
-   "in_24_ore_pct": -21.98,
-   "scambi_24_ore_usd": 67116709
+   "in_24_ore_pct": -20.4,
+   "scambi_24_ore_usd": 62649932
   }
  ]
 }
