@@ -1,53 +1,53 @@
 {
- "aggiornato_utc": "2027-01-02 10:50",
+ "aggiornato_utc": "2027-01-02 11:20",
  "lista": [
   {
    "posto": 1,
    "moneta": "AVNT",
-   "in_24_ore_pct": 26.0,
-   "scambi_24_ore_usd": 60442489
+   "in_24_ore_pct": 21.38,
+   "scambi_24_ore_usd": 68181917
   },
   {
    "posto": 2,
    "moneta": "JELLYJELLY",
-   "in_24_ore_pct": 14.4,
-   "scambi_24_ore_usd": 13277600
+   "in_24_ore_pct": 13.02,
+   "scambi_24_ore_usd": 13647276
   },
   {
    "posto": 3,
    "moneta": "ENJ",
-   "in_24_ore_pct": 11.29,
-   "scambi_24_ore_usd": 5842847
+   "in_24_ore_pct": 11.98,
+   "scambi_24_ore_usd": 7912033
   },
   {
    "posto": 4,
    "moneta": "PIEVERSE",
-   "in_24_ore_pct": 4.55,
-   "scambi_24_ore_usd": 41175117
+   "in_24_ore_pct": 6.7,
+   "scambi_24_ore_usd": 41963038
   },
   {
    "posto": 5,
-   "moneta": "POPCAT",
-   "in_24_ore_pct": 3.53,
-   "scambi_24_ore_usd": 21801064
+   "moneta": "GRASS",
+   "in_24_ore_pct": 6.35,
+   "scambi_24_ore_usd": 4162901
   },
   {
    "posto": 6,
-   "moneta": "FARTCOIN",
-   "in_24_ore_pct": 2.12,
-   "scambi_24_ore_usd": 30969298
+   "moneta": "POPCAT",
+   "in_24_ore_pct": 1.2,
+   "scambi_24_ore_usd": 21665688
   },
   {
    "posto": 7,
-   "moneta": "QUANT",
-   "in_24_ore_pct": -0.26,
-   "scambi_24_ore_usd": 11908515
+   "moneta": "TURBO",
+   "in_24_ore_pct": 0.12,
+   "scambi_24_ore_usd": 30751541
   },
   {
    "posto": -1,
    "moneta": "BICO",
-   "in_24_ore_pct": -16.28,
-   "scambi_24_ore_usd": 120939904
+   "in_24_ore_pct": -20.55,
+   "scambi_24_ore_usd": 103830564
   }
  ]
 }
